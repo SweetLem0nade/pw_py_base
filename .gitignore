@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*py.cod
+*$py.class
+
+# Folders
+.idea/
+.pytest_cache/
+
+# Reporting
+report/
+
+# Logs
+*.log
+
+# Secure info
+secure.json
