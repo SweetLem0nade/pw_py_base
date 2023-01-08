@@ -6,9 +6,10 @@ __pycache__/
 # Folders
 .idea/
 .pytest_cache/
+venv/
 
 # Reporting
-report/
+allure-report/
 
 # Logs
 *.log

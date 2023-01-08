@@ -1,17 +1,50 @@
 import json
 import os.path
 import logging
-from _pytest.fixtures import fixture
+import allure
+from pytest import fixture, hookimpl
 from playwright.sync_api import sync_playwright
 from page_objects.application import App
 from settings import *
+from helpers.web_service import WebService
+from helpers.db import DataBase
 
 
 @fixture(autouse=True, scope='session')
-def condition():
+def condition(request):
     logging.info('preconditions started')
+    base_url = request.config.getini('base_url')
+    secure = request.config.getini('secure')
+    config = load_config(secure)
     yield
     logging.info('postconditions started')
+    web = WebService(base_url)
+    web.login(**config['users']['userRole3'])
+    for test in request.node.items:
+        if len(test.own_markers) > 0:
+            if test.own_markers[0].name == 'test_id':
+                if test.result_call.passed:
+                    web.report_test(test.own_markers[0].args[0], 'PASS')
+                if test.result_call.failed:
+                    web.report_test(test.own_markers[0].args[0], 'FAIL')
+
+@fixture(scope='session')
+def get_web_service(request):
+    base_url = request.config.getini('base_url')
+    secure = request.config.getini('secure')
+    config = load_config(secure)
+    web = WebService(base_url)
+    web.login(**config['users']['userRole1'])
+    yield web
+    web.close()
+
+
+@fixture(scope='session')
+def get_db(request):
+    path = request.config.getini('db_path')
+    db = DataBase(path)
+    yield db
+    db.close()
 
 
 @fixture(scope='session')
@@ -63,8 +96,20 @@ def desktop_app_auth(desktop_app, request):
     config = load_config(secure)
     app = desktop_app
     app.goto('/login')
-    app.login(**config)
+    app.login(**config['users']['userRole1'])
     yield app
+
+
+@fixture(scope='session')
+def desktop_app_bob(get_browser, request):
+    base_url = request.config.getini('base_url')
+    secure = request.config.getini('secure')
+    config = load_config(secure)
+    app = App(get_browser, base_url=base_url, **BROWSER_OPTIONS)
+    app.goto('/login')
+    app.login(**config['users']['userRole2'])
+    yield app
+    app.close()
 
 
 @fixture(scope='session', params=['iPhone 13', 'Pixel 5'])
@@ -91,8 +136,27 @@ def mobile_app_auth(mobile_app, request):
     app = mobile_app
     app.goto('/login')
     # app.login(**settings.USER)
-    app.login(**config)
+    app.login(**config['users']['userRole1'])
     yield app
+
+
+@hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    result = outcome.get_result()
+    # result.when == "setup" >> "call" >> "teardown"
+    setattr(item, f'result_{result.when}', result)
+
+
+@fixture(scope='function', autouse=True)
+def make_screenshots(request):
+    yield
+    if request.node.result_call.failed:
+        for arg in request.node.funcargs.values():
+            if isinstance(arg, App):
+                allure.attach(body=arg.page.screenshot(),
+                              name='screenshot',
+                              attachment_type=allure.attachment_type.PNG)
 
 
 def pytest_addoption(parser):
@@ -104,6 +168,7 @@ def pytest_addoption(parser):
     parser.addini('device', help='test environment', default='')
     parser.addini('browser', help='browser for test run', default='chromium')
     parser.addini('headless', help='run browser in headless mode', default='True')
+    parser.addini('db_path', help='path to sqlite db file', default='C:\\test\\TestMe-TCM\\db.sqlite3')
 
 
 def load_config(file):
