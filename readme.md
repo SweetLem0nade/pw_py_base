@@ -2,7 +2,8 @@
 > **Instructions:**
 
 - **CMD:** 
-1. `pip install playwright pytestallure-pytest pytest-xdist requests StrEnum` to download packages
+0. `git clone https://github.com/SweetLem0nade/playwrightPy.git`
+1. `pip install playwright pytestallure-pytest pytest-xdist requests StrEnum` to download packages or `pip install -r requirements.txt`
 2. `pytest` to run all tests
     1. `pytest -m smoke` run tests with @mark.smoke
     2. `pytest -m 'not smoke'` run tests without @mark.smoke
