@@ -9,10 +9,11 @@ __pycache__/
 venv/
 
 # Reporting
-allure-report/
+!/reports/
 
 # Logs
 *.log
 
 # Secure info
 secure.json
+

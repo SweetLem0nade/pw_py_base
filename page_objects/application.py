@@ -2,8 +2,12 @@ import logging
 import allure
 from playwright.sync_api import Browser
 from playwright.sync_api import Route, Request, ConsoleMessage, Dialog
+
+from helpers.helper import Helper
 from .testcases import TestCases
 from .demo_pages import DemoPages
+from page_objects.procedure.notice_base import Notice
+from .tree.tree_list import TreeList
 
 
 class App:
@@ -15,6 +19,9 @@ class App:
         self.base_url = base_url
         self.test_cases = TestCases(self.page)
         self.demo_pages = DemoPages(self.page)
+        self.tree_list = TreeList(self.page)
+        self.notice_base = Notice(self.page)
+        # self.helper = Helper(self.page)
 
         def console_handler(message: ConsoleMessage):
             if message.type == 'error':
@@ -27,7 +34,10 @@ class App:
         self.page.on('console', console_handler)
         self.page.on('dialog', dialog_handler)
 
-    @allure.step
+        # Start tracing before creating / navigating a page.
+        self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+
+    @allure.step("Переход на секцию")
     def goto(self, endpoint: str, use_base_url=True):
         if use_base_url:
             self.page.goto(self.base_url + endpoint)
@@ -39,12 +49,15 @@ class App:
         self.page.get_by_text(menu).click()
         self.page.wait_for_load_state()
 
-    @allure.step
+    @allure.step("Авторизация через логин/пароль")
     def login(self, login: str, password: str):
-        self.page.goto("http://127.0.0.1:8000")
-        self.page.fill("input[name='username']", login)
-        self.page.fill("input[name='password']", password)
-        self.page.click("input[type='submit']")
+        # base_url = request.config.getini('base_url')
+        # self.page.goto(base_url)
+        self.page.wait_for_load_state('load')
+        self.page.get_by_placeholder("Введите E-mail").fill(login)
+        self.page.get_by_placeholder("Ваш пароль").fill(password)
+        self.page.get_by_role("button", name="Войти").click()
+        # expect(self.page.get_by_role("link", name="Список лотов").nth(0)).not_to_be_hidden()
 
     @allure.step
     def create_test(self, test_name: str, test_description: str):
@@ -55,7 +68,7 @@ class App:
         self.page.click("input[type='submit']")
 
     @allure.step
-    def click_menu_button(self):
+    def click_menu_button(self,):
         self.page.click("//a[@class='menuBtn']")
 
     @allure.step
@@ -87,5 +100,7 @@ class App:
 
     @allure.step
     def close(self):
+        # Stop tracing and export it into a zip archive.
+        self.context.tracing.stop(path="../reports/trace.zip")
         self.page.close()
         self.context.close()
