@@ -4,7 +4,7 @@ import allure
 from playwright.sync_api import Page
 
 from helpers.helper import Helper
-from page_objects.procedure.enum.notice import Tab, CommonInfo, Footer
+from pages.procedure.enum.notice import Tab, CommonInfo, Footer
 
 
 class Notice:

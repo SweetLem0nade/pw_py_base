@@ -1,9 +1,8 @@
+import os
 import platform
-import sys
 from datetime import datetime
-
-from page_objects.procedure.enum import notice
-from page_objects.procedure.enum.notice import CommonInfo
+from pathlib import Path
+from pages.procedure.enum.notice import CommonInfo
 
 
 def test_test1():
@@ -21,5 +20,10 @@ def test_test2():
     list_enum = list(map(lambda x: x.value, CommonInfo._member_map_.values()))
     print('\n' + f"text: {list_enum}")
     print('\n' + f"text: {CommonInfo.LABEL_SUIZ_VALUE.value}")
+
+# def test_test3():
+#     print(platform.python_version_tuple())
+#     print(platform.python_version())
+#     print(platform.python_build())
 
 

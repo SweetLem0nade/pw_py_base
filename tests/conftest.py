@@ -8,9 +8,12 @@ from typing import Any, Callable, Optional
 
 import allure
 from _pytest.fixtures import SubRequest
+from from_root import from_root
 from playwright.sync_api import sync_playwright
 from pytest import fixture, hookimpl
-from page_objects.application import App
+
+from helpers.web_service import WebService
+from pages.application import App
 from settings import *
 
 
@@ -39,7 +42,7 @@ def get_web_service(request):
     secure = request.config.getini('secure')
     config = load_config(secure)
     web = WebService(base_url)
-    web.login(**config['users']['userRole1'])
+    web.login(**config['users']['customer'])
     yield web
     web.close()
 
@@ -95,13 +98,33 @@ def desktop_app(get_browser, request):
     app.close()
 
 
-@fixture(scope='session')
+# @fixture(scope='function', params=['CUSTOMERS', 'SUPPLIERS', 'OPERATORS'])
+# def user_role(request):
+#     user = request.param
+#     yield user
+
+
+@fixture(scope='session', params=['customer1', 'customer2', 'supplier1', 'supplier2', 'supplier3', 'admin', 'operator'])
 def desktop_app_auth(desktop_app, request):
     secure = request.config.getini('secure')
     config = load_config(secure)
     app = desktop_app
-    # app.goto('/')
-    app.login(**config['users']['userRole1'])
+    # print(f"\n[Авторизован под ролью]: {user_role}\n[Пользователь]: {request.param}\n")
+    role = request.param
+    print(f"\n[Авторизован под пользователем]: {role}\n")
+    app.login(**config['users'][role])
+    app = desktop_app
+    yield app
+
+
+@fixture(scope='session', params=['customer', 'customer2', 'supplier', 'admin', 'operator'])
+def desktop_app_auth_logout(desktop_app, request):
+    secure = request.config.getini('secure')
+    config = load_config(secure)
+    app = desktop_app
+    role = request.param
+    app.login(**config['users'][role])
+    app.logout()
     yield app
 
 
@@ -111,8 +134,7 @@ def desktop_app_bob(get_browser, request):
     secure = request.config.getini('secure')
     config = load_config(secure)
     app = App(get_browser, base_url=base_url, **BROWSER_OPTIONS)
-    app.goto('/login')
-    app.login(**config['users']['userRole2'])
+    app.login(**config['users']['supplier'])
     yield app
     app.close()
 
@@ -141,12 +163,13 @@ def mobile_app_auth(mobile_app, request):
     app = mobile_app
     app.goto('/login')
     # app.login(**settings.USER)
-    app.login(**config['users']['userRole1'])
+    app.login(**config['users']['customer'])
     yield app
 
 
 def pytest_addoption(parser):
     parser.addini('base_url', help='master-corp', default='https://platform223-master-corp.roseltorg.tech')
+    parser.addini('login_url', help='master-corp', default='https://platform223-master-corp.roseltorg.tech/login')
     parser.addini('secure', help='users list', default='secure.json')
     parser.addini('device', help='test environment', default='')
     parser.addini('browser', help='browser for test run', default='chromium')
@@ -158,6 +181,15 @@ def load_config(file):
     config_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), file)
     with open(config_file) as cfg:
         return json.loads(cfg.read())
+
+
+def parse_json(file):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), file), 'r') as f:
+        try:
+            data = json.load(f)
+        except json.decoder.JSONDecodeError as e:
+            print(f'Error decoding JSON: {e}')
+    return data
 
 
 # ALLURE
@@ -215,8 +247,8 @@ def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
 
 @fixture(autouse=True)
 def cenpprop(add_allure_environment_property: Callable, request) -> None:
-    add_allure_environment_property('SYSTEM', platform.system())
     add_allure_environment_property('PLATFORM', platform.platform())
+    add_allure_environment_property('PYTHON_VERSION', platform.python_version())
     add_allure_environment_property('BROWSER', request.config.getini('browser'))
     add_allure_environment_property('HEADLESS', request.config.getini('headless'))
     add_allure_environment_property('BASE_URL', request.config.getini('base_url'))

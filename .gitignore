@@ -9,11 +9,12 @@ __pycache__/
 venv/
 
 # Reporting
-!/reports/
+!/tests/.reports/
 
 # Logs
 *.log
 
 # Secure info
-secure.json
+!/tests/secure.json
+
 
