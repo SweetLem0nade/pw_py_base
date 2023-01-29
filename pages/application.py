@@ -11,6 +11,8 @@ from settings import DEFAULT_TIMEOUT, TRACE_FILE
 
 
 class App:
+    __yellow_color = '\33[33m'
+    __reset_color = '\033[0m'
 
     def __init__(self, browser: Browser, base_url: str, **kwargs):
         self.browser = browser
@@ -24,10 +26,14 @@ class App:
 
         def console_handler(message: ConsoleMessage):
             if message.type == 'error':
-                logging.error(f'URL: {self.page.url}, console error: {message.text}')
+                logging.error(
+                    f'{self.__yellow_color}URL:{self.__reset_color} {self.page.url}, '
+                    f'{self.__yellow_color}console error:{self.__reset_color} {message.text}')
 
         def dialog_handler(dialog: Dialog):
-            logging.warning(f'URL: {self.page.url}, dialog error: {dialog.message}')
+            logging.warning(
+                f'{self.__yellow_color}URL:{self.__reset_color} {self.page.url},'
+                f' {self.__yellow_color}dialog error:{self.__reset_color} {dialog.message}')
             dialog.accept()
 
         self.page.on('console', console_handler)
