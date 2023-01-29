@@ -1,3 +1,16 @@
+# Change pip's cache directory to be inside the project directory since we can
+# only cache local items.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Pip's cache doesn't store the python packages
+# If you want to also cache the installed packages, you have to install
+# them in a virtualenv and cache it as well.
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
 stages:
   - test
 
@@ -6,9 +19,14 @@ default:
     - localshell
 
 before_script:
+  - python --version  # For debugging
+  - pip install virtualenv
+  - virtualenv venv
+  - venv/Scripts/activate
   - pip install -r requirements.txt
+  - playwright install
 
 run_tests:
   stage: test
   script:
-    - pytest -v
+    - python -m pytest tests/
