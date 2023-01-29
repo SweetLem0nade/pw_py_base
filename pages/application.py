@@ -24,17 +24,14 @@ class App:
 
         def console_handler(message: ConsoleMessage):
             if message.type == 'error':
-                logging.error(f'page:{self.page.url}, console error: {message.text}')
+                logging.error(f'URL: {self.page.url}, console error: {message.text}')
 
         def dialog_handler(dialog: Dialog):
-            logging.warning(f'page:{self.page.url}, dialog error: {dialog.message}')
+            logging.warning(f'URL: {self.page.url}, dialog error: {dialog.message}')
             dialog.accept()
 
         self.page.on('console', console_handler)
         self.page.on('dialog', dialog_handler)
-
-        # Start tracing before creating / navigating a page.
-        # self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
 
     @allure.step("Переход на секцию")
     def goto(self, endpoint: str, use_base_url=True):
