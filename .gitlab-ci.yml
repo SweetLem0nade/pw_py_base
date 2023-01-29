@@ -7,7 +7,7 @@ default:
 
 run_tests:
   stage: test
-  before_script:
-    - pip install -r requirements.txt
+#  before_script:
+#    - pip install -r requirements.txt
   script:
-    - pytest
+    - tox -e py311
