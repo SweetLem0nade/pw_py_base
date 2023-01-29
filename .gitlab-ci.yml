@@ -5,9 +5,20 @@ default:
   tags:
     - localshell
 
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
 run_tests:
   stage: test
   before_script:
-    - pip install -r requirements.txt
+    - python3 -V
+    - pip3 install virtualenv
+    - virtualenv venv
+    - source venv/bin/activate
   script:
     - pytest -v
