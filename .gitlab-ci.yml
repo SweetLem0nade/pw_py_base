@@ -31,10 +31,3 @@ test:
     - pip install tox
     - tox -e py311
 
-
-run_tests:
-  before_script:
-    - apt-get update && apt-get install make
-  stage: test
-  script:
-    - make test
