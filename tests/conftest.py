@@ -7,7 +7,8 @@ import allure
 from _pytest.fixtures import SubRequest
 from playwright.sync_api import sync_playwright
 from pytest import fixture, hookimpl
-from page.application import App
+
+from pages.application import App
 from settings import *
 
 
