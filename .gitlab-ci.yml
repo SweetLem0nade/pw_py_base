@@ -13,6 +13,6 @@ default:
 run_tests:
   stage: test
   before_script:
-    - $PYTHON_PATH py -m pip install -r requirements.txt
+    - $PYTHON_PATH pip install -r requirements.txt
   script:
     - $PYTHON_PATH pytest -v
