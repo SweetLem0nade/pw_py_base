@@ -1,7 +1,7 @@
 import pytest
 
-from page.procedure.enum.procedure_type import Corp
-from page.tree.enum.tree import TreeProcedures
+from pages.procedure.enum.procedure_type import Corp
+from pages.tree.enum.tree import TreeProcedures
 
 
 class TestAuth:

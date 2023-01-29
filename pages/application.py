@@ -5,8 +5,8 @@ from playwright.sync_api import Browser
 from playwright.sync_api import ConsoleMessage, Dialog
 
 from help.decorator_time_it import time_it
-from page.procedure.notice_base import Notice
-from page.tree.tree_list import TreeList
+from pages.procedure.notice_base import Notice
+from pages.tree.tree_list import TreeList
 from settings import DEFAULT_TIMEOUT, TRACE_FILE
 
 
