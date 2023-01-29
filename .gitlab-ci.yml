@@ -1,6 +1,6 @@
 default:
   tags:
-    - shelllocal
+    - localshell
 
 stages:
   - test
