@@ -1,6 +1,10 @@
 stages:
     - test
 
+default:
+  tags:
+    - localshell
+
 run_tests:
     stage: test
     before_script:
