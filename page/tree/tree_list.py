@@ -2,7 +2,7 @@
 import allure
 from playwright.sync_api import Page
 
-from pages.tree.enum.tree import TreeProcedures
+from page.tree.enum.tree import TreeProcedures
 
 
 class TreeList:

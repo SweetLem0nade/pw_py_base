@@ -3,13 +3,11 @@ import os.path
 import platform
 from os import path
 from typing import Any, Callable, Optional
-
 import allure
 from _pytest.fixtures import SubRequest
 from playwright.sync_api import sync_playwright
 from pytest import fixture, hookimpl
-
-from pages.application import App
+from page.application import App
 from settings import *
 
 

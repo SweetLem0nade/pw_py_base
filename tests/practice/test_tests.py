@@ -1,5 +1,5 @@
 from datetime import datetime
-from pages.procedure.enum.notice import CommonInfo
+from page.procedure.enum.notice import CommonInfo
 
 
 def test_test1():
