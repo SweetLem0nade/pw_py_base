@@ -1,8 +1,5 @@
 image: python:3.11
 
-variables:
-  PYTHON_PATH: C:/Users/Дмитрий/AppData/Local/Programs/Python/Python311
-
 stages:
   - test
 
@@ -13,5 +10,5 @@ default:
 run_tests:
   stage: test
   script:
-    - $PYTHON_PATH -m pip install -r requirements.txt
-    - $PYTHON_PATH -m pytest -v
+    - pip install -r requirements.txt
+    - pytest -v
