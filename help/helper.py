@@ -1,10 +1,7 @@
 from _datetime import datetime
-from playwright.sync_api import Page
 
 
 class Helper:
-    # def __init__(self, page: Page):
-    #     self.page = page
 
     @staticmethod
     def current_time():
@@ -17,3 +14,7 @@ class Helper:
         now = datetime.now()
         date_time_str = now.strftime("%d.%m.%Y %H:%M " + tz)
         return date_time_str.__str__()
+
+    @staticmethod
+    def set_boolean(switch) -> bool:
+        return switch

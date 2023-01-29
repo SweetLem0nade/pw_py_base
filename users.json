@@ -1,0 +1,32 @@
+{
+  "users": {
+    "customer1": {
+      "login": "testoos@yandex.ru",
+      "password": "12345678WorK"
+    },
+    "customer2": {
+      "login": "rg_zak20@gmail.ru",
+      "password": "Zak12345"
+    },
+    "supplier1": {
+      "login": "000-000-600 03",
+      "password": "11111111"
+    },
+    "supplier2": {
+      "login": "000-000-600 06",
+      "password": "11111111"
+    },
+    "supplier3": {
+      "login": "000-000-600 08",
+      "password": "11111111"
+    },
+    "operator": {
+      "login": "operator@mail.ru",
+      "password": "Oper12345"
+    },
+    "admin": {
+      "login": "Ivanov.DV",
+      "password": "rlUdNsY66E"
+    }
+  }
+}

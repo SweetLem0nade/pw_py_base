@@ -14,7 +14,4 @@ venv/
 # Logs
 *.log
 
-# Secure info
-!/tests/secure.json
-
 

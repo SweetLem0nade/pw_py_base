@@ -2,23 +2,23 @@ import logging
 
 import allure
 from playwright.sync_api import Browser
-from playwright.sync_api import Route, Request, ConsoleMessage, Dialog
+from playwright.sync_api import ConsoleMessage, Dialog
 
+from help.decorator_time_it import time_it
 from pages.procedure.notice_base import Notice
-from .demo_pages import DemoPages
-from .testcases import TestCases
-from .tree.tree_list import TreeList
+from pages.tree.tree_list import TreeList
+from settings import DEFAULT_TIMEOUT, TRACE_FILE
 
 
 class App:
-    def __init__(self, browser: Browser, base_url: str, **kwargs):
 
+    def __init__(self, browser: Browser, base_url: str, **kwargs):
         self.browser = browser
         self.context = self.browser.new_context(**kwargs)
+        self.context.set_default_timeout(DEFAULT_TIMEOUT)
         self.page = self.context.new_page()
         self.base_url = base_url
-        self.test_cases = TestCases(self.page)
-        self.demo_pages = DemoPages(self.page)
+
         self.tree_list = TreeList(self.page)
         self.notice_base = Notice(self.page)
 
@@ -34,7 +34,7 @@ class App:
         self.page.on('dialog', dialog_handler)
 
         # Start tracing before creating / navigating a page.
-        self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+        # self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
 
     @allure.step("Переход на секцию")
     def goto(self, endpoint: str, use_base_url=True):
@@ -43,11 +43,7 @@ class App:
         else:
             self.page.goto(endpoint)
 
-    @allure.step
-    def navigate_to(self, menu: str):
-        self.page.get_by_text(menu).click()
-        self.page.wait_for_load_state()
-
+    @time_it
     @allure.step("Авторизация через логин/пароль: " + "{login}/" + "{password}")
     def login(self, login: str, password: str):
         self.page.wait_for_load_state()
@@ -68,47 +64,11 @@ class App:
         self.page.get_by_role("button", name="Да").click()
         self.page.get_by_role("button", name="Войти").wait_for()
 
-    @allure.step
-    def create_test(self, test_name: str, test_description: str):
-        self.page.locator("#id_name").fill("hello")
-        self.page.fill("input[name='name']", test_name)
-        self.page.fill("textarea[name='description']", test_description)
-        self.page.click("input[type='submit']")
-
-    @allure.step
-    def click_menu_button(self):
-        self.page.click("//a[@class='menuBtn']")
-
-    @allure.step
-    def is_menu_button_visible(self):
-        return self.page.is_visible("//a[@class='menuBtn']")
-
-    @allure.step
-    def get_location(self):
-        return self.page.text_content("//div[@class='position']")
-
-    @allure.step
-    def intercept_request(self, url: str, payload: str):
-        def handler(route: Route, request: Request):
-            route.fulfill(status=200, body=payload)
-
-        self.page.route(url, handler)
-
-    @allure.step
-    def stop_intercept(self, url: str):
-        self.page.unroute(url)
-
-    @allure.step
-    def refresh_dashboard(self):
-        self.page.click('input')
-
-    @allure.step
-    def get_total_tests_stats(self):
-        return self.page.text_content('.total >> span')
-
-    @allure.step
+    @allure.step('Закрытие страницы и контекста')
     def close(self):
-        # Stop tracing and export it into a zip archive.
-        self.context.tracing.stop(path="../.reports/trace.zip")
+        try:
+            self.context.tracing.stop(path=TRACE_FILE)
+        except Exception:
+            pass
         self.page.close()
         self.context.close()

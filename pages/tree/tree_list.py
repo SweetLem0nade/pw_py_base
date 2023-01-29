@@ -5,7 +5,7 @@ from playwright.sync_api import Page
 from pages.tree.enum.tree import TreeProcedures
 
 
-class TreeList():
+class TreeList:
     def __init__(self, page: Page):
         self.page = page
         self.item_procedures_id = "#ext-treelistitem-1"
