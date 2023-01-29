@@ -1,16 +1,10 @@
-image: python:3.11
-#python:3.11
-
-default:
-  tags:
-    - shelllocal
-
 stages:
-  - test
+    - test
 
 run_tests:
-  stage: test
-#  before_script:
-#    - pip install -r requirements.txt
-  script:
-    - pytest -v
+    stage: test
+    image: python:3.9
+    before_script:
+        - pip install -r requirements.txt
+    script:
+        - pytest -v
