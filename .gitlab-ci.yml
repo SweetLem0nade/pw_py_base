@@ -1,4 +1,4 @@
-image: python:3.11-alpine
+image: python:3.11
 
 stages:
   - test
@@ -9,5 +9,7 @@ default:
 
 run_tests:
   stage: test
+  before_script:
+    - py -m pip install -r requirements.txt
   script:
     - pytest -v
