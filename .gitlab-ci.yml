@@ -10,4 +10,4 @@ default:
 run_tests:
   stage: test
   script:
-    - tox --recreate -c tox.ini
+    - tox -e py311
