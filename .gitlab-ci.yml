@@ -1,12 +1,13 @@
-image: python:3.11
+image: python:3.11-alpine
 
 stages:
   - test
 
-before_script:
-  - pip install -r requirements.txt
+default:
+  tags:
+    - shelllocal
 
-test:
+run_tests:
   stage: test
   script:
     - pytest -v
