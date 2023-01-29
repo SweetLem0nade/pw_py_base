@@ -1,0 +1,16 @@
+image: python:3-alpine
+#python:3.11
+
+default:
+  tags:
+    - shelllocal
+
+stages:
+  - test
+
+run_tests:
+  stage: test
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - pytest -v
