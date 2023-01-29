@@ -29,4 +29,4 @@ before_script:
 run_tests:
   stage: test
   script:
-    - python -m pytest tests/
+    - pytest -v
