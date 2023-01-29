@@ -11,5 +11,5 @@ before_script:
 run_tests:
   stage: test
   script:
-    - install tox
+    - pip install tox
     - tox -e py311
