@@ -16,8 +16,7 @@ cache:
 run_tests:
   stage: test
   before_script:
-    - python3 -V
-    - pip3 install virtualenv
+    - pip install virtualenv
     - virtualenv venv
     - source venv/bin/activate
   script:
