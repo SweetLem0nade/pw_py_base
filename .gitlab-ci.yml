@@ -7,9 +7,9 @@ default:
 
 before_script:
   - pip install -r requirements.txt
+  - playwright install
 
 run_tests:
   stage: test
   script:
-    - pip install tox
     - tox -e py311
