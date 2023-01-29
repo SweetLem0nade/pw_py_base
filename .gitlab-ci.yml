@@ -10,5 +10,4 @@ default:
 run_tests:
   stage: test
   script:
-    - pip install -r requirements.txt
-    - pytest -v
+    - tox --recreate -c tox.ini
