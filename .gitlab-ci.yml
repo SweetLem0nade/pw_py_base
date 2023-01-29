@@ -3,8 +3,9 @@ image: python 3.11
 stages:
   - test
 
-tags:
-  shelllocal
+default:
+  tags:
+    - shelllocal
 
 run_tests:
   stage: test
