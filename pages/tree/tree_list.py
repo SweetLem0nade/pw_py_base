@@ -1,7 +1,7 @@
-# -*- coding: UTF-8 -*-
 import allure
 from playwright.sync_api import Page
 
+from help.decorators import with_logging
 from pages.tree.enum.tree import TreeProcedures
 
 
@@ -14,6 +14,7 @@ class TreeList:
         self.item_procedure_grid_id = "#ext-treelistitem-4"
         self.dialog_procedure_picker = "//input[@name='eis_type']/../following-sibling::div"
 
+    @with_logging
     @allure.step("Открыть меню: {tree_type}")
     def procedure_tree_list(self, tree_type):
         self.page.locator(self.item_procedures_id).get_by_text(TreeProcedures.PROCEDURES,
@@ -26,6 +27,7 @@ class TreeList:
             case TreeProcedures.PROCEDURE_LIST:
                 self.page.locator(self.item_draft_grid_id).get_by_text(TreeProcedures.PROCEDURE_LIST).click()
 
+    @with_logging
     @allure.step("Создать способ закупки: {procedure_type}")
     def procedure_create(self, procedure_type):
         self.page.locator(self.dialog_procedure_picker).click()

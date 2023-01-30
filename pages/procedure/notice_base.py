@@ -1,8 +1,7 @@
-# -*- coding: UTF-8 -*-
-
 import allure
 from playwright.sync_api import Page
 
+from help.decorators import with_logging
 from help.helper import Helper
 from pages.procedure.enum.notice import Tab, CommonInfo, Footer
 
@@ -15,6 +14,7 @@ class Notice:
         self.tab_scroller_right = "//div[contains(@class,'x-box-scroller-right')][not(contains(@style,'display:none'))]"
         self.validate_container = "(//div[.='Редактировать проект закупки']/parent::div)[1]"
 
+    @with_logging
     @allure.step("Проверка формы 'Редактировать проект закупки'")
     def check_edit_draft_form(self):
         self.page.locator(self.validate_container).wait_for()
@@ -30,6 +30,7 @@ class Notice:
                 print('\n' + f"[Успешно найден текст]: {enum_list[n]}")
                 n += 1
 
+    @with_logging
     @allure.step("Вкладка: {tab_type}")
     def procedure_tab(self, tab_type):
         match tab_type:
@@ -57,6 +58,7 @@ class Notice:
                 self.page.wait_for_timeout(3000)
                 self.page.mouse.up()
 
+    @with_logging
     @allure.step("Кнопка (footer): {button_type}")
     def footer_button(self, button_type):
         match button_type:
@@ -68,7 +70,7 @@ class Notice:
                 self.page.get_by_role("button", name=Footer.BUTTON_PUBLISH).click()
 
     # Общая информация
-
+    @with_logging
     @allure.step("Наименование закупки: {self.procedure_name}'")
     def procedure_title(self):
         self.page.get_by_label(CommonInfo.LABEL_PROCEDURE_NAME).fill(self.procedure_name)
