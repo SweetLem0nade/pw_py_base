@@ -9,7 +9,6 @@ from _pytest.fixtures import SubRequest
 from playwright.sync_api import sync_playwright
 from pytest import fixture, hookimpl
 
-from help.decorators import with_logging
 from pages.application import App
 from settings import *
 
@@ -23,16 +22,13 @@ from settings import *
 #     :param request: pytest fixture
 #     https://docs.pytest.org/en/6.2.x/reference.html#std-fixture-request
 #     """
-#     logging.info('[Preconditions started]')
+#     logging.info('[preconditions started]')
 #     yield
-#     logging.info('postconditions started')
+#     logging.info('[postconditions started]')
 
 @fixture(scope='session')
 def get_playwright():
-    """
-    returns single instance of playwright itself
-    :return:
-    """
+    """returns single instance of playwright itself"""
     with sync_playwright() as playwright:
         yield playwright
 
@@ -65,24 +61,24 @@ def get_browser(get_playwright, request):
 
 
 @fixture(scope='session')
-def desktop_app(get_browser, request):
-    """Fixture of playwright for unauthorized tests"""
+def get_app_without_auth(get_browser, request):
+    """fixture of playwright for unauthorized tests"""
     base_url = request.config.getini('base_url')
     app = App(get_browser, base_url=base_url, **BROWSER_OPTIONS)
     app.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-    app.goto('/')
+    app.go_to_url('/')
     yield app
     app.close()
 
 
 @fixture(scope='session')
-def desktop_app_auth(desktop_app, request):
-    """Fixture of playwright for authorized tests"""
+def get_app_with_auth(get_app_without_auth, request):
+    """fixture of playwright for authorized tests"""
     users = request.config.getoption('--users')
     config = load_config(request.session.fspath.strpath, users)
-    app = desktop_app
+    app = get_app_without_auth
     role = request.param
-    app.login(**config['users'][role])
+    app.auth_by_login_password(**config['users'][role])
     # print(f'\n[Авторизован под пользователем]: {role}\n')
     yield app
 
@@ -93,7 +89,7 @@ def pytest_addoption(parser):
     parser.addini('login_url', help='master-corp', default='https://platform223-master-corp.roseltorg.tech/login')
     parser.addini('device', help='test environment', default='')
     parser.addini('browser', help='browser for test run', default='chromium')
-    parser.addini('headless', help='run browser in headless mode', default='True')
+    parser.addini('headless', help='run browser in headless mode', default='False')
 
 
 def load_config(project_path: str, file: str) -> dict:
@@ -114,13 +110,13 @@ def pytest_runtest_makereport(item, call):
 
 
 @fixture(scope='function', autouse=True)
-def attach_screenshot_and_trace(desktop_app, request):
+def attach_screenshot_and_trace(get_app_without_auth, request):
     yield
     if request.node.result_call.failed:
         for arg in request.node.funcargs.values():
             if isinstance(arg, App):
                 try:
-                    desktop_app.context.tracing.stop(path=TRACE_FILE_DIR)
+                    get_app_without_auth.context.tracing.stop(path=TRACE_FILE_DIR)
                 except Exception:
                     pass
                 allure.attach(
@@ -136,6 +132,7 @@ def attach_screenshot_and_trace(desktop_app, request):
 
 @fixture(scope='session', autouse=True)
 def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
+    """function to add data for allure report in environment.properties"""
     environment_properties = dict()
 
     def maker(key: str, value: Any):

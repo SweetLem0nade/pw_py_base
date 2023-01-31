@@ -42,7 +42,7 @@ class App:
 
     @with_logging
     @allure.step("Переход на секцию")
-    def goto(self, endpoint: str, use_base_url=True):
+    def go_to_url(self, endpoint: str, use_base_url=True):
         if use_base_url:
             self.page.goto(self.base_url + endpoint)
         else:
@@ -50,7 +50,7 @@ class App:
 
     @with_logging
     @allure.step("Авторизация через логин/пароль: " + "{login}/" + "{password}")
-    def login(self, login: str, password: str):
+    def auth_by_login_password(self, login: str, password: str):
         self.page.wait_for_load_state()
         self.page.get_by_placeholder("Введите E-mail").fill(login)
         self.page.get_by_placeholder("Ваш пароль").fill(password)

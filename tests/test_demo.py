@@ -1,6 +1,5 @@
 import pytest
 
-from help.decorators import with_logging
 from pages.procedure.enum.procedure_type import Corp
 from pages.tree.enum.tree import TreeProcedures
 
@@ -10,32 +9,29 @@ class TestAuth:
     # [FIXTURES]
 
     @pytest.fixture()
-    def create_draft(self, desktop_app_auth):
-        desktop_app_auth.tree_list.procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE)
-        desktop_app_auth.tree_list.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+    def create_draft(self, get_app_with_auth):
+        get_app_with_auth.tree_list.procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE)
+        get_app_with_auth.tree_list.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
 
     # [TEST DATA]
 
     params_test01 = {'argnames': 'login, password',
-                     'argvalues': [('testoos@yandex.ru', '12345678WorK'), ('rg_zak20@gmail.ru1', 'Zak12345')],
+                     'argvalues': [('testoos@yandex.ru', '12345678WorK'), ('rg_zak20@gmail.ru', 'Zak12345')],
                      'ids': ['auth with: testoos@yandex.ru', 'auth with: rg_zak20@gmail.ru']}
 
     # [TESTS]
 
-    @with_logging
     @pytest.mark.usefixtures()
     @pytest.mark.parametrize(**params_test01)
-    def test01_authorization(self, desktop_app, login, password):
-        desktop_app.login(login=login, password=password)
-        desktop_app.logout_by_button()
+    def test01_authorization(self, get_app_without_auth, login, password):
+        get_app_without_auth.auth_by_login_password(login=login, password=password)
+        get_app_without_auth.logout_by_button()
 
-    @with_logging
-    @pytest.mark.parametrize('desktop_app_auth', ['customer1'], indirect=True)
-    def test_create_procedure(self, desktop_app_auth):
-        desktop_app_auth.tree_list.procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE)
-        desktop_app_auth.tree_list.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+    @pytest.mark.parametrize('get_app_with_auth', ['customer1'], indirect=True)
+    def test_create_procedure(self, get_app_with_auth):
+        get_app_with_auth.tree_list.procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE)
+        get_app_with_auth.tree_list.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
 
-    @with_logging
-    @pytest.mark.parametrize('desktop_app_auth', ['customer1'], indirect=True)
-    def test_create_procedure_validate(self, desktop_app_auth, create_draft):
-        desktop_app_auth.notice_base.check_edit_draft_form()
+    @pytest.mark.parametrize('get_app_with_auth', ['customer1'], indirect=True)
+    def test_create_procedure_validate(self, get_app_with_auth, create_draft):
+        get_app_with_auth.notice_base.check_edit_draft_form()
