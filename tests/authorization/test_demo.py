@@ -25,7 +25,7 @@ class TestAuth:
             .logout_by_button()
 
     @with_logging
-    @pytest.mark.parametrize('app_authorized', ['customer2'], indirect=True)
+    @pytest.mark.parametrize('app_authorized', ['customer1'], indirect=True)
     def test_create_procedure(self, app_authorized):
         app_authorized.tree_list \
             .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
