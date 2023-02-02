@@ -21,14 +21,6 @@ default:
   tags:
     - localshell
 
-before_script:
-  - python --version
-  - pip install virtualenv
-  - virtualenv venv
-  - venv/Scripts/activate
-  - pip install -r requirements.txt
-  - playwright install
-
 run_tests:
     stage: test
     artifacts:
@@ -36,9 +28,14 @@ run_tests:
         paths:
             - allure_results
         expire_in: 1 day
-    image: python:3.9
+    image: python:3.11
     before_script:
-        - pip install -r requirements.txt
+      - python --version
+      - pip install virtualenv
+      - virtualenv venv
+      - venv/Scripts/activate
+      - pip install -r requirements.txt
+      - playwright install
     script:
         - pytest -v --alluredir=allure_results
     allow_failure: true
@@ -46,7 +43,7 @@ run_tests:
 # Copy the results of previous execution.
 history_copy:
     stage: history_copy
-    image: python:3.9
+    image: python:3.11
     artifacts:
         when: always
         paths:
