@@ -4,7 +4,7 @@ import allure
 from playwright.sync_api import Browser
 from playwright.sync_api import ConsoleMessage, Dialog
 
-from help.decorators import with_logging
+from help.loguru_decorator import with_logging
 from pages.procedure.notice_base import Notice
 from pages.tree.tree_list import TreeList
 from settings import DEFAULT_TIMEOUT, TRACE_FILE_DIR, IS_DIALOG_HANDLER, IS_CONSOLE_HANDLER
@@ -47,6 +47,7 @@ class App:
             self.page.goto(self.base_url + endpoint)
         else:
             self.page.goto(endpoint)
+        return self
 
     @with_logging
     @allure.step("Авторизация через логин/пароль: " + "{login}/" + "{password}")
@@ -56,11 +57,13 @@ class App:
         self.page.get_by_placeholder("Ваш пароль").fill(password)
         self.page.get_by_role("button", name="Войти").click()
         self.page.get_by_role("link", name="Список лотов").nth(0).wait_for()
+        return self
 
     @with_logging
     @allure.step("Выход с секции через ссылку")
     def logout_by_link(self):
         self.page.goto('https://platform223-develop-corp-corp.roseltorg.tech/#logout')
+        return self
 
     @with_logging
     @allure.step("Выход с секции через боковое меню")
@@ -70,6 +73,7 @@ class App:
         self.page.get_by_text("Будет осуществлен выход из системы. Вы подтверждаете действие?").wait_for()
         self.page.get_by_role("button", name="Да").click()
         self.page.get_by_role("button", name="Войти").wait_for()
+        return self
 
     @with_logging
     @allure.step('Закрытие страницы и контекста')

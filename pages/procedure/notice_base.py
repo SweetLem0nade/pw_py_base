@@ -1,9 +1,10 @@
 import allure
+from loguru import logger
 from playwright.sync_api import Page
 
-from help.decorators import with_logging
+from help.loguru_decorator import with_logging
 from help.helper import Helper
-from pages.procedure.enum.notice import Tab, CommonInfo, Footer
+from pages.procedure.enum.notice_rq import Tab, CommonInfo, Footer
 
 
 class Notice:
@@ -19,15 +20,18 @@ class Notice:
     def check_edit_draft_form(self):
         self.page.locator(self.validate_container).wait_for()
         enum_list = list(map(lambda x: x.value, CommonInfo._member_map_.values()))
-        enum_list.insert(6, self.page.url[-6:])
-        enum_list.insert(1, Helper.notice_create_time(tz='+03:00'))
-        enum_list.insert(3, Helper.notice_create_time(tz='+03:00'))
+        suiz_text = self.page.url[-6:]
+        create_time_text = Helper.notice_create_time(tz='+03:00')
+        enum_list.insert(1, create_time_text)
+        enum_list.insert(3, create_time_text)
+        enum_list.insert(6, suiz_text)
         n = 0
         for i in enum_list:
             with allure.step(f"Проверка текста: {enum_list[n]}"):
                 assert (self.page.get_by_role("tabpanel", name=Tab.TAB_COMMON_INFO).get_by_text(i, exact=True).
                         first.is_visible()), '\n' + f"Ожидаемый текст не найден: {enum_list[n]}"
-                print('\n' + f"[Успешно найден текст]: {enum_list[n]}")
+                # print('\n' + f"[Успешно найден текст]: {enum_list[n]}")
+                logger.info(f"[Успешно найден текст]: {enum_list[n]}")
                 n += 1
 
     @with_logging

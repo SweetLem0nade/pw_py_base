@@ -11,18 +11,21 @@ The type checker wouldn't raise a warning.
 """
 
 import functools
-import logging
+import sys
 from time import perf_counter
 from typing import Callable, ParamSpec, TypeVar
 
-BOLD_YELLOW = '\033[1m\033[93m'
-RESET_COLOR = '\033[0m'
+from loguru import logger
+
+logger.remove()
+logger.add(sys.stdout, format='{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}', level='INFO')
+logger.add(sys.stderr, colorize=True, format='<b>{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}</b>', level='ERROR')
 
 # First, create the generic types
 # TypeVar represents a single value
-WrappedReturn = TypeVar("WrappedReturn")
+WrappedReturn = TypeVar('WrappedReturn')
 # ParamSpec represents args and kwargs of a function signature
-WrappedParams = ParamSpec("WrappedParams")
+WrappedParams = ParamSpec('WrappedParams')
 
 
 # Change the decorator definitions to reflect the generic types
@@ -31,11 +34,11 @@ def with_logging(func: Callable[WrappedParams, WrappedReturn]) -> Callable[Wrapp
     # Assign generic types to the args and kwargs
     def wrapper(*args: WrappedParams.args, **kwargs: WrappedParams.kwargs) -> WrappedReturn:
         start_time = perf_counter()
-        logging.info(f"Executing {BOLD_YELLOW}{func.__name__}{RESET_COLOR}")
+        logger.info(f'Executing {func.__name__}')
         value = func(*args, **kwargs)
         end_time = perf_counter()
         run_time = end_time - start_time
-        logging.info(f"Completed {BOLD_YELLOW}{func.__name__}{RESET_COLOR} in {run_time:.2f} seconds")
+        logger.info(f'Completed {func.__name__} in {run_time:.2f} seconds')
         return value
 
     return wrapper

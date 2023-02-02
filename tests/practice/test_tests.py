@@ -1,5 +1,8 @@
+
 from datetime import datetime
-from pages.procedure.enum.notice import CommonInfo
+from data.test_data import Test_01
+from pages.procedure.enum.notice_rq import CommonInfo
+from loguru import logger
 
 
 def test_test1():
@@ -18,9 +21,11 @@ def test_test2():
     print('\n' + f"text: {list_enum}")
     print('\n' + f"text: {CommonInfo.LABEL_SUIZ.value}")
 
-# def test_test3():
-#     print(platform.python_version_tuple())
-#     print(platform.python_version())
-#     print(platform.python_build())
+
+def test_test3():
+    logger.info(Test_01.argnames)
+    logger.info(Test_01.argvalues)
+    logger.info(Test_01.ids)
+    logger.info(Test_01.__dict__)
 
 

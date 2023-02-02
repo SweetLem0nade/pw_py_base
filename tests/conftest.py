@@ -2,7 +2,8 @@ import json
 import os.path
 import platform
 from os import path
-from typing import Any, Callable, Optional
+from typing import Any, Optional
+from typing import Callable
 
 import allure
 from _pytest.fixtures import SubRequest
@@ -15,13 +16,6 @@ from settings import *
 
 # @fixture(autouse=True, scope='session')
 # def preconditions(request):
-#     """
-#     Global fixtures.
-#     Run automatically before all tests and executes part before yield statement as test precondition.
-#     Executes code after yield statement after last test executed as test post conditions
-#     :param request: pytest fixture
-#     https://docs.pytest.org/en/6.2.x/reference.html#std-fixture-request
-#     """
 #     logging.info('[preconditions started]')
 #     yield
 #     logging.info('[postconditions started]')
@@ -29,6 +23,7 @@ from settings import *
 @fixture(scope='session')
 def get_playwright():
     """returns single instance of playwright itself"""
+
     with sync_playwright() as playwright:
         yield playwright
 
@@ -36,6 +31,7 @@ def get_playwright():
 @fixture(scope='session', params=['chromium'], ids=['chromium'])
 def get_browser(get_playwright, request):
     """params and ids possible params: ['chromium', 'firefox', 'webkit']"""
+
     browser = request.param
     # save browser type to env variable so fixtures and tests can get current browser
     # Needed to skip unused browser-test combinations
@@ -61,8 +57,9 @@ def get_browser(get_playwright, request):
 
 
 @fixture(scope='session')
-def get_app_without_auth(get_browser, request):
-    """fixture of playwright for unauthorized tests"""
+def app_not_authorized(get_browser, request):
+    """returns start page with browser options and tracing"""
+
     base_url = request.config.getini('base_url')
     app = App(get_browser, base_url=base_url, **BROWSER_OPTIONS)
     app.context.tracing.start(screenshots=True, snapshots=True, sources=True)
@@ -72,11 +69,12 @@ def get_app_without_auth(get_browser, request):
 
 
 @fixture(scope='session')
-def get_app_with_auth(get_app_without_auth, request):
-    """fixture of playwright for authorized tests"""
+def app_authorized(app_not_authorized, request):
+    """app_page with authorization"""
+
     users = request.config.getoption('--users')
     config = load_config(request.session.fspath.strpath, users)
-    app = get_app_without_auth
+    app = app_not_authorized
     role = request.param
     app.auth_by_login_password(**config['users'][role])
     # print(f'\n[Авторизован под пользователем]: {role}\n')
@@ -89,11 +87,12 @@ def pytest_addoption(parser):
     parser.addini('login_url', help='master-corp', default='https://platform223-master-corp.roseltorg.tech/login')
     parser.addini('device', help='test environment', default='')
     parser.addini('browser', help='browser for test run', default='chromium')
-    parser.addini('headless', help='run browser in headless mode', default='False')
+    parser.addini('headless', help='run browser in headless mode', default='True')
 
 
 def load_config(project_path: str, file: str) -> dict:
     """request.session.fspath.strpath - path to project root"""
+
     config_file = os.path.join(project_path, file)
     with open(config_file) as cfg:
         return json.loads(cfg.read())
@@ -110,13 +109,13 @@ def pytest_runtest_makereport(item, call):
 
 
 @fixture(scope='function', autouse=True)
-def attach_screenshot_and_trace(get_app_without_auth, request):
+def attach_screenshot_and_trace(app_not_authorized, request):
     yield
     if request.node.result_call.failed:
         for arg in request.node.funcargs.values():
             if isinstance(arg, App):
                 try:
-                    get_app_without_auth.context.tracing.stop(path=TRACE_FILE_DIR)
+                    app_not_authorized.context.tracing.stop(path=TRACE_FILE_DIR)
                 except Exception:
                     pass
                 allure.attach(
@@ -133,6 +132,7 @@ def attach_screenshot_and_trace(get_app_without_auth, request):
 @fixture(scope='session', autouse=True)
 def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
     """function to add data for allure report in environment.properties"""
+
     environment_properties = dict()
 
     def maker(key: str, value: Any):

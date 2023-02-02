@@ -2,10 +2,14 @@ from enum import StrEnum
 
 
 class Header(StrEnum):
+    """Статичный хедер на открытой форме"""
+
     HEADER_MAIN = 'Редактировать проект закупки'
 
 
 class Tab(StrEnum):
+    """Вкладки"""
+
     TAB_COMMON_INFO = 'Общая информация'
     TAB_PUBLICTION_ORDER = 'Порядок размещения'
     TAB_LOT_LIST = 'Список лотов'
@@ -15,6 +19,9 @@ class Tab(StrEnum):
 
 
 class CommonInfo(StrEnum):
+    """Вкладка: Общая информация """
+
+    # Контейнер: Сведения о закупке
     HEADER_PURCHASE_INFO = 'Сведения о закупке'
     LABEL_CREATED = 'Создано:'
     # LABEL_CREATED_VALUE = Helper.notice_create_time(tz='+03:00')
@@ -25,7 +32,7 @@ class CommonInfo(StrEnum):
     LABEL_SUIZ = 'СУИЗ:'
     # LABEL_SUIZ_VALUE = Helper.suiz_id(self)
     LABEL_PURCHASE_METHOD = 'Способ закупки ЭТП:'
-    LABEL_PURCHASE_METHOD_VALUE = 'Без кода закупки (недоступна интеграция с ЕИС)'
+    LABEL_PURCHASE_METHOD_VALUE = 'Запрос котировок (цен)'
     LABEL_COMPARISON_BASIS = 'Базис сравнения:'
     LABEL_COMPARISON_BASIS_WITH_NDS = 'С НДС'
     LABEL_COMPARISON_BASIS_WITHOUT_NDS = 'Без НДС'
@@ -38,6 +45,7 @@ class CommonInfo(StrEnum):
     LABEL_LIMITED = 'Процедура с ограниченным участием',
     LABEL_INCREASE_PRICE = 'Разрешается подавать заявки с ценой выше НМЦ лота'
 
+    # Контейнер: Сведения о закупке
     HEADER_ORG_INFO = 'Сведения об организаторе'
     LABEL_ORG_NAME = 'Наименование организации:'
     LABEL_INN = 'ИНН:'
@@ -54,6 +62,8 @@ class CommonInfo(StrEnum):
 
 
 class Footer(StrEnum):
+    """Статичный хедер на открытой форме"""
+
     BUTTON_CLOSE = 'Закрыть'
     BUTTON_SAVE = 'Сохранить'
     BUTTON_PUBLISH = 'Опубликовать'

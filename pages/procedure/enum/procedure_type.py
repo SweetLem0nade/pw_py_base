@@ -4,6 +4,8 @@ from enum import StrEnum
 # ТИПЫ ПРОЦЕДУР
 
 class Corp(StrEnum):
+    """Список в выпадашке при создании закупок"""
+
     AUCTION_WITHOUT_EIS = ''
     AUCTION_EIS = ''
     COMPETITION_WITHOUT_EIS = ''
