@@ -1,6 +1,6 @@
 
 from datetime import datetime
-from data.test_data import Test_01
+from data.data_test import Test_01
 from pages.procedure.enum.notice_rq import CommonInfo
 from loguru import logger
 

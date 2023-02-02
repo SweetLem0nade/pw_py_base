@@ -1,6 +1,6 @@
 import pytest
 
-from data.test_data import Test_01
+from data.data_test import Test_01
 from help.loguru_decorator import with_logging
 from pages.procedure.enum.procedure_type import Corp
 from pages.tree.enum.tree import TreeProcedures
