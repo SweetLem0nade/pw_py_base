@@ -13,3 +13,4 @@ venv/
 
 # Logs
 *.log
+!/tests/practice/test_tests.py

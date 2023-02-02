@@ -14,7 +14,6 @@ import functools
 import sys
 from time import perf_counter
 from typing import Callable, ParamSpec, TypeVar
-
 from loguru import logger
 
 logger.remove()

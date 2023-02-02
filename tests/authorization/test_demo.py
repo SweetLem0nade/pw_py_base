@@ -9,6 +9,7 @@ from pages.tree.enum.tree import TreeProcedures
 class TestAuth:
 
     # [ FIXTURES ]
+
     @with_logging
     @pytest.fixture()
     def create_draft(self, app_not_authorized):
@@ -17,6 +18,7 @@ class TestAuth:
             .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
 
     # [ TESTS ]
+
     @with_logging
     @pytest.mark.parametrize(**Test_01.__dict__)
     def test01_authorization(self, app_not_authorized, login, password):
