@@ -51,8 +51,8 @@ history_copy:
     expire_in: 1 day
   script:
 #    - sudo add-apt-repository universe
-    - apt-get update -y
-    - apt-get install p7zip-full
+    - apt update
+    - apt install p7zip-full -y
     - echo "DOWNLOADING ARTIFACTS.ZIP FROM - ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"
     - 'curl --location --output artifacts.zip "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"'
     - 7z x artifacts.zip
