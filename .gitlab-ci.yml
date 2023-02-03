@@ -44,16 +44,8 @@ default:
     - mkdir backup && cd backup || true
     - "curl --location --output report.zip --request GET \"https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
     - (unzip report.zip) || true
-    - (chmod -R 777 public) || true
     - cd ../
-    - cd allure-results
-    - cd ../
-    - ls
-    - '[ ! -d "history" ] && mkdir history && cd ../ || true'
-    - ls
-    - cd allure-results/history
-    - ls
-    - (cp -R backup/public/history/ allure-results/history) || true
+    - (cp -R backup/public/history/ allure-results/) || true
 
 .test_template: &test_template
   allow_failure: true
