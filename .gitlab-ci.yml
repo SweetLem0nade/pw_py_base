@@ -37,8 +37,8 @@ default:
 .test_template: &test_template
   allow_failure: true
   stage: test
+  image: python:3.11
   script:
-    - apt-get install python3-venv
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
