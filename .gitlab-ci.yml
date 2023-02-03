@@ -43,20 +43,18 @@ run_tests:
 # Copy the results of previous execution.
 history_copy:
   stage: history_copy
-  image: python:3.11
+  image: python:3.11-slim-buster
   artifacts:
     when: always
     paths:
       - allure_results
     expire_in: 1 day
   script:
-    - add-apt-repository universe
-    - apt update
-    - apt install p7zip-full -y
     - echo "DOWNLOADING ARTIFACTS.ZIP FROM - ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"
     - 'curl --location --output artifacts.zip "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"'
-    - ls "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"
-    - 7z x artifacts.zip
+#    - ls "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/with-pipeline/download?job=pages&job_token=${CI_JOB_TOKEN}"
+    - apk add unzip
+    - unzip artifacts.zip
     - chmod -R 777 public
     - cp ./public/history/* ./allure_results
 
