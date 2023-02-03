@@ -51,7 +51,6 @@ history_copy:
             - allure_results
         expire_in: 1 day
     script:
-        - apt-get install -y unzip
         - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
         - unzip artifacts.zip
         - chmod -R 777 public
@@ -78,6 +77,7 @@ pages:
   script:
     - mkdir public
     - cp -r ./allure-report/* public
+    - echo: "ALLURE REPORT HERE: https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/{CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
   artifacts:
     paths:
       - public
