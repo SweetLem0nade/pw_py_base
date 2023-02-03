@@ -1,69 +1,79 @@
 stages:
-  - testing # Запуск тестов
-  - history_copy # Копирование результата тестов из предыдущего запуска тестов
-  - reports # Генерация отчета
-  - deploy # Публикация отчета на gitlab pages
+  - test
+  - allure
+  - deploy
 
-docker_job:
-  stage: testing
+default:
   tags:
     - docker
-  image: mcr.microsoft.com/playwright:v1.30.0-focal
-  before_script:
-    - apt-get install python3-pip python-dev
-    - pip install -r requirements.txt
-    - python -m playwright install
-  script:
-    - pytest -n=1 --alluredir=./allure-results tests/
 
+#run_tests:
+#  stage: test
+#  artifacts:
+#    when: always
+#    paths:
+#      - allure_results
+#    expire_in: 1 day
+#  image: python:3.11
+#  before_script:
+#    - python3 -m venv venv
+#    - source venv/bin/activate
+#    - pip install --upgrade pip
+#    - pip install -r requirements.txt
+#    - playwright install chromium
+#  script:
+#    - pytest -v --alluredir=allure_results
+#  allow_failure: true
+
+.download_history: &download_history
+  after_script:
+    - apt-get install -y unzip
+    - mkdir backup && cd backup || true
+    - "curl --location --output report.zip --request GET \"https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
+    - (unzip report.zip) || true
+    - cd ../
+    - (cp -r backup/public/history/ allure-results/history) || true
+
+.test_template: &test_template
   allow_failure: true
+  stage: test
+  script:
+    - pytest -v --alluredir=allure_results
   artifacts:
     when: always
     paths:
-      - ./allure-results
-    expire_in: 1 day
+      - allure-results/
 
-history_job:
-  stage: history_copy
-  tags:
-    - docker
-  image: storytel/alpine-bash-curl
-  script:
-    - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/master/download?job=pages&job_token=$CI_JOB_TOKEN"'
-    - apk add unzip
-    - unzip artifacts.zip
-    - chmod -R 777 public
-    - cp -r ./public/history ./allure-results
-  allow_failure: true
-  artifacts:
-    paths:
-      - ./allure-results
-    expire_in: 1 day
-  rules:
-    - when: always
+smoke:
+  <<: *test_template
+  <<: *download_history
 
-allure_job:
-  stage: reports
-  tags:
-    - docker
+allure_report:
+  stage: allure
+  when: always
   image: frankescobar/allure-docker-service
+  dependencies:
+    - smoke
   script:
-     - allure generate -c ./allure-results -o ./allure-report
+    - allure generate -c allure_results -o allure-report
   artifacts:
+    when: always
     paths:
-      - ./allure-results
-      - ./allure-report
-    expire_in: 1 day
-  rules:
-    - when: always
+      - allure-report/
+      - allure-results/
+  only:
+    - master
 
 pages:
   stage: deploy
+  when: always
+  dependencies:
+    - allure_report
   script:
-    - mkdir public
-    - mv ./allure-report/* public
+    - mv allure-report/ public/
   artifacts:
     paths:
       - public
-  rules:
-    - when: always
+    expire_in: 30 days
+  only:
+    - master
