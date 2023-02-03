@@ -32,8 +32,7 @@ history_copy:
     expire_in: 1 day
   script:
     - 'curl -v --location --output artifacts.zip --header "PRIVATE-TOKEN: glpat-n1AL22EPW1_CL7Jh9y6T" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/with-pipeline/download?job=pages"'
-    - ls
-    - vim artifacts.zip
+    - ls -l
     - apt-get update && apt install p7zip-full -y
     - 7z x artifacts.zip
     - chmod -R 777 public
@@ -43,11 +42,11 @@ generate_report:
   stage: generate_report
   image: frankescobar/allure-docker-service
   script:
-    - allure generate -c ./allure_results -o ./allure-report
+    - allure generate -c $CI_PROJECT_DIR/allure_results -o $CI_PROJECT_DIR/allure-report
   artifacts:
     paths:
-      - ./allure-results
-      - ./allure-report
+      - $CI_PROJECT_DIR/allure-results
+      - $CI_PROJECT_DIR/allure-report
     expire_in: 1 day
   rules:
     - when: always
@@ -56,7 +55,7 @@ pages:
   stage: report
   script:
     - mkdir public
-    - cp -r ./allure-report/* public
+    - cp -r $CI_PROJECT_DIR/allure-report/* public
   artifacts:
     paths:
       - public
