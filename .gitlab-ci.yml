@@ -30,12 +30,14 @@ default:
     - mkdir backup && cd backup || true
     - "curl --location --output report.zip --request GET \"https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
     - (unzip report.zip) || true
-#    - (chmod -R 777 public) || true
-#    - ls
-#    - cd ../
-#    - ls
-#    - cd allure-results/
-#    - ls
+    - (chmod -R 777 public) || true
+    - ls
+    - cd ../
+    - ls
+    - cd allure-results/
+    - ls
+    - cd ../
+    - ls
     - (cp -r backup/public/history/ allure-results/history) || true
 
 .test_template: &test_template
