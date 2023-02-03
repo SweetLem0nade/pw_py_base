@@ -13,7 +13,7 @@
 
 stages:
   - test
-  - history_copy
+  #  - history_copy
   - generate_report
   - report
 
@@ -34,26 +34,31 @@ run_tests:
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    - playwright install
+    - playwright install chromium
     - playwright install-deps
   script:
     - pytest -v --alluredir=allure_results
-  allow_failure: true
-
-# Copy the results of previous execution.
-history_copy:
-  stage: history_copy
-  image: python:3.11
-  artifacts:
-    when: always
-    paths:
-      - allure_results
-    expire_in: 1 day
-  script:
+  after_script:
     - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
     - unzip artifacts.zip
     - chmod -R 777 public
     - cp ./public/history/* ./allure_results
+  allow_failure: true
+
+# Copy the results of previous execution.
+#history_copy:
+#  stage: history_copy
+#  image: python:3.11
+#  artifacts:
+#    when: always
+#    paths:
+#      - allure_results
+#    expire_in: 1 day
+#  script:
+#    - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
+#    - unzip artifacts.zip
+#    - chmod -R 777 public
+#    - cp ./public/history/* ./allure_results
 
 # The job will use another image that has the allure installed
 # The script will generate the report from the alluredir folder into a new folder “allure_report”.
