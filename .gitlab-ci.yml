@@ -44,6 +44,7 @@ default:
     - pip install --upgrade pip
     - pip install -r requirements.txt
     - playwright install chromium
+    - playwright install-deps
     - pytest -v --alluredir=allure_results
   artifacts:
     when: always
