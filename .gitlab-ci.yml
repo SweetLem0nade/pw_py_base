@@ -1,32 +1,71 @@
-# Change pip's cache directory to be inside the project directory since we can
-# only cache local items.
-variables:
-  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-
-# Pip's cache doesn't store the python packages
-# If you want to also cache the installed packages, you have to install
-# them in a virtualenv and cache it as well.
-cache:
-  paths:
-    - .cache/pip
-    - venv/
-
 stages:
-  - test
+  - testing # Запуск тестов
+  - history_copy # Копирование результата тестов из предыдущего запуска тестов
+  - reports # Генерация отчета
+  - deploy # Публикация отчета на gitlab pages
 
-default:
+docker_job: # Название job
+  stage: testing # Первый stage, который нужно выполнить
   tags:
-    - localshell
-
-before_script:
-  - python --version  # For debugging
-  - pip install virtualenv
-  - virtualenv venv
-  - venv/Scripts/activate
-  - pip install -r requirements.txt
-  - playwright install
-
-run_tests:
-  stage: test
+    - docker # С помощью этого тега gitlab поймет, какой раннер нужно запустить. Он запустит докер контейнер, из образа, который мы указывали в 6 шаге регистрации раннера.
+  image: python:3.11 # Нужно указать образ, который будет использоваться для запуска тестов.
+  before_script:
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - playwright install-deps
+    - playwright install chromium
   script:
-    - python -m pytest tests/
+    - pytest -n=1 --alluredir=./allure-results tests/authorization/test_demo.py # Запускаем тесты параллельно(-n=4 обеспечивает нам это), указав папку с результатами тестов через --alluredir=
+  allow_failure: true # Это позволит нам продолжить выполнение пайплайна в случае, если тесты упали.
+  artifacts: # Сущность, с помощью которой, мы сохраним результат тестирования.
+    when: always # Сохранять всегда
+    paths:
+      - ./allure-results # Здесь будет сохранен отчет
+    expire_in: 1 day # Да, он будет удален через день. Нет смысла хранить его в течение длительного срока.
+
+history_job: # Название job
+  stage: history_copy # Это второй stage, который нужно выполнить
+  tags:
+    - docker # Пользуемся тем же самым раннером
+  image: storytel/alpine-bash-curl # Но теперь укажем раннеру использовать другой образ, для того чтобы скачать результаты теста из предыдущего пайплайна. Нам же нужна история тестов, верно?
+  script:
+    - 'curl -v --location --output artifacts.zip "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/master/download?job=pages&job_token=$CI_JOB_TOKEN"'  # С помощью api гитлаба скачиваем файлы из job, который будет указан ниже. Обратите внимание на текст на русском в ссылке. Очень важно указать вместо текста и скобок номер вашего репозиториия
+    - apk add unzip # Образ, используемый в этом шаге по умолчанию не имеет утилиты unzip, по этой причине мы добавляем её в контейнер
+    - unzip artifacts.zip # Распаковываем файлы
+    - chmod -R 777 public # Даем права любые манипуляции с содержимым
+    - cp -r ./public/history ./allure-results # Копируем историю в папку с результатами теста
+  allow_failure: true # Так как при первом запуске пайплайна истории нет, это позволит нам избежать падения пайплайна. В дальнейшем эту строчку можно спокойно удалить.
+  artifacts:
+    paths:
+      - ./allure-results # Сохраняем данные
+    expire_in: 1 day
+  rules:
+    - when: always # Сохранять всегда
+
+allure_job: # Название job 
+  stage: reports # Третий stage, который будет выполнен
+  tags:
+    - docker # Пользуемся тем же самым раннером
+  image: frankescobar/allure-docker-service # Указываем раннеру использовать образ с allure. В нем мы будем генерировать отчет.
+  script:
+    - allure generate -c ./allure-results -o ./allure-report # Генерируем отчет из ./allure-results внутрь папки ./allure-report
+  artifacts:
+    paths:
+      - ./allure-results # Примонтируем две этих директории для получения результатов тестирования и генерации отчетов соответственно
+      - ./allure-report
+    expire_in: 1 day
+  rules:
+    - when: always
+
+pages: # Названием этой job говорим гитлабу, чтобы захостил результат у себя в pages
+  stage: deploy # Четвертый stage, который будет выполнен
+  script:
+    - mkdir public # Создаем папку public. По умолчанию гитлаб хостит в gitlab pages только из папки public
+    - mv ./allure-report/* public # Перемещаем в папку public сгенерированный отчет.
+  artifacts:
+    paths:
+      - public
+  rules:
+    - when: always
