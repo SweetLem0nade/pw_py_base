@@ -77,7 +77,7 @@ pages:
   script:
     - mkdir public
     - cp -r ./allure-report/* public
-    - echo: "ALLURE REPORT HERE: https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/{CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
+    - echo "ALLURE REPORT HERE - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/{CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
   artifacts:
     paths:
       - public
