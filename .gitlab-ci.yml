@@ -38,6 +38,7 @@ default:
   allow_failure: true
   stage: test
   script:
+    - apt-get install python3-venv
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
@@ -76,6 +77,7 @@ pages:
     - allure_report
   script:
     - mv allure-report/ public/
+    - echo "ALLURE REPORT HERE - https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/build/reports/allure-report/allureReport/index.html"
   artifacts:
     paths:
       - public
