@@ -49,9 +49,9 @@ default:
     - cd ../
     - ls
     - cd allure-results/
-#    - mkdir history && cd ../ || true
+    - '[ ! -d "history" ] && mkdir history && cd ../ || true'
     - ls
-    - (cp -r 'backup/public/history/' 'allure-results/history/') || true
+    - (cp -R backup/public/history/ allure-results/history/) || true
 
 .test_template: &test_template
   allow_failure: true
@@ -80,7 +80,7 @@ allure_report:
   dependencies:
     - smoke
   script:
-    - allure serve allure-results/ --port 8888
+    - allure generate -c allure_results -o allure-report
   artifacts:
     when: always
     paths:
