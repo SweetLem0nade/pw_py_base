@@ -10,7 +10,11 @@ docker_job: # Название job
     - docker # С помощью этого тега gitlab поймет, какой раннер нужно запустить. Он запустит докер контейнер, из образа, который мы указывали в 6 шаге регистрации раннера.
   image: python:3.11-alpine # Нужно указать образ, который будет использоваться для запуска тестов.
   before_script:
-    - pip install -r requirements.txt # Устанавливаем пакеты в поднятом контейнере перед запуском самих тестов
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - playwright install chromium
   script:
     - pytest -n=1 --alluredir=./allure-results tests/authorization/test_demo.py # Запускаем тесты параллельно(-n=4 обеспечивает нам это), указав папку с результатами тестов через --alluredir=
   allow_failure: true # Это позволит нам продолжить выполнение пайплайна в случае, если тесты упали.
