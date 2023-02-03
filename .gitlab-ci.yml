@@ -80,7 +80,7 @@ allure_report:
   dependencies:
     - smoke
   script:
-    - allure generate -c allure_results -o allure-report
+    - allure generate -c allure-results -o allure-report
   artifacts:
     when: always
     paths:
