@@ -13,5 +13,4 @@ venv/
 
 # Logs
 *.log
-
-
+!/tests/practice/

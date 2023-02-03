@@ -2,45 +2,36 @@ import json
 import os.path
 import platform
 from os import path
-from typing import Any, Callable, Optional
+from typing import Any, Optional
+from typing import Callable
+
 import allure
 from _pytest.fixtures import SubRequest
 from playwright.sync_api import sync_playwright
 from pytest import fixture, hookimpl
-from page.application import App
+
+from pages.application import App
 from settings import *
 
 
 # @fixture(autouse=True, scope='session')
 # def preconditions(request):
-#     """
-#     Global fixtures.
-#     Run automatically before all tests and executes part before yield statement as test precondition.
-#     Executes code after yield statement after last test executed as test post conditions
-#     :param request: pytest fixture
-#     https://docs.pytest.org/en/6.2.x/reference.html#std-fixture-request
-#     """
-#     logging.info('[Preconditions started]')
+#     logging.info('[preconditions started]')
 #     yield
-#     logging.info('postconditions started')
-
+#     logging.info('[postconditions started]')
 
 @fixture(scope='session')
 def get_playwright():
-    """
-    returns single instance of playwright itself
-    :return:
-    """
+    """returns single instance of playwright itself"""
+
     with sync_playwright() as playwright:
         yield playwright
 
 
 @fixture(scope='session', params=['chromium'], ids=['chromium'])
 def get_browser(get_playwright, request):
-    """
-    params and ids possible params:
-    ['chromium', 'firefox', 'webkit']
-    """
+    """params and ids possible params: ['chromium', 'firefox', 'webkit']"""
+
     browser = request.param
     # save browser type to env variable so fixtures and tests can get current browser
     # Needed to skip unused browser-test combinations
@@ -66,29 +57,27 @@ def get_browser(get_playwright, request):
 
 
 @fixture(scope='session')
-def desktop_app(get_browser, request):
-    """
-    Fixture of playwright for unauthorized tests
-    """
+def app_not_authorized(get_browser, request):
+    """returns start page with browser options and tracing"""
+
     base_url = request.config.getini('base_url')
     app = App(get_browser, base_url=base_url, **BROWSER_OPTIONS)
     app.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-    app.goto('/')
+    app.go_to_url('/')
     yield app
     app.close()
 
 
 @fixture(scope='session')
-def desktop_app_auth(desktop_app, request):
-    """
-    Fixture of playwright for authorized tests
-    """
+def app_authorized(app_not_authorized, request):
+    """app_page with authorization"""
+
     users = request.config.getoption('--users')
     config = load_config(request.session.fspath.strpath, users)
-    app = desktop_app
+    app = app_not_authorized
     role = request.param
-    app.login(**config['users'][role])
-    print(f'\n[Авторизован под пользователем]: {role}\n')
+    app.auth_by_login_password(**config['users'][role])
+    # print(f'\n[Авторизован под пользователем]: {role}\n')
     yield app
 
 
@@ -102,9 +91,8 @@ def pytest_addoption(parser):
 
 
 def load_config(project_path: str, file: str) -> dict:
-    """
-    request.session.fspath.strpath - path to project root
-    """
+    """request.session.fspath.strpath - path to project root"""
+
     config_file = os.path.join(project_path, file)
     with open(config_file) as cfg:
         return json.loads(cfg.read())
@@ -121,13 +109,13 @@ def pytest_runtest_makereport(item, call):
 
 
 @fixture(scope='function', autouse=True)
-def attach_screenshot_and_trace(desktop_app, request):
+def attach_screenshot_and_trace(app_not_authorized, request):
     yield
     if request.node.result_call.failed:
         for arg in request.node.funcargs.values():
             if isinstance(arg, App):
                 try:
-                    desktop_app.context.tracing.stop(path=TRACE_FILE)
+                    app_not_authorized.context.tracing.stop(path=TRACE_FILE_DIR)
                 except Exception:
                     pass
                 allure.attach(
@@ -135,7 +123,7 @@ def attach_screenshot_and_trace(desktop_app, request):
                     name='screenshot.png',
                     attachment_type=allure.attachment_type.PNG)
                 allure.attach.file(
-                    source=TRACE_FILE,
+                    source=TRACE_FILE_DIR,
                     name="trace.zip",
                     extension="zip")
                 break
@@ -143,6 +131,8 @@ def attach_screenshot_and_trace(desktop_app, request):
 
 @fixture(scope='session', autouse=True)
 def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
+    """function to add data for allure report in environment.properties"""
+
     environment_properties = dict()
 
     def maker(key: str, value: Any):
@@ -151,7 +141,7 @@ def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
     yield maker
     if not ALLURE_DIR or not path.isdir(ALLURE_DIR) or not environment_properties:
         return
-    with open(ALLURE_ENVIRONMENT_PROPERTIES_FILE, 'w') as _f:
+    with open(ALLURE_ENVIRONMENT_PROPERTIES_FILE_DIR, 'w') as _f:
         data = '\n'.join([f'{variable}={value}' for variable, value in environment_properties.items()])
         _f.write(data)
 

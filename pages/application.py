@@ -4,13 +4,15 @@ import allure
 from playwright.sync_api import Browser
 from playwright.sync_api import ConsoleMessage, Dialog
 
-from help.decorator_time_it import time_it
-from page.procedure.notice_base import Notice
-from page.tree.tree_list import TreeList
-from settings import DEFAULT_TIMEOUT, TRACE_FILE
+from help.loguru_decorator import with_logging
+from pages.procedure.notice_base import Notice
+from pages.tree.tree_list import TreeList
+from settings import DEFAULT_TIMEOUT, TRACE_FILE_DIR, IS_DIALOG_HANDLER, IS_CONSOLE_HANDLER
 
 
 class App:
+    __yellow_color = '\33[33m'
+    __reset_color = '\033[0m'
 
     def __init__(self, browser: Browser, base_url: str, **kwargs):
         self.browser = browser
@@ -23,39 +25,47 @@ class App:
         self.notice_base = Notice(self.page)
 
         def console_handler(message: ConsoleMessage):
-            if message.type == 'error':
-                logging.error(f'page:{self.page.url}, console error: {message.text}')
+            if IS_CONSOLE_HANDLER and message.type == 'error':
+                logging.error(
+                    f'{self.__yellow_color}URL:{self.__reset_color} {self.page.url}, '
+                    f'{self.__yellow_color}CONSOLE:{self.__reset_color} {message.text}')
 
         def dialog_handler(dialog: Dialog):
-            logging.warning(f'page:{self.page.url}, dialog error: {dialog.message}')
-            dialog.accept()
+            if IS_DIALOG_HANDLER:
+                logging.warning(
+                    f'{self.__yellow_color}URL:{self.__reset_color} {self.page.url},'
+                    f'{self.__yellow_color}dialog error:{self.__reset_color} {dialog.message}')
+                dialog.accept()
 
         self.page.on('console', console_handler)
         self.page.on('dialog', dialog_handler)
 
-        # Start tracing before creating / navigating a page.
-        # self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-
+    @with_logging
     @allure.step("Переход на секцию")
-    def goto(self, endpoint: str, use_base_url=True):
+    def go_to_url(self, endpoint: str, use_base_url=True):
         if use_base_url:
             self.page.goto(self.base_url + endpoint)
         else:
             self.page.goto(endpoint)
+        return self
 
-    @time_it
+    @with_logging
     @allure.step("Авторизация через логин/пароль: " + "{login}/" + "{password}")
-    def login(self, login: str, password: str):
+    def auth_by_login_password(self, login: str, password: str):
         self.page.wait_for_load_state()
         self.page.get_by_placeholder("Введите E-mail").fill(login)
         self.page.get_by_placeholder("Ваш пароль").fill(password)
         self.page.get_by_role("button", name="Войти").click()
         self.page.get_by_role("link", name="Список лотов").nth(0).wait_for()
+        return self
 
+    @with_logging
     @allure.step("Выход с секции через ссылку")
     def logout_by_link(self):
         self.page.goto('https://platform223-develop-corp-corp.roseltorg.tech/#logout')
+        return self
 
+    @with_logging
     @allure.step("Выход с секции через боковое меню")
     def logout_by_button(self):
         self.page.locator("//a/following-sibling::a[contains(@class,'logout')]").click()
@@ -63,11 +73,13 @@ class App:
         self.page.get_by_text("Будет осуществлен выход из системы. Вы подтверждаете действие?").wait_for()
         self.page.get_by_role("button", name="Да").click()
         self.page.get_by_role("button", name="Войти").wait_for()
+        return self
 
+    @with_logging
     @allure.step('Закрытие страницы и контекста')
     def close(self):
         try:
-            self.context.tracing.stop(path=TRACE_FILE)
+            self.context.tracing.stop(path=TRACE_FILE_DIR)
         except Exception:
             pass
         self.page.close()
