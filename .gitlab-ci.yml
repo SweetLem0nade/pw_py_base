@@ -33,7 +33,8 @@ history_copy:
   script:
     - 'curl -v --location --output artifacts.zip --header "PRIVATE-TOKEN: glpat-n1AL22EPW1_CL7Jh9y6T" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/with-pipeline/download?job=pages"'
     - ls
-    - unzip artifacts.zip
+    - apt install p7zip-full -y
+    - 7z x artifacts.zip
     - chmod -R 777 public
     - cp ./public/history/* ./allure_results
 
