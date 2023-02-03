@@ -31,7 +31,7 @@ history_copy:
       - allure_results
     expire_in: 1 day
   script:
-    - 'curl -v --location --output artifacts.zip --header "PRIVATE-TOKEN: glpat-n1AL22EPW1_CL7Jh9y6T" "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
+    - 'curl -v --location --output artifacts.zip --header "PRIVATE-TOKEN: glpat-n1AL22EPW1_CL7Jh9y6T" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/with-pipeline/download?job=pages"'
     - unzip artifacts.zip
     - chmod -R 777 public
     - cp ./public/history/* ./allure_results
