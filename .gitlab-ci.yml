@@ -34,6 +34,8 @@ default:
     - ls
     - cd ../
     - ls
+    - cd allure-results/
+    - ls
     - (cp -r backup/public/history/ allure-results/history) || true
 
 .test_template: &test_template
