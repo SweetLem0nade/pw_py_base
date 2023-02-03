@@ -32,7 +32,7 @@ default:
     - (unzip report.zip) || true
     - (chmod -R 777 public) || true
     - cd ../
-    - (cp -r backup/public/history/ allure-results/history) || true
+    - (mkdir cp -r backup/public/history/ allure-results/history) || true
 
 .test_template: &test_template
   allow_failure: true
