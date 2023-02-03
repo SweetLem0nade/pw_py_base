@@ -48,7 +48,10 @@ default:
     - ls
     - cd ../
     - ls
-    - cd allure-results
+    - cd allure-results/history
+    - ls
+    - cd ../
+#    - cd allure-results
     - '[ ! -d "history" ] && mkdir history && cd ../ || true'
     - ls
     - (cp -R backup/public/history/ allure-results/history) || true
@@ -80,7 +83,7 @@ allure_report:
   dependencies:
     - smoke
   script:
-    - allure generate -c allure_results -o allure-report
+    - allure generate -c allure-results -o allure-report
   artifacts:
     when: always
     paths:
