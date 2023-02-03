@@ -47,6 +47,7 @@ default:
     - (chmod -R 777 public) || true
     - cd ../
     - cd allure-results
+    - cd ../
     - ls
     - '[ ! -d "history" ] && mkdir history && cd ../ || true'
     - ls
