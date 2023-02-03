@@ -17,9 +17,9 @@ stages:
   - generate_report
   - report
 
-default:
-  tags:
-    - docker
+#default:
+#  tags:
+#    - docker
 
 run_tests:
     stage: test
