@@ -8,7 +8,7 @@ docker_job:
   stage: testing
   tags:
     - docker
-  image: python:3.11-alpine
+  image: python:v1.30.0-focal
   before_script:
     - pip install -r requirements.txt
     - python -m playwright install
