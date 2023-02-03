@@ -80,7 +80,7 @@ allure_report:
   dependencies:
     - smoke
   script:
-    - allure serve allure-results/
+    - allure serve allure-results/ --port 8888
   artifacts:
     when: always
     paths:
