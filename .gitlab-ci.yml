@@ -38,6 +38,7 @@ default:
   allow_failure: true
   stage: test
   script:
+    - pip install -r requirements.txt
     - pytest -v --alluredir=allure_results
   artifacts:
     when: always
