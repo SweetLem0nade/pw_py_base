@@ -43,7 +43,7 @@ run_tests:
 # Copy the results of previous execution.
 history_copy:
   stage: history_copy
-  image: python:3.11-slim-buster
+  image: python:3.12
   artifacts:
     when: always
     paths:
