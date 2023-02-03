@@ -30,9 +30,8 @@ run_tests:
         expire_in: 1 day
     image: python:3.11
     before_script:
-#      - python --version
-#      - pip install virtualenv
-#      - virtualenv venv
+      - pip install virtualenv
+      - virtualenv venv
 #      - venv/Scripts/activate
       - pip install -r requirements.txt
       - playwright install
@@ -51,7 +50,7 @@ history_copy:
             - allure_results
         expire_in: 1 day
     script:
-        - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/main/download?job=pages&job_token=${CI_JOB_TOKEN}"'
+        - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
         - unzip artifacts.zip
         - chmod -R 777 public
         - cp ./public/history/* ./allure_results
