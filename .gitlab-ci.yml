@@ -33,7 +33,6 @@ history_copy:
   script:
     - 'curl -v --location --output artifacts.zip --header "PRIVATE-TOKEN: glpat-n1AL22EPW1_CL7Jh9y6T" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/with-pipeline/download?job=pages"'
     - ls
-    - zipinfo artifacts.zip
     - vim artifacts.zip
     - apt-get update && apt install p7zip-full -y
     - 7z x artifacts.zip
@@ -44,7 +43,7 @@ generate_report:
   stage: generate_report
   image: frankescobar/allure-docker-service
   script:
-    - allure generate -c allure_results -o allure-report
+    - allure generate -c ./allure_results -o ./allure-report
   artifacts:
     paths:
       - ./allure-results
