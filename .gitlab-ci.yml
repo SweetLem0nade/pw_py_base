@@ -50,8 +50,8 @@ history_copy:
             - allure_results
         expire_in: 1 day
     script:
-        - 'curl --location --output artifacts.zip "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/main/download?job=pages&job_token=$CI_JOB_TOKEN"'
-        - unzip artifacts.zip
+        - "curl --location --output report.zip --request GET \"https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
+        - (unzip report.zip) || true
         - chmod -R 777 public
         - cp ./public/history/* ./allure_results
 
