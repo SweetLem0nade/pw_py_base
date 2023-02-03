@@ -13,7 +13,7 @@
 
 stages:
   - test
-  #  - history_copy
+  - history_copy
   - generate_report
   - report
 
