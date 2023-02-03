@@ -35,8 +35,7 @@ default:
     - cd ../
     - ls
     - cd allure-results/
-    - ls
-    - cd ../
+    - mkdir history && cd ../ || true
     - ls
     - (cp -r backup/public/history/ allure-results/history) || true
 
