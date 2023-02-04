@@ -27,8 +27,8 @@ default:
     - playwright install --with-deps chromium
   script:
     - pip install pytest pytest-cov
-    - coverage run --source=tests -m pytest -v --alluredir=allure-results
-    - coverage report
+    - python -m pytest -vvv  src --cov=src
+    - coverage xml -o coverage.xml
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     when: always
