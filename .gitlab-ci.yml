@@ -92,7 +92,7 @@ pages_coverage:
     - coverage
   script:
     - mv htmlcov/ public/
-    - - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
+    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
   artifacts:
     paths:
       - public/
