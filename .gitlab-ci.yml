@@ -55,6 +55,7 @@ allure_report:
 
 coverage:
   stage: coverage
+  image: python:3.11
   before_script:
     - python3 -m venv venv
     - source venv/bin/activate
