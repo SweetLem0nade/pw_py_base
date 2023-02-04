@@ -26,7 +26,10 @@ default:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
-    - python -m tests -vvv src --cov=src
+    - pytest -vvv --alluredir=allure-results
+    - pip install pytest pytest-cov
+    - coverage run -m pytest
+    - coverage report
     - coverage xml -o coverage.xml
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
