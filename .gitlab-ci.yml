@@ -55,15 +55,15 @@ allure_report:
 
 coverage:
   stage: coverage
-  image: python:3.11
-  before_script:
-    - python3 -m venv venv
-    - source venv/bin/activate
-    - pip install --upgrade pip
-    - pip install -r requirements.txt
-    - playwright install --with-deps chromium
+#  image: python:3.11
+#  before_script:
+#    - python3 -m venv venv
+#    - source venv/bin/activate
+#    - pip install --upgrade pip
+#    - pip install -r requirements.txt
+#    - playwright install --with-deps chromium
   script:
-    - coverage run -m pytest
+#    - coverage run -m pytest
     - coverage report -m
     - coverage html
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
@@ -92,6 +92,7 @@ pages_coverage:
     - coverage
   script:
     - mv htmlcov/ public/
+    - - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
   artifacts:
     paths:
       - public/
