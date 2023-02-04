@@ -27,6 +27,7 @@ default:
     - playwright install --with-deps chromium
   script:
     - pytest -vvv --alluredir=allure-results
+    - coverage run -m pytest -vvv --alluredir=allure-results
     - coverage report
     - coverage xml -o coverage.xml
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
