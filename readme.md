@@ -1,5 +1,5 @@
 # Playwright Python Test  Project
-![IMAGE_DESCRIPTION](https://download.logo.wine/logo/Python_(programming_language)/Python_(programming_language)-Logo.wine.png)
+![IMAGE_DESCRIPTION](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Python_logo_and_wordmark.svg/2560px-Python_logo_and_wordmark.svg.png)
 ![IMAGE_DESCRIPTION](https://ewig5qf9cgn.exactdn.com/wp-content/uploads/2022/08/Playwright_logo_long-1024x206.png?strip=all&lossy=1&ssl=1)
 > **Instructions:**
 
