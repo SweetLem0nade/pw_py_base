@@ -26,7 +26,7 @@ default:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
-    - coverage run -m pytest -vvv --alluredir=allure-results
+    - pytest -vvv --alluredir=allure-results
     - coverage report
     - coverage xml -o coverage.xml
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
@@ -34,6 +34,7 @@ default:
     when: always
     paths:
       - allure-results/
+      - coverage.xml
     reports:
       coverage_report:
         coverage_format: cobertura
