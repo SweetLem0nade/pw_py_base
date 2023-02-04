@@ -1,7 +1,7 @@
 stages:
   - test
   - allure
-  - coverage
+  - quality_gates
   - deploy
 
 default:
@@ -54,17 +54,16 @@ allure_report:
     - master
 
 coverage:
-  stage: coverage
-#  image: python:3.11
-#  before_script:
-#    - python3 -m venv venv
-#    - source venv/bin/activate
-#    - pip install --upgrade pip
-#    - pip install -r requirements.txt
-#    - playwright install --with-deps chromium
+  stage: quality_gates
+  image: python:3.11
+  before_script:
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - playwright install --with-deps chromium
   script:
-#    - coverage run -m pytest
-    - pip install pytest pytest-cov
+    - coverage run -m pytest
     - coverage report -m
     - coverage html
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
