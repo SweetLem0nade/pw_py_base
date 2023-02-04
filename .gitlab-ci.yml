@@ -64,8 +64,8 @@ coverage:
     - playwright install --with-deps chromium
   script:
     - coverage run -m pytest
-    - coverage report --contexts
-    - coverage html --contexts
+    - coverage report --contexts dynamic_context
+    - coverage html --contexts dynamic_context
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     paths:
