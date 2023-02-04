@@ -33,7 +33,10 @@ default:
     when: always
     paths:
       - allure-results/
-      - .coverage
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
 
 smoke:
   <<: *test_template

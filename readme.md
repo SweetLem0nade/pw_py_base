@@ -1,5 +1,5 @@
 # Playwright Python Test  Project
-![IMAGE_DESCRIPTION](https://assets.stickpng.com/thumbs/5848152fcef1014c0b5e4967.png "python")
+![IMAGE_DESCRIPTION](https://i.pinimg.com/originals/f7/a4/83/f7a483ddf1a71154bfc8eee6eb20ec02.png "python")
 ![IMAGE_DESCRIPTION](https://pbs.twimg.com/profile_images/1318604600677527552/stk8sqYZ_400x400.png "playwright")
 > **Instructions:**
 
