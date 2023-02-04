@@ -1,6 +1,7 @@
 stages:
   - test
   - allure
+  - coverage
   - deploy
 
 default:
@@ -27,15 +28,10 @@ default:
     - playwright install --with-deps chromium
   script:
     - pytest -vvv --alluredir=allure-results
-    - coverage run -m pytest
-    - coverage report -m
-    - coverage html
-  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     when: always
     paths:
       - allure-results/
-      - htmlcov/
 
 smoke:
   <<: *test_template
@@ -56,6 +52,23 @@ allure_report:
       - allure-results/
   only:
     - master
+
+coverage:
+  stage: coverage
+  before_script:
+    - python3 -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - playwright install --with-deps chromium
+  script:
+    - coverage run -m pytest
+    - coverage report -m
+    - coverage html
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    paths:
+      - htmlcov/
 
 pages_allure:
   stage: deploy
