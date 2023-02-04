@@ -26,7 +26,7 @@ default:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
-    - coverage run pytest -v --alluredir=allure-results
+    - coverage run --source=tests -m pytest -v --alluredir=allure-results
     - coverage report --omit=venv/* --precision=2
   coverage: '/TOTAL.*\s+(\d+\%)/'
   artifacts:
