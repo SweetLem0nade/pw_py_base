@@ -1,6 +1,6 @@
 # Playwright Python Test  Project
-![IMAGE_DESCRIPTION](https://www.python.org/static/community_logos/python-logo-generic.svg)
-![IMAGE_DESCRIPTION](https://ewig5qf9cgn.exactdn.com/wp-content/uploads/2022/08/Playwright_logo_long-1024x206.png?strip=all&lossy=1&ssl=1)
+![IMAGE_DESCRIPTION](https://www.python.org/static/community_logos/python-logo-generic.svg "python")
+![IMAGE_DESCRIPTION](https://ewig5qf9cgn.exactdn.com/wp-content/uploads/2022/08/Playwright_logo_long-1024x206.png?strip=all&lossy=1&ssl=1 "playwright")
 > **Instructions:**
 
 - **CMD:** 

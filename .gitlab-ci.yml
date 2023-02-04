@@ -19,17 +19,21 @@ default:
   allow_failure: true
   stage: test
   image: python:3.11
-  script:
+  before_script:
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
-    - pytest -v --alluredir=allure-results
+  script:
+    - coverage run pytest -v --alluredir=allure-results
+    - coverage report --omit=venv/* --precision=2
+  coverage: '/TOTAL.*\s+(\d+\%)/'
   artifacts:
     when: always
     paths:
       - allure-results/
+      - .coverage
 
 smoke:
   <<: *test_template
