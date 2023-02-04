@@ -26,9 +26,10 @@ default:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
+    - pip install pytest pytest-cov
     - coverage run --source=tests -m pytest -v --alluredir=allure-results
-    - coverage report --omit=venv/* --precision=2
-  coverage: '/TOTAL.*\s+(\d+\%)/'
+    - coverage report
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     when: always
     paths:
