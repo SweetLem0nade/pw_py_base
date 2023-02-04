@@ -26,8 +26,7 @@ default:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
-    - pip install pytest pytest-cov
-    - python -m pytest -vvv  src --cov=src
+    - python -m tests -vvv src --cov=src
     - coverage xml -o coverage.xml
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
