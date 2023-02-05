@@ -1,12 +1,16 @@
 stages:
-  - UI Tests
+  - Tests
   - Allure
-  - Quality Gates
+  - Metrics
   - Deploy
 
 default:
   tags:
     - docker
+
+cache:
+  paths:
+    - public
 
 .download_history: &download_history
   after_script:
@@ -16,9 +20,9 @@ default:
     - cd ../
     - (cp -R backup/public/history/ allure-results/) || true
 
-.test_template: &test_template
+.test_ui: &test_ui
   allow_failure: true
-  stage: UI Tests
+  stage: Tests
   image: python:3.11
   before_script:
     - python3 -m venv venv
@@ -33,16 +37,16 @@ default:
     paths:
       - allure-results/
 
-Smoke:
-  <<: *test_template
+UI Tests:
+  <<: *test_ui
   <<: *download_history
 
-Allure_report:
+Allure Report:
   stage: Allure
   when: always
   image: frankescobar/allure-docker-service
   dependencies:
-    - Smoke
+    - UI Tests
   script:
     - allure generate -c allure-results -o allure-report
   artifacts:
@@ -53,9 +57,11 @@ Allure_report:
   only:
     - master
 
-Coverage:
-  stage: Quality Gates
+Check coverage with Coverage.py:
+  stage: Metrics
   image: python:3.11
+  dependencies:
+    - UI Tests
   before_script:
     - python3 -m venv venv
     - source venv/bin/activate
@@ -63,19 +69,32 @@ Coverage:
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
   script:
-    - coverage run -m pytest
+    - coverage run --cov-fail-under=50 -m pytest
     - coverage report -m
     - coverage html
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     paths:
       - htmlcov/
+        
+Analyze code with Qodana:
+    stage: Metrics
+    image: docker:stable
+    dependencies:
+      - UI Tests
+    services:
+      - docker:23.0.0-dind
+    script:
+      - docker run -p 8080:8080 -v $(pwd):/data/project -v $CI_PROJECT_DIR/qodana-result:/data/results/ jetbrains/qodana:latest --save-report
+    artifacts:
+      paths:
+      - $CI_PROJECT_DIR/qodana-result/report/.
 
-pages_allure:
+Pages Allure:
   stage: Deploy
   when: always
   dependencies:
-    - Allure_report
+    - Allure Report
   script:
     - mv allure-report/ public/
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
@@ -86,13 +105,34 @@ pages_allure:
   only:
     - master
 
-pages_coverage:
+Pages Coverage:
   stage: Deploy
+  when: always
   dependencies:
-    - Coverage
+    - Check coverage with Coverage.py
   script:
-    - mv htmlcov/ public/
-    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
+    - '[ - d "public/coverage" ] && mkdir public/coverage'
+    - mv htmlcov/ public/coverage
+    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
   artifacts:
     paths:
       - public/
+    expire_in: 30 days
+  only:
+    - master
+
+Pages Analyze Code:
+  stage: Deploy
+  when: always
+  dependencies:
+    - Analyze code with Qodana
+  script:
+    - '[ - d "public/qodana-report" ] && mkdir public/qodana-report'
+    - mv $CI_PROJECT_DIR/qodana-result/report/. public/
+    - echo ">>> [ ANALYZE CODE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/dana-report/index.html"
+  artifacts:
+    paths:
+      - public/
+    expire_in: 30 days
+  only:
+    - master
