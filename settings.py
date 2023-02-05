@@ -11,6 +11,6 @@ BROWSER_OPTIONS = {
     "timezone_id": "Europe/Moscow"
 }
 
-DEFAULT_TIMEOUT = 10_000
+DEFAULT_TIMEOUT = 15_000
 IS_CONSOLE_HANDLER = False
 IS_DIALOG_HANDLER = False
