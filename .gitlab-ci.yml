@@ -1,8 +1,8 @@
 stages:
-  - test
-  - allure
-  - quality_gates
-  - deploy
+  - UI Tests
+  - Allure
+  - Quality Gates
+  - Deploy
 
 default:
   tags:
@@ -18,7 +18,7 @@ default:
 
 .test_template: &test_template
   allow_failure: true
-  stage: test
+  stage: UI Tests
   image: python:3.11
   before_script:
     - python3 -m venv venv
@@ -33,16 +33,16 @@ default:
     paths:
       - allure-results/
 
-smoke:
+Smoke:
   <<: *test_template
   <<: *download_history
 
-allure_report:
-  stage: allure
+Allure_report:
+  stage: Allure
   when: always
   image: frankescobar/allure-docker-service
   dependencies:
-    - smoke
+    - Smoke
   script:
     - allure generate -c allure-results -o allure-report
   artifacts:
@@ -53,8 +53,8 @@ allure_report:
   only:
     - master
 
-coverage:
-  stage: quality_gates
+Coverage:
+  stage: Quality Gates
   image: python:3.11
   before_script:
     - python3 -m venv venv
@@ -72,10 +72,10 @@ coverage:
       - htmlcov/
 
 pages_allure:
-  stage: deploy
+  stage: Deploy
   when: always
   dependencies:
-    - allure_report
+    - Allure_report
   script:
     - mv allure-report/ public/
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
@@ -87,9 +87,9 @@ pages_allure:
     - master
 
 pages_coverage:
-  stage: deploy
+  stage: Deploy
   dependencies:
-    - coverage
+    - Coverage
   script:
     - mv htmlcov/ public/
     - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
