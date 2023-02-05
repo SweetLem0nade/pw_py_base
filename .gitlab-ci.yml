@@ -1,7 +1,6 @@
 stages:
   - Tests
   - Allure
-  - Metrics
   - Deploy
 
 default:
@@ -76,19 +75,6 @@ Check coverage with Coverage.py:
   artifacts:
     paths:
       - htmlcov/
-        
-Analyze code with Qodana:
-    stage: Metrics
-    image: docker:stable
-    dependencies:
-      - UI Tests
-    services:
-      - docker:23.0.0-dind
-    script:
-      - docker run -p 8080:8080 -v $(pwd):/data/project -v $CI_PROJECT_DIR/qodana-result:/data/results/ jetbrains/qodana:latest --save-report
-    artifacts:
-      paths:
-      - $CI_PROJECT_DIR/qodana-result/report/.
 
 Pages Allure:
   stage: Deploy
@@ -114,22 +100,6 @@ Pages Coverage:
     - '[ - d "public/coverage" ] && mkdir public/coverage'
     - mv htmlcov/ public/coverage
     - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
-  artifacts:
-    paths:
-      - public/
-    expire_in: 30 days
-  only:
-    - master
-
-Pages Analyze Code:
-  stage: Deploy
-  when: always
-  dependencies:
-    - Analyze code with Qodana
-  script:
-    - '[ - d "public/qodana-report" ] && mkdir public/qodana-report'
-    - mv $CI_PROJECT_DIR/qodana-result/report/. public/
-    - echo ">>> [ ANALYZE CODE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/dana-report/index.html"
   artifacts:
     paths:
       - public/
