@@ -1,6 +1,7 @@
 stages:
   - Tests
   - Allure
+#  - Metrics
   - Deploy
 
 default:
@@ -56,25 +57,25 @@ Allure Report:
   only:
     - master
 
-Check coverage with Coverage.py:
-  stage: Metrics
-  image: python:3.11
-  dependencies:
-    - UI Tests
-  before_script:
-    - python3 -m venv venv
-    - source venv/bin/activate
-    - pip install --upgrade pip
-    - pip install -r requirements.txt
-    - playwright install --with-deps chromium
-  script:
-    - coverage run --cov-fail-under=50 -m pytest
-    - coverage report -m
-    - coverage html
-  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
-  artifacts:
-    paths:
-      - htmlcov/
+#Check coverage with Coverage.py:
+#  stage: Metrics
+#  image: python:3.11
+#  dependencies:
+#    - UI Tests
+#  before_script:
+#    - python3 -m venv venv
+#    - source venv/bin/activate
+#    - pip install --upgrade pip
+#    - pip install -r requirements.txt
+#    - playwright install --with-deps chromium
+#  script:
+#    - coverage run --cov-fail-under=50 -m pytest
+#    - coverage report -m
+#    - coverage html
+#  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+#  artifacts:
+#    paths:
+#      - htmlcov/
 
 Pages Allure:
   stage: Deploy
@@ -91,18 +92,18 @@ Pages Allure:
   only:
     - master
 
-Pages Coverage:
-  stage: Deploy
-  when: always
-  dependencies:
-    - Check coverage with Coverage.py
-  script:
-    - '[ - d "public/coverage" ] && mkdir public/coverage'
-    - mv htmlcov/ public/coverage
-    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
-  artifacts:
-    paths:
-      - public/
-    expire_in: 30 days
-  only:
-    - master
+#Pages Coverage:
+#  stage: Deploy
+#  when: always
+#  dependencies:
+#    - Check coverage with Coverage.py
+#  script:
+#    - '[ - d "public/coverage" ] && mkdir public/coverage'
+#    - mv htmlcov/ public/coverage
+#    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
+#  artifacts:
+#    paths:
+#      - public/
+#    expire_in: 30 days
+#  only:
+#    - master
