@@ -1,8 +1,16 @@
+variables:
+  commit: $CI_$COMMIT_DESCRIPTION
+  pipeline_id: $CI_PIPELINE_ID
+  pipeline_url: $CI_PIPELINE_URL
+  base_url: https://platform223-master-corp.roseltorg.tech
+  browser: Chromium v110
+
+
 stages:
   - Tests
   - Allure
 #  - Metrics
-  - Deploy
+  - Pages
 
 default:
   tags:
@@ -48,7 +56,7 @@ Allure Report:
   dependencies:
     - UI Tests
   script:
-    - allure generate -c allure-results -o allure-report
+    - allure generate --environment-properties COMMIT=$commit, PIPELINE_ID=$pipeline_id, PIPELINE_URL=$pipeline_url, BASE_URL=$base_url, BROWSER=$browser -c allure-results -o allure-report
   artifacts:
     when: always
     paths:
@@ -78,7 +86,7 @@ Allure Report:
 #      - htmlcov/
 
 Pages Allure:
-  stage: Deploy
+  stage: Pages
   when: always
   dependencies:
     - Allure Report
@@ -93,7 +101,7 @@ Pages Allure:
     - master
 
 #Pages Coverage:
-#  stage: Deploy
+#  stage: Pages
 #  when: always
 #  dependencies:
 #    - Check coverage with Coverage.py
