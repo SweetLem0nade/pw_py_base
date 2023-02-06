@@ -1,10 +1,7 @@
 variables:
-  commit: $CI_$COMMIT_DESCRIPTION
-  pipeline_id: $CI_PIPELINE_ID
-  pipeline_url: $CI_PIPELINE_URL
-  base_url: https://platform223-master-corp.roseltorg.tech
-  browser: Chromium v110
-
+  ALLURE_RESULTS: "allure-results/"
+  ALLURE_REPORT: "allure-report/"
+  PUBLIC: public
 
 stages:
   - Tests
@@ -18,7 +15,7 @@ default:
 
 cache:
   paths:
-    - public
+    - $PUBLIC
 
 .download_history: &download_history
   after_script:
@@ -43,7 +40,7 @@ cache:
   artifacts:
     when: always
     paths:
-      - allure-results/
+      - $ALLURE_RESULTS
 
 UI Tests:
   <<: *test_ui
@@ -56,12 +53,13 @@ Allure Report:
   dependencies:
     - UI Tests
   script:
-    - allure generate --environment-properties COMMIT=$commit, PIPELINE_ID=$pipeline_id, PIPELINE_URL=$pipeline_url, BASE_URL=$base_url, BROWSER=$browser -c allure-results -o allure-report
+    - allure generate -c allure-results -o allure-report
+
   artifacts:
     when: always
     paths:
-      - allure-report/
-      - allure-results/
+      - $ALLURE_REPORT
+      - $ALLURE_RESULTS
   only:
     - master
 
@@ -95,7 +93,7 @@ Pages Allure:
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
   artifacts:
     paths:
-      - public
+      - $PUBLIC
     expire_in: 30 days
   only:
     - master
@@ -111,7 +109,7 @@ Pages Allure:
 #    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
 #  artifacts:
 #    paths:
-#      - public/
+#      - $PUBLIC
 #    expire_in: 30 days
 #  only:
 #    - master

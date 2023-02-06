@@ -13,7 +13,7 @@
 3. `git config --global user.name {"name"}` `git config --global user.email {"email"}` to set git credentials
 4. `python -m playwright codegen {url}` to run recorder
 5. `from_root(filename) from_here(filename)` to get file from root or from current folder 
-6. `venv/Scripts/activate` to activate venv
+6. `venv/Scripts/activate` or `source venv/bin/activate` to activate venv
 
 - **Allure installation:** 
 1. Documentation https://docs.qameta.io/allure/#_windows
