@@ -1,7 +1,7 @@
 variables:
-  ALLURE_RESULTS: "allure-results/"
-  ALLURE_REPORT: "allure-report/"
-  PUBLIC: "public"
+  ALLURE_RESULTS: "${CI_PROJECT_DIR}/allure-results/"
+  ALLURE_REPORT: "${CI_PROJECT_DIR}/allure-report/"
+  PUBLIC: "${CI_PROJECT_DIR}/public/"
 
 stages:
   - Tests
@@ -20,7 +20,7 @@ cache:
 .download_history: &download_history
   after_script:
     - mkdir backup && cd backup || true
-    - "curl --location --output report.zip --request GET \"${CI_PROJECT_ID}/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
+    - "curl --location --output report.zip --request GET \"${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
     - (unzip report.zip) || true
     - cd ../
     - (cp -R backup/public/history/ allure-results/) || true
