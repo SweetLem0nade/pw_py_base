@@ -1,7 +1,7 @@
 variables:
   ALLURE_RESULTS: "allure-results/"
   ALLURE_REPORT: "allure-report/"
-  PUBLIC: public
+  PUBLIC: "public"
 
 stages:
   - Tests
