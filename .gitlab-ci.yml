@@ -1,6 +1,6 @@
 variables:
-  ALLURE_RESULTS: "${CI_PROJECT_DIR}/allure-results/"
-  ALLURE_REPORT: "${CI_PROJECT_DIR}/allure-report/"
+  ALLURE_RESULTS: "allure-results/"
+  ALLURE_REPORT: "allure-report/"
   PUBLIC: "public"
 
 stages:
