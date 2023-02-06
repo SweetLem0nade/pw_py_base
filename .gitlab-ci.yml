@@ -1,23 +1,28 @@
 stages:
-  - test
-  - allure
-  - deploy
+  - Tests
+  - Allure
+# - Metrics
+  - Deploy
 
 default:
   tags:
     - docker
 
+cache:
+  paths:
+    - public
+
 .download_history: &download_history
   after_script:
     - mkdir backup && cd backup || true
-    - "curl --location --output report.zip --request GET \"https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
+    - "curl --location --output report.zip --request GET \"${CI_PROJECT_ID}/projects/${CI_PROJECT_ID}/jobs/artifacts/master/download?job=pages\" --header \"Authorization: Bearer ${CI_DEPLOY_TOKEN}\" || true"
     - (unzip report.zip) || true
     - cd ../
     - (cp -R backup/public/history/ allure-results/) || true
 
-.test_template: &test_template
+.test_ui: &test_ui
   allow_failure: true
-  stage: test
+  stage: Tests
   image: python:3.11
   before_script:
     - python3 -m venv venv
@@ -32,16 +37,16 @@ default:
     paths:
       - allure-results/
 
-smoke:
-  <<: *test_template
+UI Tests:
+  <<: *test_ui
   <<: *download_history
 
-allure_report:
-  stage: allure
+Allure Report:
+  stage: Allure
   when: always
   image: frankescobar/allure-docker-service
   dependencies:
-    - smoke
+    - UI Tests
   script:
     - allure generate -c allure-results -o allure-report
   artifacts:
@@ -52,11 +57,31 @@ allure_report:
   only:
     - master
 
-pages:
-  stage: deploy
+#Check coverage with Coverage.py:
+#  stage: Metrics
+#  image: python:3.11
+#  dependencies:
+#    - UI Tests
+#  before_script:
+#    - python3 -m venv venv
+#    - source venv/bin/activate
+#    - pip install --upgrade pip
+#    - pip install -r requirements.txt
+#    - playwright install --with-deps chromium
+#  script:
+#    - coverage run --cov-fail-under=50 -m pytest
+#    - coverage report -m
+#    - coverage html
+#  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+#  artifacts:
+#    paths:
+#      - htmlcov/
+
+Pages Allure:
+  stage: Deploy
   when: always
   dependencies:
-    - allure_report
+    - Allure Report
   script:
     - mv allure-report/ public/
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
@@ -66,3 +91,19 @@ pages:
     expire_in: 30 days
   only:
     - master
+
+#Pages Coverage:
+#  stage: Deploy
+#  when: always
+#  dependencies:
+#    - Check coverage with Coverage.py
+#  script:
+#    - '[ - d "public/coverage" ] && mkdir public/coverage'
+#    - mv htmlcov/ public/coverage
+#    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
+#  artifacts:
+#    paths:
+#      - public/
+#    expire_in: 30 days
+#  only:
+#    - master
