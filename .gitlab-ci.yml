@@ -1,3 +1,17 @@
+# Change pip's cache directory to be inside the project directory since we can
+# only cache local items.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Pip's cache doesn't store the python packages
+# If you want to also cache the installed packages, you have to install
+# them in a virtualenv and cache it as well.
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+
 stages:
   - test
   - allure
@@ -19,14 +33,13 @@ default:
   allow_failure: true
   stage: test
   image: python:3.11
-  before_script:
+  script:
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
-  script:
-    - pytest -vvv --alluredir=allure-results
+    - pytest -v --alluredir=allure-results
   artifacts:
     when: always
     paths:
