@@ -1,16 +1,11 @@
 stages:
-  - Tests
-  - Allure
-# - Metrics
-  - Deploy
+  - test
+  - allure
+  - deploy
 
 default:
   tags:
     - docker
-
-cache:
-  paths:
-    - public
 
 .download_history: &download_history
   after_script:
@@ -20,9 +15,9 @@ cache:
     - cd ../
     - (cp -R backup/public/history/ allure-results/) || true
 
-.test_ui: &test_ui
+.test_template: &test_template
   allow_failure: true
-  stage: Tests
+  stage: test
   image: python:3.11
   before_script:
     - python3 -m venv venv
@@ -37,16 +32,16 @@ cache:
     paths:
       - allure-results/
 
-UI Tests:
-  <<: *test_ui
+smoke:
+  <<: *test_template
   <<: *download_history
 
-Allure Report:
-  stage: Allure
+allure_report:
+  stage: allure
   when: always
   image: frankescobar/allure-docker-service
   dependencies:
-    - UI Tests
+    - smoke
   script:
     - allure generate -c allure-results -o allure-report
   artifacts:
@@ -57,31 +52,11 @@ Allure Report:
   only:
     - master
 
-#Check coverage with Coverage.py:
-#  stage: Metrics
-#  image: python:3.11
-#  dependencies:
-#    - UI Tests
-#  before_script:
-#    - python3 -m venv venv
-#    - source venv/bin/activate
-#    - pip install --upgrade pip
-#    - pip install -r requirements.txt
-#    - playwright install --with-deps chromium
-#  script:
-#    - coverage run --cov-fail-under=50 -m pytest
-#    - coverage report -m
-#    - coverage html
-#  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
-#  artifacts:
-#    paths:
-#      - htmlcov/
-
-Pages Allure:
-  stage: Deploy
+pages:
+  stage: deploy
   when: always
   dependencies:
-    - Allure Report
+    - allure_report
   script:
     - mv allure-report/ public/
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
@@ -91,19 +66,3 @@ Pages Allure:
     expire_in: 30 days
   only:
     - master
-
-#Pages Coverage:
-#  stage: Deploy
-#  when: always
-#  dependencies:
-#    - Check coverage with Coverage.py
-#  script:
-#    - '[ - d "public/coverage" ] && mkdir public/coverage'
-#    - mv htmlcov/ public/coverage
-#    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
-#  artifacts:
-#    paths:
-#      - public/
-#    expire_in: 30 days
-#  only:
-#    - master
