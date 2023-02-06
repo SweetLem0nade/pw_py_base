@@ -1,3 +1,8 @@
+variables:
+  ALLURE_RESULTS: "${CI_PROJECT_DIR}/allure-results/"
+  ALLURE_REPORT: "${CI_PROJECT_DIR}/allure-report/"
+  PUBLIC: "${CI_PROJECT_DIR}/public/"
+
 stages:
   - test
   - allure
@@ -30,7 +35,7 @@ default:
   artifacts:
     when: always
     paths:
-      - allure-results/
+      - ${ALLURE_RESULTS}
 
 smoke:
   <<: *test_template
@@ -47,8 +52,8 @@ allure_report:
   artifacts:
     when: always
     paths:
-      - allure-report/
-      - allure-results/
+      - ${ALLURE_REPORT}
+      - ${ALLURE_RESULTS}
   only:
     - master
 
@@ -65,4 +70,4 @@ pages:
       - public
     expire_in: 30 days
   only:
-    - master
+    - ${PUBLIC}
