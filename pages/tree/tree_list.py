@@ -32,6 +32,6 @@ class TreeList:
     def procedure_create(self, procedure_type):
         self.page.locator(self.dialog_procedure_picker).click()
         self.page.get_by_role("option", name=procedure_type).click()
-        self.page.get_by_role("dialog", name=TreeProcedures.CREATE_PROCEDURE). \
-            get_by_role("button", name=TreeProcedures.CREATE_PROCEDURE).click()
+        self.page.get_by_role("dialog", name=TreeProcedures.CREATE_PROCEDURE) \
+            .get_by_role("button", name=TreeProcedures.CREATE_PROCEDURE).click()
         return self

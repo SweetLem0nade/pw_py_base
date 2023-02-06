@@ -56,7 +56,7 @@ def get_browser(get_playwright, request):
     del os.environ['PWBROWSER']
 
 
-@fixture(scope='session')
+@fixture(scope='function')
 def app_not_authorized(get_browser, request):
     """returns start page with browser options and tracing"""
 
@@ -68,7 +68,7 @@ def app_not_authorized(get_browser, request):
     app.close()
 
 
-@fixture(scope='session')
+@fixture(scope='function')
 def app_authorized(app_not_authorized, request):
     """app_page with authorization"""
 

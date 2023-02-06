@@ -32,6 +32,7 @@ class TestAuth:
         app_authorized.tree_list \
             .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
             .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+        app_authorized.logout_by_button()
 
     @with_logging
     @pytest.mark.parametrize('app_authorized', ['customer1'], indirect=True)
@@ -39,5 +40,5 @@ class TestAuth:
         app_authorized.tree_list \
             .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
             .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
-        app_authorized.notice_base \
-            .check_edit_draft_form()
+        app_authorized.notice_base.check_edit_draft_form()
+        app_authorized.logout_by_button()
