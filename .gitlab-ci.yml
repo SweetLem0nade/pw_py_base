@@ -4,9 +4,9 @@ stages:
   - deploy
 
 variables:
-  ALLURE_RESULTS: allure-results/
-  ALLURE_REPORT: allure-report/
-  PUBLIC: public
+  ALLURE_RESULTS: "allure-results/"
+  ALLURE_REPORT: "allure-report/"
+  PUBLIC: "public"
 
 default:
   tags:
