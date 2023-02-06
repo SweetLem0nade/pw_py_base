@@ -1,25 +1,21 @@
-# Change pip's cache directory to be inside the project directory since we can
-# only cache local items.
 variables:
-  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-
-# Pip's cache doesn't store the python packages
-# If you want to also cache the installed packages, you have to install
-# them in a virtualenv and cache it as well.
-cache:
-  paths:
-    - .cache/pip
-    - venv/
-
+  ALLURE_RESULTS: "${CI_PROJECT_DIR}/allure-results/"
+  ALLURE_REPORT: "${CI_PROJECT_DIR}/allure-report/"
+  PUBLIC: "${CI_PROJECT_DIR}/public/"
 
 stages:
-  - test
-  - allure
-  - deploy
+  - Tests
+  - Allure
+#  - Metrics
+  - Pages
 
 default:
   tags:
     - docker
+
+cache:
+  paths:
+    - $PUBLIC
 
 .download_history: &download_history
   after_script:
@@ -29,53 +25,91 @@ default:
     - cd ../
     - (cp -R backup/public/history/ allure-results/) || true
 
-.test_template: &test_template
+.test_ui: &test_ui
   allow_failure: true
-  stage: test
+  stage: Tests
   image: python:3.11
-  script:
+  before_script:
     - python3 -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
     - playwright install --with-deps chromium
-    - pytest -v --alluredir=allure-results
+  script:
+    - pytest -vvv --alluredir=allure-results
   artifacts:
     when: always
     paths:
-      - allure-results/
+      - ${ALLURE_RESULTS}
 
-smoke:
-  <<: *test_template
+UI Tests:
+  <<: *test_ui
   <<: *download_history
 
-allure_report:
-  stage: allure
+Allure Report:
+  stage: Allure
   when: always
   image: frankescobar/allure-docker-service
   dependencies:
-    - smoke
+    - UI Tests
   script:
     - allure generate -c allure-results -o allure-report
+
   artifacts:
     when: always
     paths:
-      - allure-report/
-      - allure-results/
+      - ${ALLURE_REPORT}
+      - ${ALLURE_RESULTS}
   only:
     - master
 
-pages:
-  stage: deploy
+#Check coverage with Coverage.py:
+#  stage: Metrics
+#  image: python:3.11
+#  dependencies:
+#    - UI Tests
+#  before_script:
+#    - python3 -m venv venv
+#    - source venv/bin/activate
+#    - pip install --upgrade pip
+#    - pip install -r requirements.txt
+#    - playwright install --with-deps chromium
+#  script:
+#    - coverage run --cov-fail-under=50 -m pytest
+#    - coverage report -m
+#    - coverage html
+#  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+#  artifacts:
+#    paths:
+#      - htmlcov/
+
+Pages Allure:
+  stage: Pages
   when: always
   dependencies:
-    - allure_report
+    - Allure Report
   script:
     - mv allure-report/ public/
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
   artifacts:
     paths:
-      - public
+      - ${PUBLIC}
     expire_in: 30 days
   only:
     - master
+
+#Pages Coverage:
+#  stage: Pages
+#  when: always
+#  dependencies:
+#    - Check coverage with Coverage.py
+#  script:
+#    - '[ - d "public/coverage" ] && mkdir public/coverage'
+#    - mv htmlcov/ public/coverage
+#    - echo ">>> [ COVERAGE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/qodana-report/index.html"
+#  artifacts:
+#    paths:
+#      - $PUBLIC
+#    expire_in: 30 days
+#  only:
+#    - master
