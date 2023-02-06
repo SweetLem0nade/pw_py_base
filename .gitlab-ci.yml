@@ -3,6 +3,11 @@ stages:
   - allure
   - deploy
 
+variables:
+  ALLURE_RESULTS: allure-results/
+  ALLURE_REPORT: allure-report/
+  PUBLIC: public
+
 default:
   tags:
     - docker
@@ -29,7 +34,7 @@ default:
   artifacts:
     when: always
     paths:
-      - allure-results/
+      - $ALLURE_RESULTS
 
 smoke:
   <<: *test_template
@@ -46,8 +51,8 @@ allure_report:
   artifacts:
     when: always
     paths:
-      - allure-report/
-      - allure-results/
+      - $ALLURE_REPORT
+      - $ALLURE_RESULTS
   only:
     - master
 
@@ -61,7 +66,7 @@ pages:
     - echo ">>> [ ALLURE REPORT HERE ] >>> https://${CI_PROJECT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/public/index.html"
   artifacts:
     paths:
-      - public
+      - $PUBLIC
     expire_in: 30 days
   only:
     - master
