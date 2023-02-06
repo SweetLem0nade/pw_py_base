@@ -1,7 +1,7 @@
 variables:
-  ALLURE_RESULTS: "allure-results/"
-  ALLURE_REPORT: "allure-report/"
-  PUBLIC: "public"
+  ALLURE_RESULTS: "${CI_PROJECT_DIR}/allure-results/"
+  ALLURE_REPORT: "${CI_PROJECT_DIR}/allure-report/"
+  PUBLIC: "${CI_PROJECT_DIR}/public/"
 
 stages:
   - Tests
@@ -54,7 +54,6 @@ Allure Report:
     - UI Tests
   script:
     - allure generate -c allure-results -o allure-report
-
   artifacts:
     when: always
     paths:
