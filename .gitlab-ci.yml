@@ -1,8 +1,3 @@
-variables:
-  ALLURE_RESULTS: "allure-results/"
-  ALLURE_REPORT: "allure-report/"
-  PUBLIC: "public/"
-
 stages:
   - test
   - allure
@@ -35,7 +30,7 @@ default:
   artifacts:
     when: always
     paths:
-      - ${ALLURE_RESULTS}
+      - allure-results/
 
 smoke:
   <<: *test_template
@@ -52,8 +47,8 @@ allure_report:
   artifacts:
     when: always
     paths:
-      - ${ALLURE_REPORT}
-      - ${ALLURE_RESULTS}
+      - allure-report/
+      - allure-results/
   only:
     - master
 
@@ -70,4 +65,4 @@ pages:
       - public
     expire_in: 30 days
   only:
-    - ${PUBLIC}
+    - master
