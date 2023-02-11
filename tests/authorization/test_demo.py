@@ -1,9 +1,9 @@
 import pytest
 
-from data.data_test import Test_01
+from components.navigation.sidebar.enum import e_side_bar
+from data.parametrize_data import two_customers_args_login_password
 from help.loguru_decorator import with_logging
-from pages.procedure.enum.procedure_type import Corp
-from pages.tree.enum.tree import TreeProcedures
+from pages.notice.enum.e_procedure_type import Corp
 
 
 class TestAuth:
@@ -12,33 +12,32 @@ class TestAuth:
 
     @with_logging
     @pytest.fixture()
-    def create_draft(self, app_not_authorized):
-        app_not_authorized.tree_list \
-            .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
-            .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+    def create_draft(self, page_no_auth):
+        (
+            page_no_auth
+            .sidebar.procedure_tree_list(tree_type=e_side_bar.ProcedureTree.CREATE_PROCEDURE)
+            .create_notice_modal.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+        )
 
     # [ TESTS ]
 
     @with_logging
-    @pytest.mark.parametrize(**Test_01.__dict__)
-    def test01_authorization(self, app_not_authorized, login, password):
-        app_not_authorized \
-            .auth_by_login_password(login=login, password=password) \
-            .logout_by_button()
+    @pytest.mark.parametrize(**two_customers_args_login_password.__dict__)
+    def test01_authorization(self, page_no_auth, login, password):
+        page_no_auth.auth_by_login_password(login=login, password=password)
+        page_no_auth.header.logout_by_button()
 
     @with_logging
-    @pytest.mark.parametrize('app_authorized', ['customer1'], indirect=True)
-    def test_create_procedure(self, app_authorized):
-        app_authorized.tree_list \
-            .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
-            .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
-        app_authorized.logout_by_button()
+    @pytest.mark.parametrize('page_customer', ['customer1'], indirect=True)
+    def test02_create_procedure(self, page_customer):
+        page_customer.sidebar.procedure_tree_list(tree_type=e_side_bar.ProcedureTree.CREATE_PROCEDURE)
+        page_customer.create_notice_modal.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+        page_customer.header.logout_by_button()
 
     @with_logging
-    @pytest.mark.parametrize('app_authorized', ['customer1'], indirect=True)
-    def test_create_procedure_validate(self, app_authorized):
-        app_authorized.tree_list \
-            .procedure_tree_list(tree_type=TreeProcedures.CREATE_PROCEDURE) \
-            .procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
-        app_authorized.notice_base.check_edit_draft_form()
-        app_authorized.logout_by_button()
+    @pytest.mark.parametrize('page_customer', ['customer1'], indirect=True)
+    def test03_create_procedure_validate(self, page_customer):
+        page_customer.sidebar.procedure_tree_list(tree_type=e_side_bar.ProcedureTree.CREATE_PROCEDURE)
+        page_customer.create_notice_modal.procedure_create(procedure_type=Corp.RQ_WITHOUT_EIS)
+        page_customer.notice.check_edit_draft_form()
+        page_customer.header.logout_by_button()

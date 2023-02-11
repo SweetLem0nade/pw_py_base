@@ -19,7 +19,7 @@
 1. Documentation https://docs.qameta.io/allure/#_windows
 2. Download .zip from https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.20.1/
 3. Add to PATH from cmd `setx /M path "%PATH%;C:\test\allure-2.20.1\bin"` then `allure --version`
-4. Generate HTML report `allure serve tests/.reports/allure-report/`
+4. Generate HTML report `allure serve tests/../.reports/allure-report/`
 5. GitLab CI Allure page - https://sweetlem0nade.gitlab.io/pw_py_base
 
 > **Useful links:**

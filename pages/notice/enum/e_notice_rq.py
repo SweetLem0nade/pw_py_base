@@ -10,27 +10,26 @@ class Header(StrEnum):
 class Tab(StrEnum):
     """Вкладки"""
 
-    TAB_COMMON_INFO = 'Общая информация'
-    TAB_PUBLICTION_ORDER = 'Порядок размещения'
-    TAB_LOT_LIST = 'Список лотов'
-    TAB_DOCUMENTATION = 'Документация'
-    TAB_INTEGRATION_EIS = 'Интеграция с ЕИС'
-    TAB_DELAYED_PUBLICATION_ERRORS = 'Ошибки отложенной публикации'
+    COMMON_INFO = 'Общая информация'
+    PUBLICTION_ORDER = 'Порядок размещения'
+    LOT_LIST = 'Список лотов'
+    DOCUMENTATION = 'Документация'
+    INTEGRATION_EIS = 'Интеграция с ЕИС'
+    DELAYED_PUBLICATION_ERRORS = 'Ошибки отложенной публикации'
 
 
 class CommonInfo(StrEnum):
     """Вкладка: Общая информация """
-
     # Контейнер: Сведения о закупке
     HEADER_PURCHASE_INFO = 'Сведения о закупке'
     LABEL_CREATED = 'Создано:'
-    # LABEL_CREATED_VALUE = Helper.notice_create_time(tz='+03:00')
+    # LABEL_CREATED_VALUE = ''  # contains dynamic value -> Helper.notice_create_time_current()
     LABEL_LAST_UPDATED = 'Последнее обновление:'
-    # LABEL_LAST_UPDATED_VALUE = Helper.notice_create_time(tz='+03:00')
+    # LABEL_LAST_UPDATED_VALUE = ''  # contains dynamic value -> Helper.notice_create_time_current()
     LABEL_PUBLISHED = 'Размещено:'
     LABEL_REGISTRY_NUMBER = 'Реестровый номер:'
     LABEL_SUIZ = 'СУИЗ:'
-    # LABEL_SUIZ_VALUE = Helper.suiz_id(self)
+    # LABEL_SUIZ_VALUE = ''  # contains dynamic value -> Helper.get_suiz_value(page instance)
     LABEL_PURCHASE_METHOD = 'Способ закупки ЭТП:'
     LABEL_PURCHASE_METHOD_VALUE = 'Запрос котировок (цен)'
     LABEL_COMPARISON_BASIS = 'Базис сравнения:'

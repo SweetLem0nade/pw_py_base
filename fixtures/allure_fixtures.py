@@ -1,0 +1,70 @@
+import platform
+from os import path
+from typing import Any, Optional
+from typing import Callable
+
+import glamor as allure
+from _pytest.fixtures import SubRequest
+from pytest import fixture, hookimpl
+
+import settings
+from pages.base_page import BasePage
+
+
+@hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    result = outcome.get_result()
+    # result.when == "setup" >> "call" >> "teardown"
+    setattr(item, f'result_{result.when}', result)
+
+
+@fixture(scope='function', autouse=True)
+@allure.title.setup('Инициализация метода для добавления скриншота и архива trace.zip в Allure report')
+@allure.title.teardown('Добавление скриншота и архива trace.zip в Allure report')
+def attach_screenshot_and_trace(page_no_auth, request):
+    yield
+    if request.node.result_call.failed:
+        for arg in request.node.funcargs.values():
+            if isinstance(arg, BasePage):
+                try:
+                    page_no_auth.context.tracing.stop(path=settings.TRACE_FILE_DIR)
+                except Exception:
+                    pass
+                allure.attach(
+                    body=arg.page.screenshot(),
+                    name='screenshot.png',
+                    attachment_type=allure.attachment_type.PNG)
+                allure.attach.file(
+                    source=settings.TRACE_FILE_DIR,
+                    name="trace.zip",
+                    extension="zip")
+                break
+
+
+@fixture(scope='session', autouse=True)
+@allure.title.setup('Инициализация метода для добавления environment.properties в Allure report')
+@allure.title.teardown('Добавление environment.properties в Allure report')
+def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
+    """function to add data for allure report in environment.properties"""
+    environment_properties = dict()
+
+    def maker(key: str, value: Any):
+        environment_properties.update({key: value})
+
+    yield maker
+    if not settings.ALLURE_DIR or not path.isdir(settings.ALLURE_DIR) or not environment_properties:
+        return
+    with open(settings.ALLURE_ENV_FILE_DIR, 'w') as _f:
+        data = '\n'.join([f'{variable}={value}' for variable, value in environment_properties.items()])
+        _f.write(data)
+
+
+@fixture(autouse=True)
+@allure.title.setup('Добавление значений в файл environment.properties')
+def cenpprop(add_allure_environment_property: Callable, request) -> None:
+    add_allure_environment_property('PLATFORM', platform.platform())
+    add_allure_environment_property('PYTHON_VERSION', platform.python_version())
+    add_allure_environment_property('BROWSER', request.config.getini('browser'))
+    add_allure_environment_property('HEADLESS', request.config.getini('headless'))
+    add_allure_environment_property('BASE_URL', request.config.getini('base_url'))

@@ -1,7 +1,7 @@
 from enum import StrEnum
 
 
-class TreeProcedures(StrEnum):
+class ProcedureTree(StrEnum):
     PROCEDURES = 'Закупки'
     CREATE_PROCEDURE = 'Создать закупку'
     PROCEDURE_DRAFTS = 'Проекты закупок'
