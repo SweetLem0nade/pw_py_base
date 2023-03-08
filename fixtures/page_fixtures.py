@@ -1,29 +1,31 @@
 import glamor as allure
 from _pytest.fixtures import fixture
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Page
 
 import settings
-from help import helper
-from pages.base_page import BasePage
+from pages.auth.auth_page import AuthPage
+from pages.notice.common_tab.rq.common_tab_page import CommonTabPage
+from pages.notice.notice_draft_base_page import NoticeDraftBasePage
+from pages.notice.stage_dates_tab.rq.stages_tab_pages import StagesTabPage
+from pages.procedures.procedures_page import ProceduresPage
 
 
 @fixture(scope='session')
-@allure.title.setup('Получение экземпляра Playwright')
-@allure.title.teardown('Закрытие экземпляра Playwright')
+@allure.title.setup('Создание экземпляра Playwright')
+@allure.title.teardown('Удаление экземпляра Playwright')
 def get_playwright():
     with sync_playwright() as playwright:
         yield playwright
 
 
-@fixture(scope='session', params=[settings.BROWSER_TYPE], ids=[settings.BROWSER_TYPE])
-@allure.title.setup('Получение экземпляра браузера')
-@allure.title.teardown('Закрытие экземпляра браузера')
-def get_browser(get_playwright, request):
-    """params and ids possible params: ['chromium', 'firefox', 'webkit']"""
+@fixture(scope='function', params=[settings.BROWSER_TYPE], ids=[settings.BROWSER_TYPE])
+@allure.title.setup('Создание браузера, контекста и страницы, запуск trace')
+@allure.title.teardown('Удаление страницы, контекста, браузера, остановка trace')
+def get_browser_page(get_playwright, request):
     browser = request.param
-    # save browser type to env variable so fixtures and tests can get current browser
-    # Needed to skip unused browser-test combinations
-    headless = request.config.getini('headless')
+    base_url = settings.BASE_URL
+    headless = settings.IS_HEADLESS
+
     if headless == 'True':
         headless = True
     else:
@@ -38,69 +40,51 @@ def get_browser(get_playwright, request):
     else:
         assert False, 'Unsupported browser type'
 
-    yield bro
+    context = bro.new_context(base_url=base_url, **settings.BROWSER_OPTIONS)
+    context.set_default_timeout(settings.TIMEOUT)
+    new_page = context.new_page()
+    new_page.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+    new_page.goto(settings.BASE_URL)
+    yield new_page
+    try:
+        new_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
+    except Exception:
+        pass
+    new_page.close()
+    new_page.context.close()
     bro.close()
 
 
+@allure.title.setup('Создание экземпляра страницы AuthPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы AuthPage', hidden=True)
 @fixture(scope='function')
-@allure.title.setup('Получение экземпляра страницы и запуск trace')
-@allure.title.teardown('Закрытие экземпляра страницы')
-def page_no_auth(get_browser, request):
-    base_url = request.config.getini('base_url')
-    app = BasePage(get_browser, base_url=base_url, **settings.BROWSER_OPTIONS)
-    app.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-    app.go_to_url('/')
-    yield app
-    app.close_page_and_context()
+def auth_page(get_browser_page: Page) -> AuthPage:
+    return AuthPage(get_browser_page)
 
 
+@allure.title.setup('Создание экземпляра страницы NoticeDraftPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы NoticeDraftPage', hidden=True)
 @fixture(scope='function')
-@allure.title.setup('Авторизация заказчиком')
-@allure.title.teardown('Завершение авторизации заказчиком')
-def page_customer(page_no_auth, request):
-    """page for customer authorization"""
-    users = request.config.getoption('--users')
-    config = helper.load_config(request.session.fspath.strpath, users)
-    app = page_no_auth
-    role = request.param
-    app.auth_by_login_password(**config['users'][role])
-    yield app
+def notice_draft_page(get_browser_page: Page) -> NoticeDraftBasePage:
+    return NoticeDraftBasePage(get_browser_page)
 
 
+@allure.title.setup('Создание экземпляра страницы ProceduresPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы ProceduresPage', hidden=True)
 @fixture(scope='function')
-@allure.title.setup('Авторизация поставщиком')
-@allure.title.teardown('Завершение авторизации поставщиком')
-def page_supplier(page_no_auth, request):
-    """page for supplier authorization"""
-    users = request.config.getoption('--users')
-    config = helper.load_config(request.session.fspath.strpath, users)
-    app = page_no_auth
-    role = request.param
-    app.auth_by_login_password(**config['users'][role])
-    yield app
+def procedures_page(get_browser_page: Page) -> ProceduresPage:
+    return ProceduresPage(get_browser_page)
 
 
+@allure.title.setup('Создание экземпляра страницы CommonTabPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы CommonTabPage', hidden=True)
 @fixture(scope='function')
-@allure.title.setup('Авторизация оператором')
-@allure.title.teardown('Завершение авторизации оператором')
-def page_operator(page_no_auth, request):
-    """page for operator authorization"""
-    users = request.config.getoption('--users')
-    config = helper.load_config(request.session.fspath.strpath, users)
-    app = page_no_auth
-    role = request.param
-    app.auth_by_login_password(**config['users'][role])
-    yield app
+def common_tab_page(get_browser_page: Page) -> CommonTabPage:
+    return CommonTabPage(get_browser_page)
 
 
+@allure.title.setup('Создание экземпляра страницы StagesTabPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы StagesTabPage', hidden=True)
 @fixture(scope='function')
-@allure.title.setup('Авторизация администратором')
-@allure.title.teardown('Завершение авторизации администратором')
-def page_admin(page_no_auth, request):
-    """page for admin authorization"""
-    users = request.config.getoption('--users')
-    config = helper.load_config(request.session.fspath.strpath, users)
-    app = page_no_auth
-    role = request.param
-    app.auth_by_login_password(**config['users'][role])
-    yield app
+def stages_tab_page(get_browser_page: Page) -> StagesTabPage:
+    return StagesTabPage(get_browser_page)

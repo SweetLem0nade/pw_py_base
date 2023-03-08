@@ -1,39 +1,62 @@
-import allure
 from playwright.sync_api import Page
 
-from components.modals.search_modal import SearchModal
-from help.loguru_decorator import with_logging
+from components.navigation.header.text import header_text
+from components.navigation.sidebar.sidebar_right import SideBarRight
 from page_factory.button import Button
-from page_factory.link import Link
+from page_factory.input import Input
+from page_factory.list_box import ListBox
+from page_factory.list_item import ListItem
+from page_factory.title import Title
 
 
 class Header:
-    def __init__(self, page: Page):
+    def __init__(self, page: Page) -> None:
         self.page = page
-        self.search_modal = SearchModal(page)
-        self.api_link = Link(page, locator="//a[text()='API']", name='API')
-        self.docs_link = Link(page, locator="//a[text()='Docs']", name='Docs')
-        self.search_button = Button(page, locator="button.DocSearch-Button", name='Search')
+        self.sidebar_right = SideBarRight(page)
 
-    def visit_docs(self):
-        self.docs_link.click()
+        self.search_input = Input(
+            page=page,
+            locator='//input[contains(@name,"main-search")]',
+            name='Поиск'
+        )
+        self.search_listbox = ListBox(
+            page=page,
+            locator='//ul[@role="listbox"][@aria-hidden="false"]',
+            name='Выпадающее меню поиска'
+        )
+        self.search_listbox_title = Title(
+            page=page,
+            locator=f'//ul[@role="listbox"][@aria-hidden="false"]/div[.="{header_text.LISTBOX_TITLE}"]',
+            name=header_text.LISTBOX_TITLE
+        )
+        self.search_procedures_listitem = ListItem(
+            page=page,
+            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.PROCEDURES_LIST_ITEM}"]',
+            name=header_text.PROCEDURES_LIST_ITEM
+        )
+        self.search_contracts_listitem = ListItem(
+            page=page,
+            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.CONTRACTS_LIST_ITEM}"]',
+            name=header_text.CONTRACTS_LIST_ITEM
+        )
+        self.search_requests_listitem = ListItem(
+            page=page,
+            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.REQUESTS_LIST_ITEM}"]',
+            name=header_text.REQUESTS_LIST_ITEM
+        )
+        self.header_user_menu_button = Button(
+            page=page,
+            locator='//a/following-sibling::a[contains(@class,"logout")]',
+            name='Меню пользователя'
+        )
 
-    def visit_api(self):
-        self.api_link.click()
+    def header_fill_search(self, value) -> None:
+        self.search_input.fill(value=value, validate_value=True)
+        self.search_listbox.wait_for()
+        self.search_listbox_title.should_be_visible()
+        self.search_procedures_listitem.should_be_visible()
+        self.search_contracts_listitem.should_be_visible()
+        self.search_requests_listitem.should_be_visible()
 
-    def open_search(self):
-        self.search_button.should_be_visible()
-        self.search_button.hover()
-        self.search_button.click()
-        self.search_modal.modal_is_opened()
-
-    @with_logging
-    @allure.step('Выход с секции через сайдбар хедера')
-    def logout_by_button(self):
-        self.page.locator("//a/following-sibling::a[contains(@class,'logout')]").click()
-        self.page.locator("//span[text()='Выйти']").click()
-        self.page.get_by_text('Будет осуществлен выход из системы. Вы подтверждаете действие?').wait_for()
-        self.page.get_by_role('button', name='Да').click()
-        self.page.get_by_role('button', name='Войти').wait_for()
-        return self
-
+    def header_user_menu_open(self) -> None:
+        self.header_user_menu_button.click()

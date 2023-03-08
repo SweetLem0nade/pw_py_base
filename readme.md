@@ -4,16 +4,19 @@
 > **Instructions:**
 
 - **CMD:** 
-1. `pip install -r requirements.txt` to download packages
-2. `pytest` to run all tests
-    1. `pytest -m smoke` run tests with @mark.smoke
-    2. `pytest -m 'not smoke'` run tests without @mark.smoke
-    3. `pytest -lf` run last failed tests
-    4. `pytest -n 2` run tests parallel in 2 threads or more
-3. `git config --global user.name {"name"}` `git config --global user.email {"email"}` to set git credentials
-4. `python -m playwright codegen {url}` to run recorder
-5. `from_root(filename) from_here(filename)` to get file from root or from current folder 
-6. `venv/Scripts/activate` or `source venv/bin/activate` to activate venv
+1. Configure venv:
+   - `pip install virtualenv`
+   - `virtualenv venv`
+   - `source venv/bin/activate` or `venv/Scripts/activate`
+2. `pip install -r requirements.txt` to download all dependencies
+3. `pytest` to run all tests
+   - `pytest -m smoke` run tests with @mark.smoke
+   - `pytest -m 'not smoke'` run tests without @mark.smoke
+   - `pytest -lf` run last failed tests
+   - `pytest -n 2` run tests parallel in 2 threads or more
+4. `git config --global user.name {"name"}` `git config --global user.email {"email"}` to set git credentials
+5. `python -m playwright codegen {url}` to run recorder
+6. `from_root(filename) from_here(filename)` to get file from root or from current folder 
 
 - **Allure installation:** 
 1. Documentation https://docs.qameta.io/allure/#_windows

@@ -1,0 +1,1 @@
+ROSELTORG_IMG = 'Росэлторг'

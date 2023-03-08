@@ -22,13 +22,13 @@ def pytest_runtest_makereport(item, call):
 @fixture(scope='function', autouse=True)
 @allure.title.setup('Инициализация метода для добавления скриншота и архива trace.zip в Allure report')
 @allure.title.teardown('Добавление скриншота и архива trace.zip в Allure report')
-def attach_screenshot_and_trace(page_no_auth, request):
+def attach_screenshot_and_trace(get_browser_page, request):
     yield
     if request.node.result_call.failed:
         for arg in request.node.funcargs.values():
             if isinstance(arg, BasePage):
                 try:
-                    page_no_auth.context.tracing.stop(path=settings.TRACE_FILE_DIR)
+                    get_browser_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
                 except Exception:
                     pass
                 allure.attach(
@@ -65,6 +65,6 @@ def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
 def cenpprop(add_allure_environment_property: Callable, request) -> None:
     add_allure_environment_property('PLATFORM', platform.platform())
     add_allure_environment_property('PYTHON_VERSION', platform.python_version())
-    add_allure_environment_property('BROWSER', request.config.getini('browser'))
-    add_allure_environment_property('HEADLESS', request.config.getini('headless'))
-    add_allure_environment_property('BASE_URL', request.config.getini('base_url'))
+    add_allure_environment_property('BROWSER', settings.BROWSER_TYPE)
+    add_allure_environment_property('HEADLESS', settings.IS_HEADLESS)
+    add_allure_environment_property('BASE_URL', settings.BASE_URL)

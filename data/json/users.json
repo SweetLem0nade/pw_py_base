@@ -1,0 +1,44 @@
+{
+  "users": {
+    "customer1_testoos": {
+      "login": "testoos@yandex.ru",
+      "password": "12345678WorK",
+      "role": "CUSTOMER_ROLE"
+    },
+    "customer2_rg_zak20": {
+      "login": "rg_zak20@gmail.ru",
+      "password": "Zak12345",
+      "role": "CUSTOMER_ROLE"
+    },
+    "supplier1_03": {
+      "login": "000-000-600 03",
+      "password": "11111111",
+      "role": "SUPPLIER_ROLE"
+    },
+    "supplier2_06": {
+      "login": "000-000-600 06",
+      "password": "11111111",
+      "role": "SUPPLIER_ROLE"
+    },
+    "supplier3_08": {
+      "login": "000-000-600 08",
+      "password": "11111111",
+      "role": "SUPPLIER_ROLE"
+    },
+    "supplier4_rg_post1": {
+      "login": "rg_post1@gmail.ru",
+      "password": "Post12345",
+      "role": "SUPPLIER_ROLE"
+    },
+    "operator": {
+      "login": "operator@mail.ru",
+      "password": "Oper12345",
+      "role": "OPERATOR_ROLE"
+    },
+    "admin": {
+      "login": "Ivanov.DV",
+      "password": "rlUdNsY66E",
+      "role": "OPERATOR_ROLE"
+    }
+  }
+}
