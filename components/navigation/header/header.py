@@ -14,49 +14,49 @@ class Header:
         self.page = page
         self.sidebar_right = SideBarRight(page)
 
-        self.search_input = Input(
+        self.__search_input = Input(
             page=page,
             locator='//input[contains(@name,"main-search")]',
             name='Поиск'
         )
-        self.search_listbox = ListBox(
+        self.__search_listbox = ListBox(
             page=page,
             locator='//ul[@role="listbox"][@aria-hidden="false"]',
             name='Выпадающее меню поиска'
         )
-        self.search_listbox_title = Title(
+        self.__search_listbox_title = Title(
             page=page,
             locator=f'//ul[@role="listbox"][@aria-hidden="false"]/div[.="{header_text.LISTBOX_TITLE}"]',
             name=header_text.LISTBOX_TITLE
         )
-        self.search_procedures_listitem = ListItem(
+        self.__search_procedures_listitem = ListItem(
             page=page,
             locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.PROCEDURES_LIST_ITEM}"]',
             name=header_text.PROCEDURES_LIST_ITEM
         )
-        self.search_contracts_listitem = ListItem(
+        self.__search_contracts_listitem = ListItem(
             page=page,
             locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.CONTRACTS_LIST_ITEM}"]',
             name=header_text.CONTRACTS_LIST_ITEM
         )
-        self.search_requests_listitem = ListItem(
+        self.__search_requests_listitem = ListItem(
             page=page,
             locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.REQUESTS_LIST_ITEM}"]',
             name=header_text.REQUESTS_LIST_ITEM
         )
-        self.header_user_menu_button = Button(
+        self.__header_user_menu_button = Button(
             page=page,
             locator='//a/following-sibling::a[contains(@class,"logout")]',
             name='Меню пользователя'
         )
 
     def header_fill_search(self, value) -> None:
-        self.search_input.fill(value=value, validate_value=True)
-        self.search_listbox.wait_for()
-        self.search_listbox_title.should_be_visible()
-        self.search_procedures_listitem.should_be_visible()
-        self.search_contracts_listitem.should_be_visible()
-        self.search_requests_listitem.should_be_visible()
+        self.__search_input.fill(value=value)
+        self.__search_listbox.wait_for()
+        self.__search_listbox_title.should_be_visible()
+        self.__search_procedures_listitem.should_be_visible()
+        self.__search_contracts_listitem.should_be_visible()
+        self.__search_requests_listitem.should_be_visible()
 
     def header_user_menu_open(self) -> None:
-        self.header_user_menu_button.click()
+        self.__header_user_menu_button.click()

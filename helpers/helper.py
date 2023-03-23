@@ -9,7 +9,7 @@ import pytz as pytz
 import settings
 
 
-def current_time() -> str:
+def current_datetime_custom() -> str:
     timezone = pytz.timezone("Europe/Moscow")
     now = datetime.now(timezone)
     date_time_str = now.strftime("%Y%m%d%H%M%S%f")
@@ -17,26 +17,68 @@ def current_time() -> str:
 
 
 def notice_create_date_current() -> str:
-    timezone = pytz.timezone(zone="Europe/Moscow")
+    timezone = pytz.timezone(zone="Australia/Brisbane")
     now = datetime.now(timezone)
     date_time_str = now.strftime("%d.%m.%Y")
     return date_time_str
 
 
-def notice_create_time_plus_value(delta_type, value: float, tz='+03:00') -> str:
-    timezone = pytz.timezone(zone="Europe/Moscow")
-    now = None
-    match delta_type:
-        case 'minutes':
-            now = datetime.now(tz=timezone) + timedelta(minutes=value)
-        case 'hours':
-            now = datetime.now(tz=timezone) + timedelta(hours=value)
-        case 'days':
-            now = datetime.now(tz=timezone) + timedelta(days=value)
-        case 'weeks':
-            now = datetime.now(tz=timezone) + timedelta(weeks=value)
-    date_time_str = now.strftime("%d.%m.%Y %H:%M " + tz)
-    return date_time_str
+def get_datetime(
+        delta_type: str,
+        value: int,
+        tz: str = None,
+        include_date: bool = True,
+        include_time: bool = True
+) -> str:  # [minutes, hours, days, weeks]
+
+    try:
+        if tz:
+            timezone = pytz.timezone(tz)
+        else:
+            timezone = pytz.FixedOffset(180)  # GMT+03:00
+
+        now = datetime.now(tz=timezone)
+        edited = now + timedelta(**{delta_type: value})
+
+        if include_date and include_time:
+            date_time_str = edited.strftime("%d.%m.%Y %H:%M %Z")
+        elif include_date:
+            date_time_str = edited.strftime("%d.%m.%Y")
+        elif include_time:
+            date_time_str = edited.strftime("%H:%M")
+        else:
+            date_time_str = ""
+
+        return date_time_str
+    except (KeyError, pytz.exceptions.UnknownTimeZoneError):
+        return "Invalid input"
+
+
+def date_plus_days(value: int) -> str:
+    return get_datetime(
+        delta_type='days',
+        value=value,
+        include_date=True,
+        include_time=False
+    )
+
+
+def time_plus_minutes(value: int) -> str:
+    return get_datetime(
+        delta_type='minutes',
+        value=value,
+        include_date=False,
+        include_time=True
+    )
+
+
+def time_plus_hours(value: int) -> str:
+    return get_datetime(
+        delta_type='hours',
+        value=value,
+        include_date=False,
+        include_time=True
+    )
 
 
 def load_config(project_path: str, file: str) -> dict:
@@ -46,13 +88,16 @@ def load_config(project_path: str, file: str) -> dict:
         return json.loads(cfg.read())
 
 
-def get_user_data(user):
-    with open(settings.USERS) as file:
-        users = json.load(file)['users']
-        if user in users:
-            return users[user]['login'], users[user]['password'], users[user]['role']
+def get_user_from_json(user, key):
+    with open(settings.USERS, 'r') as file:
+        data = json.load(file)
+        if user in data['users']:
+            if key in data['users'][user]:
+                return data['users'][user][key]
+            else:
+                raise KeyError(f'Ключ {key} не найден для пользователя {user} в JSON')
         else:
-            raise ValueError(f'В json не найден пользователь {user}')
+            raise KeyError(f'Пользователь {user} не найден в JSON')
 
 
 def get_module_strings(module, num_strings: Optional[int] = None, all_strings: bool = False) -> List[str]:

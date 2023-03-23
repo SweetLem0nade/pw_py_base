@@ -3,6 +3,10 @@
     "customer1_testoos": {
       "login": "testoos@yandex.ru",
       "password": "12345678WorK",
+      "full_name": "Тестовая организация 13",
+      "short_name": "ТО 13",
+      "inn": "4444444413",
+      "kpp": "444444413",
       "role": "CUSTOMER_ROLE"
     },
     "customer2_rg_zak20": {

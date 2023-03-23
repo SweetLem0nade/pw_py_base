@@ -1,13 +1,18 @@
 # Статичный хедер на открытой форме
 HEADER_TITLE = 'Редактировать проект закупки'
 
-# Вкладки
-COMMON_INFO_TAB = 'Общая информация'
-PUBLICATION_ORDER_TAB = 'Порядок размещения'
-LOT_LIST_TAB = 'Список лотов'
-DOCUMENTATION_TAB = 'Документация'
-INTEGRATION_EIS_TAB = 'Интеграция с ЕИС'
-DELAYED_PUBLICATION_ERRORS_TAB = 'Ошибки отложенной публикации'
+# Вкладки извещения
+TAB_COMMON_INFO = 'Общая информация'
+TAB_PUBLICATION_ORDER = 'Порядок размещения'
+TAB_LOT_LIST = 'Список лотов'
+TAB_DOCUMENTATION = 'Документация'
+TAB_INTEGRATION_EIS = 'Интеграция с ЕИС'
+TAB_DELAYED_PUBLICATION_ERRORS = 'Ошибки отложенной публикации'
+
+# Вкладки лота
+LOT_TAB_COMMON_INFO = 'Общее'
+LOT_TAB_CUSTOMERS = 'Заказчики'
+LOT_TAB_TRU = 'Товары, работы и услуги'
 
 # Статичный футер на открытой форме
 FOOTER_CLOSE_BTN = 'Закрыть'

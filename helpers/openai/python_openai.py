@@ -22,17 +22,17 @@ class OpenAI:
             request_data = {
                 "model": "text-davinci-003",
                 "prompt": f"My environment is: Windows 10, PyCharm IDE, Python 3.11, Playwright 1.31.1. "
-                          f"As a python expert, write modern, optimized, simplified, readable, reusable code "
+                          f"As a python expert, write modern, optimized, simplified, readable, reusable code with explanation"
                           f"that conforms to best practices: {promt}. "
                           f"Variables don't have to shadow names from outer scope.",
-                "max_tokens": 4000,
+                "max_tokens": 4097,
                 "temperature": 0.5
             }
         elif request_type == 'simple':
             request_data = {
                 "model": "text-davinci-003",
                 "prompt": f"{promt}",
-                "max_tokens": 4000,
+                "max_tokens": 4097,
                 "temperature": 0.5
             }
         response = requests.post(self.api_endpoint, headers=request_headers, json=request_data)
@@ -51,7 +51,10 @@ class OpenAI:
 # ['simple' or 'python']
 api = OpenAI(
     request_type='python',
-    prompt=f'i have fuction to get all strings from module:',
-    file_name='promt_answer'
+    prompt=f"Is it possible to run Python Playwright tests in parrallel in docker containers, "
+           f"by not using Moon or Selenoid, but using GitLab CI? "
+           f"Advice what I have to do to setup this, show me full extended precise guide step by step, "
+           f"with all settings data for Dockerfile and .gitlab-ci.yml and etc",
+    file_name='promt_answer.py'
 )
 api.generate_code()

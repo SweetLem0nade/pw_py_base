@@ -5,8 +5,9 @@ from playwright.sync_api import sync_playwright, Page
 import settings
 from pages.auth.auth_page import AuthPage
 from pages.notice.common_tab.rq.common_tab_page import CommonTabPage
+from pages.notice.lot_list_tab.rq.lot_list_page import LotListPage
 from pages.notice.notice_draft_base_page import NoticeDraftBasePage
-from pages.notice.stage_dates_tab.rq.stages_tab_pages import StagesTabPage
+from pages.notice.stage_dates_tab.rq.stages_tab_page import StagesTabPage
 from pages.procedures.procedures_page import ProceduresPage
 
 
@@ -88,3 +89,10 @@ def common_tab_page(get_browser_page: Page) -> CommonTabPage:
 @fixture(scope='function')
 def stages_tab_page(get_browser_page: Page) -> StagesTabPage:
     return StagesTabPage(get_browser_page)
+
+
+@allure.title.setup('Создание экземпляра страницы LotListPage', hidden=True)
+@allure.title.teardown('Удаление экземпляра страницы LotListPage', hidden=True)
+@fixture(scope='function')
+def lot_list_page(get_browser_page: Page) -> LotListPage:
+    return LotListPage(get_browser_page)

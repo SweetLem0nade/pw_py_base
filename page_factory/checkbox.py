@@ -27,6 +27,7 @@ class Checkbox(Component):
         with allure.step(f'Выбор галочки {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.check()
+            return locator.is_checked()
 
     def uncheck(self, **kwargs):
         """
@@ -36,6 +37,7 @@ class Checkbox(Component):
         with allure.step(f'Удаление галочки {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.uncheck()
+            return not locator.is_checked()
 
     def is_checked(self, **kwargs):
         """
@@ -45,7 +47,7 @@ class Checkbox(Component):
         with allure.step(f'Проверка статуса {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             return locator.is_checked()
-    
+
     def is_unchecked(self, **kwargs):
         """
         Check if a checkbox is currently unchecked or not

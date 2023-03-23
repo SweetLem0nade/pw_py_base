@@ -2,7 +2,7 @@ import glamor as allure
 from page_factory.component import Component
 
 
-class Link(Component):
+class Gridcell(Component):
     @property
     def type_of(self) -> str:
-        return '[LINK]'
+        return '[GRIDCELL]'

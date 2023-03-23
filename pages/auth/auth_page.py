@@ -1,3 +1,5 @@
+import time
+
 import glamor as allure
 from playwright.sync_api import Page
 
@@ -16,43 +18,46 @@ class AuthPage(BasePage):
         super().__init__(page)
         self.procedures_page = ProceduresPage(page)
 
-        self.email_input = Input(
+        self.__email_input = Input(
             page=page,
             locator='//input[@id="email"]',
             name='Введите E-mail'
         )
-        self.password_input = Input(
+        self.__password_input = Input(
             page=page,
             locator='//input[@id="password"]',
             name='Ваш пароль'
         )
-        self.login_button = Button(
+        self.__login_button = Button(
             page=page,
             locator='//button[@id="password-submit-button"]',
             name='Войти'
         )
-        self.roseltorg_image = Image(
+        self.__roseltorg_image = Image(
             page=page,
             locator=f'//img[@alt="{auth_page_text.ROSELTORG_IMG}"]',
             name=auth_page_text.ROSELTORG_IMG
         )
 
-    def is_auth_page_opened(self) -> None:
+    def __is_auth_page_opened(self) -> None:
         self.page.wait_for_load_state(state='networkidle')
-        self.roseltorg_image.wait_for()
-        self.email_input.should_be_visible()
-        self.password_input.should_be_visible()
-        self.login_button.should_be_visible()
+        self.__roseltorg_image.wait_for()
+        self.__email_input.should_be_visible()
+        self.__password_input.should_be_visible()
+        self.__login_button.should_be_visible()
+        assert self.page.title() == 'Единый личный кабинет «Росэлторг»'
 
     @with_logging
     def auth_by_login_password(self, user: str) -> None:
-        login = helper.get_user_data(user)[0]
-        password = helper.get_user_data(user)[1]
+        login = helper.get_user_from_json(user=user, key='login')
+        password = helper.get_user_from_json(user=user, key='password')
         with allure.step(f'Авторизация через логин/пароль "{login}/{password}"'):
-            self.is_auth_page_opened()
-            self.email_input.fill(login, validate_value=True)
-            self.password_input.fill(password, validate_value=True)
-            self.login_button.click()
-            if not self.procedures_page.lot_list_link.wait_for_nth(0):
+            self.__is_auth_page_opened()
+            self.__email_input.fill(login)
+            self.__password_input.fill(password)
+            self.__login_button.click()
+            self.page.wait_for_load_state(state='load')
+            if self.procedures_page.lot_list_link.should_not_be_visible_nth(0):
                 self.common_dialog.alert_dialog_apply()
             self.procedures_page.lot_list_link.wait_for_nth(0)
+            assert self.page.title() == 'Корпоративные закупки :: Единая Электронная Торговая Площадка'

@@ -48,13 +48,18 @@ class Component(ABC):
             expect(locator).to_be_visible()
 
     def should_be_visible_nth(self, index: int, **kwargs) -> None:
-        with allure.step(f'Проверка видимости первого {self.type_of} с названием "{self.name}"'):
+        with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}" и индексом [{index}]'):
             locator = self.get_locator_nth(index=index, **kwargs)
             expect(locator).to_be_visible()
 
     def should_not_be_visible(self, **kwargs) -> None:
         with allure.step(f'Проверка невидимости {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
+            expect(locator).not_to_be_visible()
+
+    def should_not_be_visible_nth(self, index: int, **kwargs) -> None:
+        with allure.step(f'Проверка невидимости {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator_nth(index=index, **kwargs)
             expect(locator).not_to_be_visible()
 
     def should_be_disabled(self, **kwargs) -> None:

@@ -19,9 +19,9 @@ data_test01 = Params(
         'operator'
     ],
     ids=[
-        f"auth with: {helper.get_user_data('customer1_testoos')[0]}",
-        f"auth with: {helper.get_user_data('supplier4_rg_post1')[0]}",
-        f"auth with: {helper.get_user_data('operator')[0]}",
+        f"auth with: {helper.get_user_from_json(user='customer1_testoos', key='login')}",
+        f"auth with: {helper.get_user_from_json(user='supplier4_rg_post1', key='login')}",
+        f"auth with: {helper.get_user_from_json(user='operator', key='login')}",
     ]
 )
 
