@@ -6,7 +6,7 @@
 - **CMD:** 
 1. Configure venv:
    - `pip install virtualenv`
-   - `virtualenv venv`
+   - `virtualenv venv` or `python3.11 -m venv venv`
    - `source venv/bin/activate` or `venv/Scripts/activate`
 2. `pip install -r requirements.txt` to download all dependencies
 3. `pytest` to run all tests
