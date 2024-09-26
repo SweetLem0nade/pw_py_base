@@ -35,7 +35,7 @@ def pytest_addoption(parser) -> None:
 
 
 def pytest_configure(config) -> None:
-    settings.BASE_URL = config.getoption("url") or settings.BASE_URL
+    settings.BASE_CORP_URL = config.getoption("url") or settings.BASE_CORP_URL
     settings.USERS = config.getoption("users") or settings.USERS
     settings.BROWSER_TYPE = config.getoption("browser") or settings.BROWSER_TYPE
     settings.IS_HEADLESS = config.getoption("headless") or settings.IS_HEADLESS

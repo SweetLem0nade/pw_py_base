@@ -10,14 +10,14 @@ import settings
 
 
 def current_datetime_custom() -> str:
-    timezone = pytz.timezone("Europe/Moscow")
+    timezone = pytz.timezone(zone="Europe/Moscow")
     now = datetime.now(timezone)
     date_time_str = now.strftime("%Y%m%d%H%M%S%f")
     return date_time_str
 
 
 def notice_create_date_current() -> str:
-    timezone = pytz.timezone(zone="Australia/Brisbane")
+    timezone = pytz.timezone(zone="Europe/Moscow")
     now = datetime.now(timezone)
     date_time_str = now.strftime("%d.%m.%Y")
     return date_time_str
@@ -89,7 +89,7 @@ def load_config(project_path: str, file: str) -> dict:
 
 
 def get_user_from_json(user, key):
-    with open(settings.USERS, 'r') as file:
+    with open(settings.USERS, 'r', encoding='utf-8') as file:
         data = json.load(file)
         if user in data['users']:
             if key in data['users'][user]:

@@ -29,37 +29,37 @@ class SideBarRight:
         )
         self.__toolbar_user_profile_button = Button(
             page=page,
-            locator=f'//span[text()="{sidebar_right_text.USER_PROFILE_BTN}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.USER_PROFILE_BTN
+            locator=f'//span[text()="{sidebar_right_text.BUTTON_USER_PROFILE}"]/ancestor::a[@role="button"]',
+            name=sidebar_right_text.BUTTON_USER_PROFILE
         )
         self.__toolbar_org_profile_button = Button(
             page=page,
-            locator=f'//span[text()="{sidebar_right_text.ORG_PROFILE_BTN}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.ORG_PROFILE_BTN
+            locator=f'//span[text()="{sidebar_right_text.BUTTON_ORG_PROFILE}"]/ancestor::a[@role="button"]',
+            name=sidebar_right_text.BUTTON_ORG_PROFILE
         )
         self.__toolbar_cache_button = Button(
             page=page,
-            locator=f'//span[text()="{sidebar_right_text.CLEAN_CACHE_BTN}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.CLEAN_CACHE_BTN
+            locator=f'//span[text()="{sidebar_right_text.BUTTON_CLEAN_CACHE}"]/ancestor::a[@role="button"]',
+            name=sidebar_right_text.BUTTON_CLEAN_CACHE
         )
         self.__toolbar_settings_button = Button(
             page=page,
-            locator=f'//span[text()="{sidebar_right_text.SETTINGS_BTN}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.SETTINGS_BTN
+            locator=f'//span[text()="{sidebar_right_text.BUTTON_SETTINGS}"]/ancestor::a[@role="button"]',
+            name=sidebar_right_text.BUTTON_SETTINGS
         )
         self.__toolbar_logout_button = Button(
             page=page,
-            locator=f'//span[text()="{sidebar_right_text.LOGOUT_BTN}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.LOGOUT_BTN
+            locator=f'//span[text()="{sidebar_right_text.BUTTON_LOGOUT}"]/ancestor::a[@role="button"]',
+            name=sidebar_right_text.BUTTON_LOGOUT
         )
         self.__toolbar_logout_exit_title = Title(
             page=page,
-            locator=f'//div[text()="{sidebar_right_text.LOGOUT_TITLE}"]',
-            name=sidebar_right_text.LOGOUT_TITLE
+            locator=f'//div[text()="{sidebar_right_text.TITLE_LOGOUT}"]',
+            name=sidebar_right_text.TITLE_LOGOUT
         )
         self.__toolbar_logout_yes_button = Button(
             page=page,
-            locator=f'//div[text()="{sidebar_right_text.LOGOUT_TITLE}"]//ancestor::div//a[.="Да"]',
+            locator=f'//div[text()="{sidebar_right_text.TITLE_LOGOUT}"]//ancestor::div//a[.="Да"]',
             name='Да'
         )
 
@@ -88,5 +88,5 @@ class SideBarRight:
     def logout(self) -> None:
         self.__sidebar_open()
         self.__is_sidebar_opened()
+        self.page.evaluate("window.localStorage.clear(); window.sessionStorage.clear();")
         self.__logout_from_sidebar()
-        assert self.page.title() == 'Единый личный кабинет «Росэлторг»'

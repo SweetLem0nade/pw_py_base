@@ -15,28 +15,28 @@ class SideBarLeft:
 
         self.__procedures_treelistitem = TreeListItem(
             page=page,
-            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.PROCEDURES_TREELIST_ITEM}"]',
-            name=sidebar_left_text.PROCEDURES_TREELIST_ITEM
+            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURES}"]',
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES
         )
         self.__procedures_treelist_box = Box(
             page=page,
             locator='//li[@id="ext-treelistitem-1"]/ul[@class="x-treelist-container"]',
-            name=sidebar_left_text.PROCEDURES_TREELIST_ITEM
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES
         )
         self.__procedure_create_treelistitem = TreeListItem(
             page=page,
-            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.PROCEDURE_CREATE_TREELIST_ITEM}"]',
-            name=sidebar_left_text.PROCEDURE_CREATE_TREELIST_ITEM
+            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE}"]',
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE
         )
         self.__drafts_treelistitem = TreeListItem(
             page=page,
-            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.PROCEDURE_DRAFTS_TREELIST_ITEM}"]',
-            name=sidebar_left_text.PROCEDURE_DRAFTS_TREELIST_ITEM
+            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS}"]',
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS
         )
         self.__procedures_grid_treelistitem = TreeListItem(
             page=page,
-            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.PROCEDURE_GRID_TREELIST_ITEM}"]',
-            name=sidebar_left_text.PROCEDURE_GRID_TREELIST_ITEM
+            locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID}"]',
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID
         )
 
     def __tree_procedures_open(self) -> None:
@@ -50,11 +50,11 @@ class SideBarLeft:
 
     def __tree_procedures_select(self, item_type: str) -> None:
         match item_type:
-            case sidebar_left_text.PROCEDURE_CREATE_TREELIST_ITEM:
+            case sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE:
                 self.__procedure_create_treelistitem.click()
-            case sidebar_left_text.PROCEDURE_DRAFTS_TREELIST_ITEM:
+            case sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS:
                 self.__drafts_treelistitem.click()
-            case sidebar_left_text.PROCEDURE_GRID_TREELIST_ITEM:
+            case sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID:
                 self.__procedures_grid_treelistitem.click()
 
     @with_logging

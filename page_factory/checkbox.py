@@ -8,7 +8,7 @@ class Checkbox(Component):
     def type_of(self) -> str:
         return '[CHECKBOX]'
 
-    def set_checked(self, checked: bool, **kwargs):
+    def set_checked(self, checked: bool, **kwargs) -> None:
         """
          Doesn't simulate user interaction with a checkbox.
          Directly sets the state of the checkbox to the specified value.
@@ -19,17 +19,16 @@ class Checkbox(Component):
             locator = self.get_locator(**kwargs)
             locator.set_checked(checked)
 
-    def check(self, **kwargs):
+    def check(self, **kwargs) -> None:
         """
         Simulate user checking on a checkbox.
         Toggles the checkbox state to checked
         """
-        with allure.step(f'Выбор галочки {self.type_of} с названием "{self.name}"'):
+        with allure.step(f'Проставление галочки {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.check()
-            return locator.is_checked()
 
-    def uncheck(self, **kwargs):
+    def uncheck(self, **kwargs) -> None:
         """
         Simulate user checking on a checkbox.
         Toggles the checkbox state to unchecked
@@ -37,22 +36,21 @@ class Checkbox(Component):
         with allure.step(f'Удаление галочки {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.uncheck()
-            return not locator.is_checked()
 
-    def is_checked(self, **kwargs):
+    def is_checked(self, **kwargs) -> bool:
         """
         Check if a checkbox is currently checked or not
         Returns a Boolean
         """
-        with allure.step(f'Проверка статуса {self.type_of} с названием "{self.name}"'):
+        with allure.step(f'Проверка проставления {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             return locator.is_checked()
 
-    def is_unchecked(self, **kwargs):
+    def is_unchecked(self, **kwargs) -> bool:
         """
-        Check if a checkbox is currently unchecked or not
+        Check if a checkbox is currently checked or not
         Returns a Boolean
         """
-        with allure.step(f'Проверка статуса {self.type_of} с названием "{self.name}"'):
+        with allure.step(f'Проверка проставления {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             return not locator.is_checked()

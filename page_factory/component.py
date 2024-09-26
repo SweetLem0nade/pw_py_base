@@ -33,12 +33,22 @@ class Component(ABC):
             locator.click()
 
     def wait_for(self, **kwargs) -> None:
-        with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}"'):
+        with allure.step(f'Ожидание видимости {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.wait_for()
 
+    def wait_with_timeout(self, timeout, **kwargs) -> None:
+        with allure.step(f'Ожидание видимости {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            locator.wait_for(timeout=timeout)
+
+    def wait_for_hidden(self, **kwargs) -> None:
+        with allure.step(f'Ожидание невидимости {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            locator.wait_for(state="hidden")
+
     def wait_for_nth(self, index: int, **kwargs) -> None:
-        with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}" и индексом [{index}]'):
+        with allure.step(f'Ожидание видимости {self.type_of} с названием "{self.name}" и индексом [{index}]'):
             locator = self.get_locator_nth(index=index, **kwargs)
             locator.wait_for()
 
@@ -46,6 +56,16 @@ class Component(ABC):
         with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             expect(locator).to_be_visible()
+
+    def is_visible(self, **kwargs) -> bool:
+        with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            return locator.is_visible()
+
+    def is_hidden(self, **kwargs) -> bool:
+        with allure.step(f'Проверка невидимости {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            return locator.is_hidden()
 
     def should_be_visible_nth(self, index: int, **kwargs) -> None:
         with allure.step(f'Проверка видимости {self.type_of} с названием "{self.name}" и индексом [{index}]'):

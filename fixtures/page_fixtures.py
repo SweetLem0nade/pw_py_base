@@ -1,52 +1,74 @@
 import glamor as allure
 from _pytest.fixtures import fixture
+from from_root import from_root
 from playwright.sync_api import sync_playwright, Page
 
 import settings
-from pages.auth.auth_page import AuthPage
-from pages.notice.common_tab.rq.common_tab_page import CommonTabPage
-from pages.notice.lot_list_tab.rq.lot_list_page import LotListPage
-from pages.notice.notice_draft_base_page import NoticeDraftBasePage
-from pages.notice.stage_dates_tab.rq.stages_tab_page import StagesTabPage
-from pages.procedures.procedures_page import ProceduresPage
+from pages.auth.auth_bo.auth_bo_page import AuthBackOfficePage
+from pages.auth.auth_elk.auth_elk_page import AuthElkPage
+from pages.auth.auth_eruz.auth_eruz_page import AuthEruzPage
+from pages.grid.procedures_grid import ProceduresPage
+from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import NoticeDraftBasePage
+from pages.notice_draft.tabs.common_tab.common_tab_base_page import CommonTabPage
+from pages.notice_draft.tabs.documentation_tab.documentation_tab_page import DocumentationTabPage
+from pages.notice_draft.tabs.lot_list_tab.rq.lot_list_page import LotListPage
+from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTabPage
 
 
 @fixture(scope='session')
-@allure.title.setup('Создание экземпляра Playwright')
+@allure.title.setup('Инициализация экземпляра Playwright')
 @allure.title.teardown('Удаление экземпляра Playwright')
 def get_playwright():
     with sync_playwright() as playwright:
         yield playwright
 
 
-@fixture(scope='function', params=[settings.BROWSER_TYPE], ids=[settings.BROWSER_TYPE])
+@fixture(scope='function', params=settings.BROWSER_TYPE, ids=settings.BROWSER_TYPE)
 @allure.title.setup('Создание браузера, контекста и страницы, запуск trace')
 @allure.title.teardown('Удаление страницы, контекста, браузера, остановка trace')
 def get_browser_page(get_playwright, request):
     browser = request.param
-    base_url = settings.BASE_URL
+    base_url = settings.BASE_CORP_URL
     headless = settings.IS_HEADLESS
+    chromium_profile = from_root('data', 'chrome_profile')
 
-    if headless == 'True':
-        headless = True
-    else:
-        headless = False
+    headless = True if headless == 'True' else False
 
     if browser == 'chromium':
-        bro = get_playwright.chromium.launch(headless=headless)
+        bro = get_playwright.chromium.launch_persistent_context(
+            user_data_dir=chromium_profile,
+            headless=headless,  # Extensions must be run in non-headless mode
+            args=settings.BROWSER_ARGS,
+            **settings.BROWSER_OPTIONS)
+        context = bro  # Persistent context for Chromium
     elif browser == 'firefox':
+        # Playwright does not support extensions in Firefox, so launch without extension support
         bro = get_playwright.firefox.launch(headless=headless)
+        context = bro.new_context(base_url=base_url)
     elif browser == 'webkit':
+        # Playwright does not support extensions in Webkit, so launch without extension support
         bro = get_playwright.webkit.launch(headless=headless)
+        context = bro.new_context(base_url=base_url)
     else:
-        assert False, 'Unsupported browser type'
+        assert False, 'Неподдерживаемый тип браузера'
 
-    context = bro.new_context(base_url=base_url, **settings.BROWSER_OPTIONS)
     context.set_default_timeout(settings.TIMEOUT)
-    new_page = context.new_page()
-    new_page.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-    new_page.goto(settings.BASE_URL)
-    yield new_page
+
+    # If it's a persistent context (Chromium), use bro.pages[0], else create a new page
+    if browser == 'chromium':
+        new_page = bro.pages[0]  # Persistent context automatically starts with a default page
+    else:
+        new_page = context.new_page()
+    try:
+        new_page.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+        yield new_page
+    finally:
+        # This block ensures the cleanup happens even if the test fails
+        # Clear session data (cookies, local storage, and session storage)
+        context.clear_cookies()
+        context.clear_permissions()
+        new_page.evaluate("window.localStorage.clear(); window.sessionStorage.clear();")
+        new_page.evaluate("document.querySelectorAll('input').forEach(input => input.value = '');")
     try:
         new_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
     except Exception:
@@ -56,43 +78,68 @@ def get_browser_page(get_playwright, request):
     bro.close()
 
 
-@allure.title.setup('Создание экземпляра страницы AuthPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы AuthPage', hidden=True)
+# Передача экземляров классов страниц под управление playwright
+@allure.title.setup('Создание фикстуры auth_elk_page для передачи AuthElkPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры auth_elk_page', hidden=True)
 @fixture(scope='function')
-def auth_page(get_browser_page: Page) -> AuthPage:
-    return AuthPage(get_browser_page)
+def auth_elk_page(get_browser_page: Page) -> AuthElkPage:
+    get_browser_page.goto(settings.BASE_AUTH_ELK_CORP_URL)
+    return AuthElkPage(get_browser_page)
 
 
-@allure.title.setup('Создание экземпляра страницы NoticeDraftPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы NoticeDraftPage', hidden=True)
+@allure.title.setup('Создание фикстуры auth_bo_page для передачи AuthPageBackOffice в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры auth_bo_page', hidden=True)
+@fixture(scope='function')
+def auth_bo_page(get_browser_page: Page) -> AuthBackOfficePage:
+    get_browser_page.goto(settings.BASE_AUTH_BO_CORP_URL)
+    return AuthBackOfficePage(get_browser_page)
+
+
+@allure.title.setup('Создание фикстуры auth_eruz_page для передачи AuthEruzPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры auth_eruz_page', hidden=True)
+@fixture(scope='function')
+def auth_eruz_page(get_browser_page: Page) -> AuthEruzPage:
+    return AuthEruzPage(get_browser_page)
+
+
+@allure.title.setup('Создание фикстуры notice_draft_page для передачи NoticeDraftPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры notice_draft_page', hidden=True)
 @fixture(scope='function')
 def notice_draft_page(get_browser_page: Page) -> NoticeDraftBasePage:
     return NoticeDraftBasePage(get_browser_page)
 
 
-@allure.title.setup('Создание экземпляра страницы ProceduresPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы ProceduresPage', hidden=True)
+@allure.title.setup('Создание фикстуры procedures_page для передачи ProceduresPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры procedures_page', hidden=True)
 @fixture(scope='function')
 def procedures_page(get_browser_page: Page) -> ProceduresPage:
     return ProceduresPage(get_browser_page)
 
 
-@allure.title.setup('Создание экземпляра страницы CommonTabPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы CommonTabPage', hidden=True)
+@allure.title.setup('Создание фикстуры common_tab_page для передачи CommonTabPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры common_tab_page', hidden=True)
 @fixture(scope='function')
 def common_tab_page(get_browser_page: Page) -> CommonTabPage:
     return CommonTabPage(get_browser_page)
 
 
-@allure.title.setup('Создание экземпляра страницы StagesTabPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы StagesTabPage', hidden=True)
+@allure.title.setup('Создание фикстуры stages_tab_page для передачи StagesTabPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры stages_tab_page', hidden=True)
 @fixture(scope='function')
 def stages_tab_page(get_browser_page: Page) -> StagesTabPage:
     return StagesTabPage(get_browser_page)
 
 
-@allure.title.setup('Создание экземпляра страницы LotListPage', hidden=True)
-@allure.title.teardown('Удаление экземпляра страницы LotListPage', hidden=True)
+@allure.title.setup('Создание фикстуры lot_list_page для передачи LotListPage в get_browser_page', hidden=True)
+@allure.title.teardown('Удаление фикстуры lot_list_page', hidden=True)
 @fixture(scope='function')
 def lot_list_page(get_browser_page: Page) -> LotListPage:
     return LotListPage(get_browser_page)
+
+
+@allure.title.setup('Создание фикстуры documentation_tab_page для передачи DocumentationTabPage в get_browser_page',
+                    hidden=True)
+@allure.title.teardown('Удаление фикстуры documentation_tab_page', hidden=True)
+@fixture(scope='function')
+def documentation_tab_page(get_browser_page: Page) -> DocumentationTabPage:
+    return DocumentationTabPage(get_browser_page)

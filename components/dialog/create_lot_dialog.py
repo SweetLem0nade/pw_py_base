@@ -5,8 +5,9 @@ from components.dialog.text import create_lot_dialog_text
 from page_factory.button import Button
 from page_factory.checkbox import Checkbox
 from page_factory.gridcell import Gridcell
-from pages.base_page import BasePage
-from pages.notice.lot_list_tab.rq.text import rq_draft_lot_list_text
+from pages.base_page.base_page import BasePage
+from pages.locators import Locators
+from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
 
 
 class CreateLotDialog(BasePage):
@@ -15,18 +16,18 @@ class CreateLotDialog(BasePage):
 
         self.__lot_with_plan = Checkbox(
             page=page,
-            locator=f'{self.ACTIVE_DIALOG_BOX}{self.ACTIVE_CHECKBOX}',
-            name=rq_draft_lot_list_text.BTN_ADD_LOT
+            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}',
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
         )
         self.__add_btn = Button(
             page=page,
-            locator=f'{self.ACTIVE_BUTTON}[.="{create_lot_dialog_text.BTN_ADD}"]',
-            name=rq_draft_lot_list_text.BTN_ADD_LOT
+            locator=f'{Locators.ACTIVE_BUTTON}[.="{create_lot_dialog_text.BUTTON_ADD}"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
         )
         self.__new_lot_cell = Gridcell(
             page=page,
-            locator=f'{self.GRIDCELL}[.="Новый лот"]',
-            name=rq_draft_lot_list_text.BTN_ADD_LOT
+            locator=f'{Locators.GRIDCELL}[.="{create_lot_dialog_text.GRIDCELL_NEW_LOT}"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
         )
         # //*[normalize-space() = "Начальная (максимальная) цена договора"]
 
@@ -50,9 +51,9 @@ class CreateLotDialog(BasePage):
         elif lot_num is not None:
             self.__new_lot_cell.should_be_visible_nth(lot_num)
 
-    def add_new_lot(self, state: str) -> None:
+    def add_new_lot(self, with_plan: str) -> None:
         with allure.step('Добавление лота'):
-            self.__with_plan_checkbox_switch(state)
+            self.__with_plan_checkbox_switch(with_plan)
             self.__add_lot_from_dialog(lot_num=None)
 
     def add_new_multi_lot(self, state: str, lot_num: int) -> None:

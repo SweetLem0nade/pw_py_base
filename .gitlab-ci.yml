@@ -29,7 +29,7 @@ default:
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    - playwright install --with-deps chromium
+    - playwright install --with-deps chromium firefox webkit
     - pytest -v --alluredir=allure-results
   artifacts:
     when: always

@@ -38,3 +38,8 @@ class Input(Component):  # [Input, Textarea]
         with allure.step(f'Дабл клик на {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             locator.dblclick()
+
+    def upload(self, file_path: str, **kwargs):
+        with allure.step(f'Приложить файл {file_path} в {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            locator.set_input_files(file_path)

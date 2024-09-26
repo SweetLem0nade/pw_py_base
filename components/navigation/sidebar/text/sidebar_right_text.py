@@ -1,7 +1,7 @@
-USER_PROFILE_BTN = 'Профиль пользователя'
-ORG_PROFILE_BTN = 'Профиль организации'
-CLEAN_CACHE_BTN = 'Очистить кэш'
-SETTINGS_BTN = 'Настройки'
-LOGOUT_BTN = 'Выйти'
-LOGOUT_TITLE = 'Выход'
+BUTTON_USER_PROFILE = 'Профиль пользователя'
+BUTTON_ORG_PROFILE = 'Профиль организации'
+BUTTON_CLEAN_CACHE = 'Очистить кэш'
+BUTTON_SETTINGS = 'Настройки'
+BUTTON_LOGOUT = 'Выйти'
+TITLE_LOGOUT = 'Выход'
 

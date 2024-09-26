@@ -29,20 +29,30 @@
       "password": "11111111",
       "role": "SUPPLIER_ROLE"
     },
+    "supplier4_10": {
+      "login": "000-000-600 10",
+      "password": "11111111",
+      "role": "SUPPLIER_ROLE"
+    },
+    "supplier5_15": {
+      "login": "000-000-600 15",
+      "password": "11111111",
+      "role": "SUPPLIER_ROLE"
+    },
     "supplier4_rg_post1": {
       "login": "rg_post1@gmail.ru",
       "password": "Post12345",
       "role": "SUPPLIER_ROLE"
     },
     "operator": {
-      "login": "operator@mail.ru",
-      "password": "Oper12345",
+      "login": "corp_autotest_op",
+      "password": "uYszpkCuCW",
       "role": "OPERATOR_ROLE"
     },
     "admin": {
-      "login": "Ivanov.DV",
-      "password": "rlUdNsY66E",
-      "role": "OPERATOR_ROLE"
+      "login": "corp_autotest_adm",
+      "password": "KLLqjxhv2V",
+      "role": "ADMIN_ROLE"
     }
   }
 }

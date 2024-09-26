@@ -1,0 +1,304 @@
+import allure
+from playwright.sync_api import Page
+
+from components.dialog.create_lot_dialog import CreateLotDialog
+from components.dialog.okpd2_okved2_dialog import Okpd2Okved2Dialog
+from helpers import helper
+from helpers.loguru_decorator import with_logging
+from page_factory.box import Box
+from page_factory.button import Button
+from page_factory.checkbox import Checkbox
+from page_factory.input import Input
+from page_factory.list_item import ListItem
+from page_factory.picker import Picker
+from pages.locators import Locators
+from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import NoticeDraftBasePage
+from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
+from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
+
+
+# Вкладка "Список лотов"
+class LotListPage(NoticeDraftBasePage):
+    def __init__(self, page: Page) -> None:
+        super().__init__(page)
+        self.create_lot_dialog = CreateLotDialog(page)
+        self.okpd2_okved2_dialog = Okpd2Okved2Dialog(page)
+
+        self.LOT_CUSTOMER = 'customer1_testoos'  # default
+        self.LOT_NAME = 'Лот'
+        self.START_PRICE = '10000'
+        self.ORDER_PRICING = 'Порядок формирования цены договора указан в документации лота'
+        self.DELIVERY_PLACE = 'Чувашская Республика - Чувашия'
+        self.DELIVERY_ADDRESS = 'ул. Иванова д.12, офис 24'
+        self.TRU_NAME = 'Товар'
+        self.TRU_QTY = '1'
+        self.TRU_OKEI = 'Литр'
+
+        self.__lot_list_tab = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_LOT_LIST}"]',
+            name=notice_draft_base_page_text.TAB_LOT_LIST
+        )
+        self.__lot_common_tab = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_COMMON}"]',
+            name=rq_draft_lot_list_text.TAB_COMMON
+        )
+        self.__lot_customers_tab = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_CUSTOMERS}"]',
+            name=rq_draft_lot_list_text.TAB_CUSTOMERS
+        )
+        self.__lot_tru_tab = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_TRU}"]',
+            name=rq_draft_lot_list_text.TAB_TRU
+        )
+        self.__add_lot = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_LOT}"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+        )
+        self.__lot_with_plan = Checkbox(
+            page=page,
+            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}',
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+        )
+        self.__lot_common = Box(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_EXPANDED_BOX}[contains(@id,"notice-lot-common")]',
+            name=notice_draft_base_page_text.LOT_TAB_COMMON_INFO
+        )
+        self.__lot_common_lot_name = Input(
+            page=page,
+            locator=f'{self.__lot_common.locator}//input[@name="name"]',
+            name=rq_draft_lot_list_text.LABEL_LOT_NAME
+        )
+        self.__lot_common_start_price = Input(
+            page=page,
+            locator=f'{self.__lot_common.locator}//input[@name="initialSum"]',
+            name=rq_draft_lot_list_text.LABEL_START_PRICE
+        )
+        self.__lot_common_order_pricing = Input(
+            page=page,
+            locator=f'{self.__lot_common.locator}//textarea[@name="orderPricing"]',
+            name=rq_draft_lot_list_text.LABEL_CONTRACT_ORDER_PRICING
+        )
+        self.__lot_common_delivery_place = Input(
+            page=page,
+            locator=f'{self.__lot_common.locator}//input[@placeholder="Введите текст для поиска субъекта"]',
+            name=rq_draft_lot_list_text.LABEL_DELIVERY_PLACE
+        )
+        self.__lot_common_delivery_address = Input(
+            page=page,
+            locator=f'{self.__lot_common.locator}//textarea[@name="address"]',
+            name=rq_draft_lot_list_text.LABEL_DELIVERY_ADDRESS
+        )
+        self.__add_customer_btn = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_CUSTOMER}"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_CUSTOMER
+        )
+        self.__add_customer_picker = Picker(
+            page=page,
+            locator=f'{Locators.ACTIVE_DIALOG}{Locators.COMBO_PICKER}',
+            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG
+        )
+        self.__add_customer = ListItem(
+            page=page,
+            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_json(user=self.LOT_CUSTOMER, key="short_name")}"]',
+            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG
+        )
+        self.__add_tru_btn = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_TRU}"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_TRU
+        )
+        self.__tru_name_cell = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]',
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+        )
+        self.__tru_name_cell_filled = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]//div[contains(text(),"{self.TRU_NAME}")]',
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+        )
+        self.__tru_name_input = Input(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="additionalInfo"]',
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+        )
+        self.__tru_qty_cell = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]',
+            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY
+        )
+        self.__tru_qty_cell_filled = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]//div[contains(text(),"{self.TRU_QTY}")]',
+            name=self.TRU_QTY
+        )
+        self.__tru_qty_input = Input(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="qty"]',
+            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY
+        )
+        self.__tru_okei_cell = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]',
+            name=rq_draft_lot_list_text.HEADER_TRU_OKEI
+        )
+        self.__tru_okei_cell_filled = Input(
+            page=page,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]//div[contains(text(),"{self.TRU_OKEI}")]',
+            name=self.TRU_OKEI
+        )
+        self.__tru_okei_input = Input(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="okei_name"]',
+            name=rq_draft_lot_list_text.HEADER_TRU_OKEI
+        )
+        self.__tru_okei_list_item = ListItem(
+            page=page,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{self.TRU_OKEI}"]',
+            name=self.TRU_OKEI
+        )
+        self.__tru_okpd2_input = Input(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//a[.="Выберите ОКПД2"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_OKPD2
+        )
+        self.__tru_okved2_input = Button(
+            page=page,
+            locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//a[.="Выберите ОКВЭД2"]',
+            name=rq_draft_lot_list_text.BUTTON_ADD_OKVED2
+        )
+
+    def __add_new_lot_button(self) -> None:
+        self.__add_lot.click()
+        self.active_dialog_body.should_be_visible()
+
+    @with_logging
+    @allure.step('Добавление нового лота')
+    def add_lot_from_dialog(self, with_plan: str) -> None:
+        self.procedure_tab_switch(tab_type=notice_draft_base_page_text.TAB_LOT_LIST)
+        self.is_page_with_tabs_opened()
+        self.__add_new_lot_button()
+        self.create_lot_dialog.add_new_lot(with_plan)
+
+    def add_multi_lots_from_dialog(self, check: str, lot_num: int) -> None:
+        self.__add_new_lot_button()
+        self.create_lot_dialog.add_new_multi_lot(check, lot_num)
+
+    @with_logging
+    def fill_common_tab(self, lot_num: int = None) -> None:
+        with allure.step(f'Заполнение вкладки "{notice_draft_base_page_text.TAB_COMMON_INFO}"'):
+            self.__lot_common.should_be_visible()
+            if lot_num is not None:
+                for i in range(lot_num):
+                    self.START_PRICE = str(int(self.START_PRICE) + i + 1000)
+                    self.LOT_NAME = f'{self.LOT_NAME} {i + 1}'
+
+                    self.__lot_common_lot_name.fill(value=self.LOT_NAME)
+                    self.__lot_common_start_price.fill(value=self.START_PRICE)
+                    self.__lot_common_order_pricing.fill(value=self.ORDER_PRICING)
+                    self.__lot_common_delivery_place.fill(value=self.DELIVERY_PLACE)
+                    self.__lot_common_delivery_address.fill(value=self.DELIVERY_ADDRESS)
+            else:
+                self.__lot_common_lot_name.fill(value=self.LOT_NAME)
+                self.__lot_common_start_price.fill(value=self.START_PRICE)
+                self.__lot_common_order_pricing.fill(value=self.ORDER_PRICING)
+                self.__lot_common_delivery_place.fill(value=self.DELIVERY_PLACE)
+                self.__lot_common_delivery_address.fill(value=self.DELIVERY_ADDRESS)
+
+    @with_logging
+    def fill_customers_tab(self) -> None:
+        with allure.step(f'Заполнение вкладки "{notice_draft_base_page_text.LOT_TAB_CUSTOMERS}"'):
+            self.__lot_customers_tab.click()
+            self.active_tab_in_tab_body.should_be_visible()
+            self.__add_customer_btn.click()
+            self.__add_customer_picker.click()
+            self.__add_customer.click()
+
+    @with_logging
+    def fill_tru_tab(self) -> None:
+        with allure.step(f'Заполнение вкладки "{notice_draft_base_page_text.LOT_TAB_TRU}"'):
+            self.__lot_tru_tab.click()
+            self.active_tab_in_tab_body.should_be_visible()
+            self.__add_tru_btn.click()
+            self.__tru_name_cell.double_click()
+            self.__tru_name_input.fill_with_enter(self.TRU_NAME)
+            self.__tru_name_cell_filled.should_be_visible()
+            self.__tru_qty_cell.double_click()
+            self.__tru_qty_input.fill_with_enter(self.TRU_QTY)
+            self.__tru_qty_cell_filled.should_be_visible()
+            self.__tru_okei_cell.double_click()
+            self.__tru_okei_input.fill(self.TRU_OKEI)
+            self.__tru_okei_list_item.click()
+            self.__tru_okei_cell_filled.should_be_visible()
+            self.__tru_okpd2_input.click()
+            self.__tru_okpd2_input.click()
+            self.okpd2_okved2_dialog.add_okpd2_from_dialog()
+            self.okpd2_okved2_dialog.okpd2_cell_filled.should_be_visible()
+            self.__tru_okved2_input.click()
+            self.okpd2_okved2_dialog.add_okved2_from_dialog()
+            self.okpd2_okved2_dialog.okved2_cell_filled.should_be_visible()
+
+    # def check_page_grid_texts(self) -> None:
+    #     self.check_page_texts(
+    #         module=rq_draft_stage_dates_text,
+    #         num_strings=11,
+    #         all_strings=False
+    #     )
+
+    # def fill_app_stage(self, date_start: str, date_end: str, time: str):
+    #     self.app_start_date_cell.click()
+    #     self.app_start_date_input.fill_and_click_enter(date_start)
+    #     self.app_end_date_cell.click()
+    #     self.app_end_date_input.fill_and_click_enter(date_end)
+    #     self.app_end_time_cell.click()
+    #     self.app_end_time_input.fill_and_click_enter(time)
+    #
+    # def fill_envelopes_stage(self, date: str, time: str):
+    #     self.envelopes_stage_checkbox.check()
+    #     self.envelopes_date_optional_cell.click()
+    #     self.envelopes_date_optional_input.fill_and_click_enter(date)
+    #     self.envelopes_time_optional_cell.click()
+    #     self.envelopes_time_optional_input.fill_and_click_enter(time)
+    #
+    # def fill_review_stage(self, date: str):
+    #     self.review_stage_checkbox.check()
+    #     self.review_date_optional_cell.click()
+    #     self.review_date_optional_input.fill_and_click_enter(date)
+    #
+    # def fill_total_stage(self, date: str, time: str):
+    #     self.total_date_cell.click()
+    #     self.total_date_input.fill_and_click_enter(date)
+    #     self.total_time_cell.click()
+    #     self.total_time_input.fill_and_click_enter(time)
+    #
+    # def fill_datetime(self, is_envelopes: bool, is_review: bool):
+    #     """
+    #     The fill_datetime function fills the date and time fields for each stage of procedure.
+    #     :param is_envelopes: bool: Determine if the envelopes stage should be filled
+    #     :param is_review: bool: Determine if the review stage should be filled
+    #     """
+    #     today = helper.date_plus_days(0)
+    #     time_plus_30_minutes = helper.time_plus_minutes(30)
+    #     time_plus_1_hour = helper.time_plus_hours(1)
+    #     time_plus_2_hours = helper.time_plus_hours(2)
+    #
+    #     self.fill_app_stage(date_start=today, date_end=today, time=time_plus_30_minutes)
+    #     if is_envelopes:
+    #         self.fill_envelopes_stage(date=today, time=time_plus_1_hour)
+    #     if is_review:
+    #         self.fill_review_stage(date=today)
+    #     self.fill_total_stage(date=today, time=time_plus_2_hours)
+    #
+    # @with_logging
+    # @allure.step('Заполнение вкладки "Порядок размещения"')
+    # def fill_tab(self, is_envelopes: bool, is_review: bool):
+    #     self.open_lot_list_tab()
+    #     self.check_page_grid_texts()
+    #     self.fill_datetime(is_envelopes, is_review)

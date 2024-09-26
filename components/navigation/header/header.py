@@ -7,6 +7,7 @@ from page_factory.input import Input
 from page_factory.list_box import ListBox
 from page_factory.list_item import ListItem
 from page_factory.title import Title
+from pages.locators import Locators
 
 
 class Header:
@@ -21,28 +22,28 @@ class Header:
         )
         self.__search_listbox = ListBox(
             page=page,
-            locator='//ul[@role="listbox"][@aria-hidden="false"]',
+            locator=f'//ul[@role="listbox"]{Locators.NOT_HIDDEN_NOT_DISABLED}',
             name='Выпадающее меню поиска'
         )
         self.__search_listbox_title = Title(
             page=page,
-            locator=f'//ul[@role="listbox"][@aria-hidden="false"]/div[.="{header_text.LISTBOX_TITLE}"]',
-            name=header_text.LISTBOX_TITLE
+            locator=f'//ul[@role="listbox"]{Locators.NOT_HIDDEN_NOT_DISABLED}/div[.="{header_text.TITLE_LISTBOX}"]',
+            name=header_text.TITLE_LISTBOX
         )
         self.__search_procedures_listitem = ListItem(
             page=page,
-            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.PROCEDURES_LIST_ITEM}"]',
-            name=header_text.PROCEDURES_LIST_ITEM
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{header_text.LIST_ITEM_PROCEDURES}"]',
+            name=header_text.LIST_ITEM_PROCEDURES
         )
         self.__search_contracts_listitem = ListItem(
             page=page,
-            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.CONTRACTS_LIST_ITEM}"]',
-            name=header_text.CONTRACTS_LIST_ITEM
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{header_text.LIST_ITEM_CONTRACTS}"]',
+            name=header_text.LIST_ITEM_CONTRACTS
         )
         self.__search_requests_listitem = ListItem(
             page=page,
-            locator=f'//*[@aria-hidden="false"]/*[@role="option"][text()="{header_text.REQUESTS_LIST_ITEM}"]',
-            name=header_text.REQUESTS_LIST_ITEM
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{header_text.LIST_ITEM_REQUESTS}"]',
+            name=header_text.LIST_ITEM_REQUESTS
         )
         self.__header_user_menu_button = Button(
             page=page,

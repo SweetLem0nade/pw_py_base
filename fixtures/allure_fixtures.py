@@ -4,11 +4,12 @@ from typing import Any, Optional
 from typing import Callable
 
 import glamor as allure
+import importlib.metadata
 from _pytest.fixtures import SubRequest
 from pytest import fixture, hookimpl
 
 import settings
-from pages.base_page import BasePage
+from pages.base_page.base_page import BasePage
 
 
 @hookimpl(tryfirst=True, hookwrapper=True)
@@ -63,8 +64,10 @@ def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
 @fixture(autouse=True)
 @allure.title.setup('Добавление значений в файл environment.properties')
 def cenpprop(add_allure_environment_property: Callable, request) -> None:
-    add_allure_environment_property('PLATFORM', platform.platform())
-    add_allure_environment_property('PYTHON_VERSION', platform.python_version())
-    add_allure_environment_property('BROWSER', settings.BROWSER_TYPE)
+    add_allure_environment_property('BASE_URL', settings.BASE_CORP_URL)
+    add_allure_environment_property('BROWSERS', settings.BROWSER_TYPE)
     add_allure_environment_property('HEADLESS', settings.IS_HEADLESS)
-    add_allure_environment_property('BASE_URL', settings.BASE_URL)
+    add_allure_environment_property('PYTHON_VERSION', platform.python_version())
+    add_allure_environment_property('PLAYWRIGHT_VERSION', importlib.metadata.version('playwright'))
+    add_allure_environment_property('ALLURE_VERSION', importlib.metadata.version('allure-pytest'))
+    add_allure_environment_property('PLATFORM', platform.platform())

@@ -1,4 +1,5 @@
 TITLE_ADD_NEW_LOT = 'Добавить новый лот'
+GRIDCELL_NEW_LOT = 'Новый лот'
 
 LABEL_BASED_ON_PLAN = 'На основе плана закупок'
 LABEL_ORG = 'Организация:'
@@ -22,7 +23,7 @@ COLUMN_HEADER_OKATO_TITLE = 'Наименование (ОКАТО)'
 COLUMN_HEADER_DATE_OF_PLACEMENT = 'Планируемая дата или период размещения извещения о закупке (месяц,год)'
 COLUMN_HEADER_HIDE_PURCHASE = 'Информация о закупке не подлежит размещению на  Официальном сайте ЕИС'
 
-BTN_FIND = 'Найти'
-BTN_ADD = 'Добавить'
+BUTTON_FIND = 'Найти'
+BUTTON_ADD = 'Добавить'
 
 

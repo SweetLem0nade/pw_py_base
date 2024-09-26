@@ -1,0 +1,6 @@
+TITLE_SIGN_TEXT_DIALOG = 'Подпись данных'
+TITLE_CHOOSE_SIGN_DIALOG = 'Выбор сертификата для подписания'
+TITLE_CHOOSE_PLUGIN_DIALOG = 'Выбор плагина для подписания'
+BUTTON_SIGN = 'Подписать'
+CHOOSE_SIGN = 'Выбрать'
+CRYPTOPRO_RADIO = 'КриптоПро Browser Plug-In'
