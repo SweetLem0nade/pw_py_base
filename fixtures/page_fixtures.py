@@ -1,3 +1,6 @@
+import os
+import shutil
+
 import glamor as allure
 from _pytest.fixtures import fixture
 from from_root import from_root
@@ -76,6 +79,19 @@ def get_browser_page(get_playwright, request):
     new_page.close()
     new_page.context.close()
     bro.close()
+
+
+# Дополнительная фикстура для очистки основного профиля после всех тестов
+@fixture(scope='session', autouse=True)
+def cleanup_chrome_profiles():
+    yield
+    # Очищаем основную папку профиля после всех тестов
+    chromium_profile = from_root('data', 'chrome_profile')
+    try:
+        if os.path.exists(chromium_profile):
+            shutil.rmtree(chromium_profile, ignore_errors=True)
+    except Exception as e:
+        print(f"Failed to delete main Chrome profile: {e}")
 
 
 # Передача экземляров классов страниц под управление playwright
