@@ -5,7 +5,7 @@ from from_root import from_root
 # BROWSER
 CRYPTOPRO_EXTENTION_PATH = os.getenv(
     'CRYPTOPRO_EXTENTION_PATH',
-    from_root('data', 'files', 'extentions', 'iifchhfnnmpdbibifmljnfjhpififfog', '1.2.13_0').__str__())
+    from_root('data', 'files', 'extensions', '1.2.13_0').__str__())
 IS_HEADLESS = os.getenv(
     'HEADLESS', 'False'
 )
@@ -26,6 +26,10 @@ BROWSER_ARGS = os.getenv(
         '--enable-extensions',
         '--disable-background-networking',
         '--disable-component-extensions-with-background-pages'
+        '--extensions-on-chrome-urls',
+        '--show-component-extension-options',
+        '--enable-extension-activity-logging',
+        '--silent-debugger-extension-api',
     ])
 BROWSER_OPTIONS = os.getenv(
     'BROWSER_OPTIONS', {

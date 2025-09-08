@@ -5,7 +5,7 @@ from playwright.sync_api import Locator, Page, expect
 
 
 class Component(ABC):
-    def __init__(self, page: Page, name: str, locator: [str, Locator]) -> None:
+    def __init__(self, page: Page, name: str, locator: str | Locator) -> None:
         self.page = page
         self.name = name
         self.locator = locator
