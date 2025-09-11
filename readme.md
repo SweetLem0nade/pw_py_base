@@ -16,7 +16,8 @@
    - `pytest -n 2` run tests parallel in 2 threads or more
 4. `git config --global user.name {"name"}` `git config --global user.email {"email"}` to set git credentials
 5. `python -m playwright codegen {url}` to run recorder
-6. `from_root(filename) from_here(filename)` to get file from root or from current folder 
+6. `from_root(filename) from_here(filename)` to get file from root or from current folder
+7. `autoflake --remove-all-unused-imports --remove-unused-variables --recursive --in-place --exclude=__init__.py C:\Users\User\PycharmProjects\pw_py_base/` to remove unused imports from whole project
 
 - **Allure installation:** 
 1. Documentation https://docs.qameta.io/allure/#_windows
