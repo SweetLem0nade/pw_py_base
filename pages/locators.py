@@ -1,4 +1,3 @@
-
 # Универсальные локаторы
 class Locators:
     NOT_HIDDEN_NOT_DISABLED = '[@aria-hidden="false"][@aria-disabled="false"]'

@@ -1,4 +1,3 @@
-from time import sleep
 
 import glamor as allure
 from playwright.sync_api import Page
@@ -47,6 +46,11 @@ class AuthElkPage(BasePage):
         )
 
     # ЕЛК
+
+    @with_logging
+    def open_auth_page(self) -> None:
+        self.page.goto(settings.BASE_AUTH_ELK_CORP_URL)
+
     def is_auth_page_opened(self) -> None:
         with allure.step(f'Проверка открытия страницы: {auth_elk_page_text.TITLE_AUTH_PAGE}'):
             self.page.wait_for_url(settings.BASE_AUTH_ELK_CORP_URL)

@@ -2,7 +2,7 @@ import os
 import shutil
 
 import glamor as allure
-from _pytest.fixtures import fixture
+import pytest
 from from_root import from_root
 from playwright.sync_api import sync_playwright, Page
 
@@ -18,7 +18,7 @@ from pages.notice_draft.tabs.lot_list_tab.rq.lot_list_page import LotListPage
 from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTabPage
 
 
-@fixture(scope='session')
+@pytest.fixture(scope='session')
 @allure.title.setup('Инициализация экземпляра Playwright')
 @allure.title.teardown('Удаление экземпляра Playwright')
 def get_playwright():
@@ -26,7 +26,7 @@ def get_playwright():
         yield playwright
 
 
-@fixture(scope='function', params=settings.BROWSER_TYPE, ids=settings.BROWSER_TYPE)
+@pytest.fixture(scope='function', params=settings.BROWSER_TYPE, ids=settings.BROWSER_TYPE)
 @allure.title.setup('Создание браузера, контекста и страницы, запуск trace')
 @allure.title.teardown('Удаление страницы, контекста, браузера, остановка trace')
 def get_browser_page(get_playwright, request):
@@ -81,8 +81,8 @@ def get_browser_page(get_playwright, request):
     bro.close()
 
 
-# Дополнительная фикстура для очистки основного профиля после всех тестов
-@fixture(scope='session', autouse=True)
+# Фикстура для очистки профиля Chrome после всех тестов
+@pytest.fixture(scope='session', autouse=True)
 def cleanup_chrome_profiles():
     yield
     # Очищаем основную папку профиля после всех тестов
@@ -97,58 +97,56 @@ def cleanup_chrome_profiles():
 # Передача экземляров классов страниц под управление playwright
 @allure.title.setup('Создание фикстуры auth_elk_page для передачи AuthElkPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры auth_elk_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def auth_elk_page(get_browser_page: Page) -> AuthElkPage:
-    get_browser_page.goto(settings.BASE_AUTH_ELK_CORP_URL)
     return AuthElkPage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры auth_bo_page для передачи AuthPageBackOffice в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры auth_bo_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def auth_bo_page(get_browser_page: Page) -> AuthBackOfficePage:
-    get_browser_page.goto(settings.BASE_AUTH_BO_CORP_URL)
     return AuthBackOfficePage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры auth_eruz_page для передачи AuthEruzPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры auth_eruz_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def auth_eruz_page(get_browser_page: Page) -> AuthEruzPage:
     return AuthEruzPage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры notice_draft_page для передачи NoticeDraftPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры notice_draft_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def notice_draft_page(get_browser_page: Page) -> NoticeDraftBasePage:
     return NoticeDraftBasePage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры procedures_page для передачи ProceduresPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры procedures_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def procedures_page(get_browser_page: Page) -> ProceduresPage:
     return ProceduresPage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры common_tab_page для передачи CommonTabPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры common_tab_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def common_tab_page(get_browser_page: Page) -> CommonTabPage:
     return CommonTabPage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры stages_tab_page для передачи StagesTabPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры stages_tab_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def stages_tab_page(get_browser_page: Page) -> StagesTabPage:
     return StagesTabPage(get_browser_page)
 
 
 @allure.title.setup('Создание фикстуры lot_list_page для передачи LotListPage в get_browser_page', hidden=True)
 @allure.title.teardown('Удаление фикстуры lot_list_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def lot_list_page(get_browser_page: Page) -> LotListPage:
     return LotListPage(get_browser_page)
 
@@ -156,6 +154,30 @@ def lot_list_page(get_browser_page: Page) -> LotListPage:
 @allure.title.setup('Создание фикстуры documentation_tab_page для передачи DocumentationTabPage в get_browser_page',
                     hidden=True)
 @allure.title.teardown('Удаление фикстуры documentation_tab_page', hidden=True)
-@fixture(scope='function')
+@pytest.fixture(scope='function')
 def documentation_tab_page(get_browser_page: Page) -> DocumentationTabPage:
     return DocumentationTabPage(get_browser_page)
+
+
+# Автоматическая фикстура для передачи страниц в тестовые классы
+@pytest.fixture(autouse=True)
+def inject_pages_to_class(request, auth_elk_page, auth_bo_page, auth_eruz_page, procedures_page, notice_draft_page,
+                          common_tab_page, stages_tab_page,
+                          lot_list_page, documentation_tab_page):
+    """
+    If the test is a class (request.node.cls is set), attach page fixtures
+    as attributes to that class so test methods can use self.<page>.
+    """
+    cls = getattr(request.node, "cls", None)
+    if cls is not None:
+        cls.auth_elk_page = auth_elk_page
+        cls.auth_bo_page = auth_bo_page
+        cls.auth_eruz_page = auth_eruz_page
+        cls.procedures_page = procedures_page
+        cls.notice_draft_page = notice_draft_page
+        cls.common_tab_page = common_tab_page
+        cls.stages_tab_page = stages_tab_page
+        cls.lot_list_page = lot_list_page
+        cls.documentation_tab_page = documentation_tab_page
+    yield
+    # nothing to clean, fixture will be turn down normally

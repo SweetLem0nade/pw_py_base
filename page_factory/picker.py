@@ -1,4 +1,3 @@
-import glamor as allure
 
 from page_factory.component import Component
 

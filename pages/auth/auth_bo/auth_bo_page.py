@@ -34,6 +34,10 @@ class AuthBackOfficePage(BasePage):
         )
 
     @with_logging
+    def open_bo_auth_page(self) -> None:
+        self.page.goto(settings.BASE_AUTH_BO_CORP_URL)
+
+    @with_logging
     def is_auth_bo_page_opened(self) -> None:
         with allure.step(f'Проверка открытия страницы: {auth_page_bo_text.TITLE_AUTH_BO_PAGE}'):
             self.page.wait_for_url(settings.BASE_AUTH_BO_CORP_URL)

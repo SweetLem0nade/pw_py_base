@@ -1,12 +1,13 @@
+import importlib.metadata
 import platform
 from os import path
 from typing import Any, Optional
 from typing import Callable
 
 import glamor as allure
-import importlib.metadata
+import pytest
 from _pytest.fixtures import SubRequest
-from pytest import fixture, hookimpl
+from pytest import hookimpl
 
 import settings
 from pages.base_page.base_page import BasePage
@@ -20,7 +21,7 @@ def pytest_runtest_makereport(item, call):
     setattr(item, f'result_{result.when}', result)
 
 
-@fixture(scope='function', autouse=True)
+@pytest.fixture(scope='function', autouse=True)
 @allure.title.setup('Инициализация метода для добавления скриншота и архива trace.zip в Allure report')
 @allure.title.teardown('Добавление скриншота и архива trace.zip в Allure report')
 def attach_screenshot_and_trace(get_browser_page, request):
@@ -43,7 +44,7 @@ def attach_screenshot_and_trace(get_browser_page, request):
                 break
 
 
-@fixture(scope='session', autouse=True)
+@pytest.fixture(scope='session', autouse=True)
 @allure.title.setup('Инициализация метода для добавления environment.properties в Allure report')
 @allure.title.teardown('Добавление environment.properties в Allure report')
 def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
@@ -61,7 +62,7 @@ def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
         _f.write(data)
 
 
-@fixture(autouse=True)
+@pytest.fixture(autouse=True)
 @allure.title.setup('Добавление значений в файл environment.properties')
 def cenpprop(add_allure_environment_property: Callable, request) -> None:
     add_allure_environment_property('BASE_URL', settings.BASE_CORP_URL)

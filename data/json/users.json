@@ -46,12 +46,12 @@
     },
     "operator": {
       "login": "corp_autotest_op",
-      "password": "uYszpkCuCW",
+      "password": "VgCBm|7fNXfy",
       "role": "OPERATOR_ROLE"
     },
     "admin": {
       "login": "corp_autotest_adm",
-      "password": "KLLqjxhv2V",
+      "password": "CzM|Vy~Ive}y",
       "role": "ADMIN_ROLE"
     }
   }

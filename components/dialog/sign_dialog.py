@@ -1,6 +1,7 @@
 import allure
 from playwright.sync_api import Page
 
+import settings
 from components.dialog.text import sign_dialog_text
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
@@ -13,7 +14,7 @@ from pages.locators import Locators
 class SignDialog:
     def __init__(self, page: Page) -> None:
         self.page = page
-        self.SIGN_CEFTIFICATE = "Тестовый ТО"
+        self.SIGN_CERTIFICATE = settings.SIGN_CERTIFICATE
 
         self.__sign_dialog_title = Title(
             page=page,
@@ -32,8 +33,8 @@ class SignDialog:
         )
         self.__certificate_cell = Gridcell(
             page=page,
-            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.GRIDCELL}//*[.="{self.SIGN_CEFTIFICATE}"]',
-            name=self.SIGN_CEFTIFICATE
+            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.GRIDCELL}//*[.="{self.SIGN_CERTIFICATE}"]',
+            name=self.SIGN_CERTIFICATE
         )
         self.__choose_button = Button(
             page=page,

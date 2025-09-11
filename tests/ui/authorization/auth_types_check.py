@@ -12,6 +12,10 @@ from pages.grid.procedures_grid import ProceduresPage
 
 @allure.epic('UI - Авторизация')
 class TestAuthTypesCheck:
+    auth_elk_page: AuthElkPage
+    auth_eruz_page: AuthEruzPage
+    auth_bo_page: AuthBackOfficePage
+    procedures_page: ProceduresPage
 
     @allure.feature('Проверка авторизации через логин и пароль')
     @allure.story('2 пользователя: заказчик и поставщик')
@@ -19,22 +23,15 @@ class TestAuthTypesCheck:
     @with_logging
     @pytest.mark.parametrize(**params.auth_by_customer_by_supplier)
     @pytest.mark.smoke
-    def test01_auth_by_login_password(
-        self,
-        user: str,
-        auth_elk_page: AuthElkPage,
-        procedures_page: ProceduresPage
-    ):
+    def test01_auth_by_login_password(self, user: str):
         allure.dynamic.description(
             f'Авторизация под ролью "{helper.get_user_from_json(user=user, key="role")}" \n' +
             f'Пользователь "{helper.get_user_from_json(user=user, key="login")}" \n' +
-            'Выход из секции через кнопку выхода'
-        )
-        auth_elk_page.auth_by_login_password(
-            user=user
-        )
-        procedures_page.header.sidebar_right.logout()
-        auth_elk_page.is_auth_page_opened()
+            'Выход из секции через кнопку выхода')
+        self.auth_elk_page.open_auth_page()
+        self.auth_elk_page.auth_by_login_password(user=user)
+        self.procedures_page.header.sidebar_right.logout()
+        self.auth_elk_page.is_auth_page_opened()
 
     @allure.feature('Проверка авторизации через админку (Back office)')
     @allure.story('2 пользователя: администратор и оператор')
@@ -42,22 +39,15 @@ class TestAuthTypesCheck:
     @with_logging
     @pytest.mark.parametrize(**params.auth_bo_by_admin_by_operator)
     @pytest.mark.smoke
-    def test02_auth_by_back_office(
-        self,
-        user: str,
-        auth_bo_page: AuthBackOfficePage,
-        procedures_page: ProceduresPage
-    ):
+    def test02_auth_by_back_office(self, user: str):
         allure.dynamic.description(
             f'Авторизация под ролью "{helper.get_user_from_json(user=user, key="role")}" \n' +
             f'Пользователь "{helper.get_user_from_json(user=user, key="login")}" \n' +
-            'Выход из секции через кнопку выхода'
-        )
-        auth_bo_page.auth_by_back_office(
-            user=user
-        )
-        procedures_page.header.sidebar_right.logout()
-        auth_bo_page.is_auth_bo_page_opened()
+            'Выход из секции через кнопку выхода')
+        self.auth_bo_page.open_bo_auth_page()
+        self.auth_bo_page.auth_by_back_office(user=user)
+        self.procedures_page.header.sidebar_right.logout()
+        self.auth_bo_page.is_auth_bo_page_opened()
 
     @allure.feature('Проверка авторизации через ЕРУЗ')
     @allure.story('1 пользователь: поставщик')
@@ -65,24 +55,16 @@ class TestAuthTypesCheck:
     @with_logging
     @pytest.mark.parametrize(**params.auth_eruz_by_supplier)
     @pytest.mark.smoke
-    def test03_auth_by_eruz(
-        self,
-        user: str,
-        auth_elk_page: AuthElkPage,
-        auth_eruz_page: AuthEruzPage,
-        procedures_page: ProceduresPage
-    ):
+    def test03_auth_by_eruz(self, user: str):
         allure.dynamic.description(
             f'Авторизация ЕРУЗ под ролью "{helper.get_user_from_json(user=user, key="role")}" \n' +
             f'Пользователь "{helper.get_user_from_json(user=user, key="login")}" \n' +
-            'Выход из секции через кнопку выхода'
-        )
-        auth_elk_page.is_auth_page_opened()
-        auth_elk_page.click_eruz_button()
-        auth_eruz_page.auth_by_eruz(
-            user=user
-        )
-        procedures_page.header.sidebar_right.logout()
-        auth_elk_page.is_auth_page_opened()
+            'Выход из секции через кнопку выхода')
+        self.auth_elk_page.open_auth_page()
+        self.auth_elk_page.is_auth_page_opened()
+        self.auth_elk_page.click_eruz_button()
+        self.auth_eruz_page.auth_by_eruz(user=user)
+        self.procedures_page.header.sidebar_right.logout()
+        self.auth_elk_page.is_auth_page_opened()
 
 # TODO: вход через ЭП
