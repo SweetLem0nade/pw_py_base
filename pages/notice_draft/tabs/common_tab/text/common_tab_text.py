@@ -1,35 +1,35 @@
 # Вкладка: Общая информация
 
 # Блок: Сведения о закупке
-HEADER_PURCHASE_INFO = 'Сведения о закупке'
-LABEL_CREATED = 'Дата и время создания (МСК):'
-LABEL_LAST_UPDATED = 'Дата и время последнего обновления (МСК):'
-LABEL_PUBLISHED = 'Размещено (МСК):'
-LABEL_REGISTRY_NUMBER = 'Реестровый номер:'
-LABEL_SUIZ = 'СУИЗ:'
-LABEL_PURCHASE_METHOD = 'Способ закупки ЭТП:'
-LABEL_PURCHASE_METHOD_VALUE = 'Запрос котировок (цен)'
-LABEL_COMPARISON_BASIS = 'Базис сравнения:'
-LABEL_COMPARISON_BASIS_WITH_NDS = 'С НДС'
-LABEL_COMPARISON_BASIS_WITHOUT_NDS = 'Без НДС'
-LABEL_PROCEDURE_NAME = 'Наименование закупки:'
-LABEL_NO_PUBLIC = 'Закупка не подлежит размещению в ЕИС и открытой части АС Оператора'
-LABEL_JOINT_PURCHASE = 'Совместная закупка'
-LABEL_EMERGENCY = 'Закупка осуществляется вследствие аварии или иных чрезвычайных ситуаций'
-LABEL_RNP = 'Требование к отсутствию участников закупки в реестре недобросовестных поставщиков'
-LABEL_LIMITED = 'Процедура с ограниченным участием'
+HEADER_PURCHASE_INFO = "Сведения о закупке"
+LABEL_CREATED = "Дата и время создания (МСК):"
+LABEL_LAST_UPDATED = "Дата и время последнего обновления (МСК):"
+LABEL_PUBLISHED = "Размещено (МСК):"
+LABEL_REGISTRY_NUMBER = "Реестровый номер:"
+LABEL_SUIZ = "СУИЗ:"
+LABEL_PURCHASE_METHOD = "Способ закупки ЭТП:"
+LABEL_PURCHASE_METHOD_VALUE = "Запрос котировок (цен)"
+LABEL_COMPARISON_BASIS = "Базис сравнения:"
+LABEL_COMPARISON_BASIS_WITH_NDS = "С НДС"
+LABEL_COMPARISON_BASIS_WITHOUT_NDS = "Без НДС"
+LABEL_PROCEDURE_NAME = "Наименование закупки:"
+LABEL_NO_PUBLIC = "Закупка не подлежит размещению в ЕИС и открытой части АС Оператора"
+LABEL_JOINT_PURCHASE = "Совместная закупка"
+LABEL_EMERGENCY = "Закупка осуществляется вследствие аварии или иных чрезвычайных ситуаций"
+LABEL_RNP = "Требование к отсутствию участников закупки в реестре недобросовестных поставщиков"
+LABEL_LIMITED = "Процедура с ограниченным участием"
 
 # Блок: Сведения о закупке
-HEADER_ORG_INFO = 'Сведения об организаторе'
-LABEL_ORG_NAME = 'Наименование организации:'
-LABEL_INN = 'ИНН:'
-LABEL_KPP = 'КПП:'
-LABEL_OGRN = 'ОГРН:'
-LABEL_PLACE = 'Место нахождения:'
-LABEL_POSTAL_ADDRESS = 'Почтовый адрес:'
-LABEL_LAST_NAME = 'Фамилия:'
-LABEL_NAME = 'Имя:'
-LABEL_PATRONYMIC = 'Отчество:'
-LABEL_EMAIL = 'Email:'
-LABEL_PHONE = 'Телефон:'
-LABEL_FAX = 'Факс:'
+HEADER_ORG_INFO = "Сведения об организаторе"
+LABEL_ORG_NAME = "Наименование организации:"
+LABEL_INN = "ИНН:"
+LABEL_KPP = "КПП:"
+LABEL_OGRN = "ОГРН:"
+LABEL_PLACE = "Место нахождения:"
+LABEL_POSTAL_ADDRESS = "Почтовый адрес:"
+LABEL_LAST_NAME = "Фамилия:"
+LABEL_NAME = "Имя:"
+LABEL_PATRONYMIC = "Отчество:"
+LABEL_EMAIL = "Email:"
+LABEL_PHONE = "Телефон:"
+LABEL_FAX = "Факс:"

@@ -6,7 +6,7 @@ from page_factory.component import Component
 class Radio(Component):
     @property
     def type_of(self) -> str:
-        return '[RADIO]'
+        return "[RADIO]"
 
     def set_checked(self, checked: bool, **kwargs):
         """

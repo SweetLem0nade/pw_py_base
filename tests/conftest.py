@@ -4,62 +4,40 @@ import settings
 
 # передача фикстур
 pytest_plugins = [
-    'fixtures.page_fixtures',
-    'fixtures.allure_fixtures',
+    "fixtures.page_fixtures",
+    "fixtures.allure_fixtures",
 ]
 
 
 def pytest_addoption(parser) -> None:
+    parser.addoption("--url", action="store", default=None, help="Custom URL")
     parser.addoption(
-        '--url',
-        action='store',
+        "--stand",
+        action="store",
+        choices=["corp-develop", "corp-master", "irao-develop", "irao-master"],
         default=None,
-        help='Custom URL'
+        help="Choose platform stand: corp or irao, develop or master",
     )
-    parser.addoption(
-        '--stand',
-        action='store',
-        choices=['corp-develop', 'corp-master', 'irao-develop', 'irao-master'],
-        default=None,
-        help='Choose platform stand: corp or irao, develop or master'
-    )
-    parser.addoption(
-        '--users',
-        action='store',
-        default=None
-    )
-    parser.addoption(
-        '--browser',
-        action='store',
-        default=None
-    )
-    parser.addoption(
-        '--headless',
-        action='store',
-        default=None
-    )
-    parser.addoption(
-        '--timeout',
-        action='store',
-        default=None
-    )
+    parser.addoption("--users", action="store", default=None)
+    parser.addoption("--browser", action="store", default=None)
+    parser.addoption("--headless", action="store", default=None)
+    parser.addoption("--timeout", action="store", default=None)
 
 
 def pytest_configure(config) -> None:
-    stand = config.getoption("stand") or os.getenv('SELECTED_STAND')
-    custom_url = config.getoption("url") or os.getenv('CUSTOM_URL')
+    stand = config.getoption("stand") or os.getenv("SELECTED_STAND")
+    custom_url = config.getoption("url") or os.getenv("CUSTOM_URL")
     if custom_url:
         settings.CUSTOM_URL = custom_url
-    elif stand == 'develop':
+    elif stand == "develop":
         settings.BASE_CORP_URL = settings.DEVELOP_CORP_URL
         settings.BASE_AUTH_ELK_CORP_URL = settings.DEVELOP_AUTH_BY_ELK_TO_CORP_URL
         settings.BASE_AUTH_BO_CORP_URL = settings.DEVELOP_AUTH_BY_BO_TO_CORP_URL
-    elif stand == 'master':
+    elif stand == "master":
         settings.BASE_CORP_URL = settings.MASTER_CORP_URL
         settings.BASE_AUTH_ELK_CORP_URL = settings.MASTER_AUTH_BY_ELK_TO_CORP_URL
         settings.BASE_AUTH_BO_CORP_URL = settings.MASTER_AUTH_BY_BO_TO_CORP_URL
 
-    settings.USERS = config.getoption("users") or settings.USERS
     settings.BROWSER_TYPE = config.getoption("browser") or settings.BROWSER_TYPE
     settings.IS_HEADLESS = config.getoption("headless") or settings.IS_HEADLESS
     settings.TIMEOUT = config.getoption("timeout") or settings.TIMEOUT

@@ -6,7 +6,7 @@ from page_factory.component import Component
 class Button(Component):
     @property
     def type_of(self) -> str:
-        return '[BUTTON]'
+        return "[BUTTON]"
 
     def hover(self, **kwargs) -> None:
         with allure.step(f'Наведение курсора на {self.type_of} с названием "{self.name}"'):

@@ -15,62 +15,62 @@ class NoticeDraftBasePage(BasePage):
         self.__common_info_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_COMMON_INFO}"]',
-            name=notice_draft_base_page_text.TAB_COMMON_INFO
+            name=notice_draft_base_page_text.TAB_COMMON_INFO,
         )
         self.__publication_order_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_PUBLICATION_ORDER}"]',
-            name=notice_draft_base_page_text.TAB_PUBLICATION_ORDER
+            name=notice_draft_base_page_text.TAB_PUBLICATION_ORDER,
         )
         self.__lots_list_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_LOT_LIST}"]',
-            name=notice_draft_base_page_text.TAB_LOT_LIST
+            name=notice_draft_base_page_text.TAB_LOT_LIST,
         )
         self.__documentation_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_DOCUMENTATION}"]',
-            name=notice_draft_base_page_text.TAB_DOCUMENTATION
+            name=notice_draft_base_page_text.TAB_DOCUMENTATION,
         )
         self.__delayed_publication_errors_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_DELAYED_PUBLICATION_ERRORS}"]',
-            name=notice_draft_base_page_text.TAB_DELAYED_PUBLICATION_ERRORS
+            name=notice_draft_base_page_text.TAB_DELAYED_PUBLICATION_ERRORS,
         )
         self.__integration_eis_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_INTEGRATION_EIS}"]',
-            name=notice_draft_base_page_text.TAB_INTEGRATION_EIS
+            name=notice_draft_base_page_text.TAB_INTEGRATION_EIS,
         )
         self.__footer_close_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{notice_draft_base_page_text.FOOTER_CLOSE_BTN}"]',
-            name=notice_draft_base_page_text.FOOTER_CLOSE_BTN
+            name=notice_draft_base_page_text.FOOTER_CLOSE_BTN,
         )
         self.__footer_save_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{notice_draft_base_page_text.FOOTER_SAVE_BTN}"]',
-            name=notice_draft_base_page_text.FOOTER_SAVE_BTN
+            name=notice_draft_base_page_text.FOOTER_SAVE_BTN,
         )
         self.__footer_publish_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{notice_draft_base_page_text.FOOTER_PUBLISH_BTN}"]',
-            name=notice_draft_base_page_text.FOOTER_PUBLISH_BTN
+            name=notice_draft_base_page_text.FOOTER_PUBLISH_BTN,
         )
         self.__lot_tab_common_info = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.LOT_TAB_COMMON_INFO}"]',
-            name=notice_draft_base_page_text.LOT_TAB_COMMON_INFO
+            name=notice_draft_base_page_text.LOT_TAB_COMMON_INFO,
         )
         self.__lot_tab_customers = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.LOT_TAB_CUSTOMERS}"]',
-            name=notice_draft_base_page_text.LOT_TAB_CUSTOMERS
+            name=notice_draft_base_page_text.LOT_TAB_CUSTOMERS,
         )
         self.__lot_tab_tru = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.LOT_TAB_TRU}"]',
-            name=notice_draft_base_page_text.LOT_TAB_TRU
+            name=notice_draft_base_page_text.LOT_TAB_TRU,
         )
 
     def procedure_tab_switch(self, tab_type: str) -> None:
@@ -78,7 +78,7 @@ class NoticeDraftBasePage(BasePage):
         Переключение вкладок извещения
         :param tab_type: Тип вкладки
         """
-        with allure.step(f'Вкладка: {tab_type}'):
+        with allure.step(f"Вкладка: {tab_type}"):
             match tab_type:
                 case notice_draft_base_page_text.TAB_COMMON_INFO:
                     self.__common_info_tab.click()
@@ -99,7 +99,7 @@ class NoticeDraftBasePage(BasePage):
         Переключение вкладок выбранного лота в извещении
         :param tab_type: Тип вкладки
         """
-        with allure.step(f'Вкладка: {tab_type}'):
+        with allure.step(f"Вкладка: {tab_type}"):
             match tab_type:
                 case notice_draft_base_page_text.LOT_TAB_COMMON_INFO:
                     self.__lot_tab_common_info.click()
@@ -110,7 +110,7 @@ class NoticeDraftBasePage(BasePage):
             self.active_progress_bar.should_not_be_visible()
 
     def footer_button(self, button_type: str) -> None:
-        with allure.step(f'Кнопка в футере: {button_type}'):
+        with allure.step(f"Кнопка в футере: {button_type}"):
             match button_type:
                 case notice_draft_base_page_text.FOOTER_CLOSE_BTN:
                     self.__footer_close_button.click()

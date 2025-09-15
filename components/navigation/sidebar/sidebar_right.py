@@ -15,52 +15,52 @@ class SideBarRight:
         self.__menu_button = Button(
             page=page,
             locator='//div[starts-with(@id,"app-header")]//a[contains(@class,"logout")]',
-            name='Меню'
+            name="Меню",
         )
         self.__panel_box = Box(
             page=page,
             locator='//div[contains(@class,"panel etp-right-menu")]',
-            name='Меню'
+            name="Меню",
         )
         self.__panel_toolbar_box = Box(
             page=page,
             locator='//div[contains(@class,"panel etp-right-menu")]//div[starts-with(@class, "x-toolbar")]',
-            name='Тулбар'
+            name="Тулбар",
         )
         self.__toolbar_user_profile_button = Button(
             page=page,
             locator=f'//span[text()="{sidebar_right_text.BUTTON_USER_PROFILE}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.BUTTON_USER_PROFILE
+            name=sidebar_right_text.BUTTON_USER_PROFILE,
         )
         self.__toolbar_org_profile_button = Button(
             page=page,
             locator=f'//span[text()="{sidebar_right_text.BUTTON_ORG_PROFILE}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.BUTTON_ORG_PROFILE
+            name=sidebar_right_text.BUTTON_ORG_PROFILE,
         )
         self.__toolbar_cache_button = Button(
             page=page,
             locator=f'//span[text()="{sidebar_right_text.BUTTON_CLEAN_CACHE}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.BUTTON_CLEAN_CACHE
+            name=sidebar_right_text.BUTTON_CLEAN_CACHE,
         )
         self.__toolbar_settings_button = Button(
             page=page,
             locator=f'//span[text()="{sidebar_right_text.BUTTON_SETTINGS}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.BUTTON_SETTINGS
+            name=sidebar_right_text.BUTTON_SETTINGS,
         )
         self.__toolbar_logout_button = Button(
             page=page,
             locator=f'//span[text()="{sidebar_right_text.BUTTON_LOGOUT}"]/ancestor::a[@role="button"]',
-            name=sidebar_right_text.BUTTON_LOGOUT
+            name=sidebar_right_text.BUTTON_LOGOUT,
         )
         self.__toolbar_logout_exit_title = Title(
             page=page,
             locator=f'//div[text()="{sidebar_right_text.TITLE_LOGOUT}"]',
-            name=sidebar_right_text.TITLE_LOGOUT
+            name=sidebar_right_text.TITLE_LOGOUT,
         )
         self.__toolbar_logout_yes_button = Button(
             page=page,
             locator=f'//div[text()="{sidebar_right_text.TITLE_LOGOUT}"]//ancestor::div//a[.="Да"]',
-            name='Да'
+            name="Да",
         )
 
     def __sidebar_open(self) -> None:
@@ -74,7 +74,7 @@ class SideBarRight:
             self.__toolbar_org_profile_button,
             self.__toolbar_cache_button,
             self.__toolbar_settings_button,
-            self.__toolbar_logout_button
+            self.__toolbar_logout_button,
         ]
         [i.should_be_visible() for i in toolbar_buttons]
 
@@ -84,7 +84,7 @@ class SideBarRight:
         self.__toolbar_logout_yes_button.click()
 
     @with_logging
-    @allure.step('Выход из секции через правый сайдбар')
+    @allure.step("Выход из секции через правый сайдбар")
     def logout(self) -> None:
         self.__sidebar_open()
         self.__is_sidebar_opened()

@@ -13,7 +13,7 @@ class Component(ABC):
     @property
     @abstractmethod
     def type_of(self) -> str:
-        return '[COMPONENT]'
+        return "[COMPONENT]"
 
     def get_locator(self, **kwargs) -> Locator:
         locator = self.locator.format(**kwargs)

@@ -5,7 +5,9 @@ class Locators:
     ACTIVE_TABLIST = f'//*[@role="tablist"]{NOT_HIDDEN_NOT_DISABLED}'
     ACTIVE_TAB_EXPANDED_BOX = f'//*[@role="tabpanel"][@aria-expanded="true"]{NOT_HIDDEN_NOT_DISABLED}'
     DISABLED_TAB_EXPANDED_BOX = f'//*[@role="tabpanel"][@aria-expanded="true"]{ARIA_DISABLED}'
-    ACTIVE_TAB_IN_TAB_EXPANDED_BOX = f'//*[@role="tabpanel"][@aria-expanded="true"][@aria-multiselectable="true"]{NOT_HIDDEN_NOT_DISABLED}'
+    ACTIVE_TAB_IN_TAB_EXPANDED_BOX = (
+        f'//*[@role="tabpanel"][@aria-expanded="true"][@aria-multiselectable="true"]{NOT_HIDDEN_NOT_DISABLED}'
+    )
     ACTIVE_DIALOG = f'//*[@role="dialog"][not(contains(@id,("ghost")))]{NOT_HIDDEN_NOT_DISABLED}'
     ACTIVE_DIALOG_BOX = f'//*[@role="dialog"]{NOT_HIDDEN_NOT_DISABLED}'
     ACTIVE_ALERT_DIALOG = f'//*[@role="alertdialog"]{NOT_HIDDEN_NOT_DISABLED}'
@@ -16,8 +18,8 @@ class Locators:
     ACTIVE_CHECKBOX = f'//input[@type="checkbox"]{NOT_HIDDEN_NOT_DISABLED}'
     GRID_CHECK_COLUMN = f'//*[@class="x-grid-checkcolumn"][@role="button"]'
     ACTIVE_RADIO = f'//input[@type="radio"]{NOT_HIDDEN_NOT_DISABLED}'
-    ACTIVE_TEXTAREA = f'//textarea{NOT_HIDDEN_NOT_DISABLED}'
-    ACTIVE_INPUT = f'//input{NOT_HIDDEN_NOT_DISABLED}'
+    ACTIVE_TEXTAREA = f"//textarea{NOT_HIDDEN_NOT_DISABLED}"
+    ACTIVE_INPUT = f"//input{NOT_HIDDEN_NOT_DISABLED}"
     ACTIVE_TAB_BUTTON = f'//a[@role="tab"]{NOT_HIDDEN_NOT_DISABLED}'
     LEFT_TREELIST = f'//*[contains(@class,"treelist-mainmenu")]'
     ACTIVE_RIGHT_MENU = f'//*[contains(@class,"panel etp-right-menu")][not(contains(@style,"display: none"))]'

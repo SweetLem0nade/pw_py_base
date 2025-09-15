@@ -19,44 +19,44 @@ class SignDialog:
         self.__sign_dialog_title = Title(
             page=page,
             locator=f'{Locators.ACTIVE_DIALOG}//div[text()="{sign_dialog_text.TITLE_SIGN_TEXT_DIALOG}"]',
-            name=sign_dialog_text.TITLE_SIGN_TEXT_DIALOG
+            name=sign_dialog_text.TITLE_SIGN_TEXT_DIALOG,
         )
         self.__sign_dialog_sign_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}/*[.="{sign_dialog_text.BUTTON_SIGN}"]',
-            name=sign_dialog_text.BUTTON_SIGN
+            name=sign_dialog_text.BUTTON_SIGN,
         )
         self.__choose_sign_dialog_title = Title(
             page=page,
             locator=f'{Locators.ACTIVE_DIALOG}//div[text()="{sign_dialog_text.TITLE_CHOOSE_SIGN_DIALOG}"]',
-            name=sign_dialog_text.TITLE_CHOOSE_SIGN_DIALOG
+            name=sign_dialog_text.TITLE_CHOOSE_SIGN_DIALOG,
         )
         self.__certificate_cell = Gridcell(
             page=page,
             locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.GRIDCELL}//*[.="{self.SIGN_CERTIFICATE}"]',
-            name=self.SIGN_CERTIFICATE
+            name=self.SIGN_CERTIFICATE,
         )
         self.__choose_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}/*[.="{sign_dialog_text.CHOOSE_SIGN}"]',
-            name=sign_dialog_text.CHOOSE_SIGN
+            name=sign_dialog_text.CHOOSE_SIGN,
         )
 
         # плагин
         self.__cryptopro_title = Title(
             page=page,
             locator=f'{Locators.ACTIVE_DIALOG}//div[text()="{sign_dialog_text.TITLE_CHOOSE_PLUGIN_DIALOG}"]',
-            name=sign_dialog_text.TITLE_CHOOSE_PLUGIN_DIALOG
+            name=sign_dialog_text.TITLE_CHOOSE_PLUGIN_DIALOG,
         )
         self.__cryptopro_radio = Radio(
             page=page,
             locator=f'//label[.="{sign_dialog_text.CRYPTOPRO_RADIO}"]/parent::div//input',
-            name=sign_dialog_text.CRYPTOPRO_RADIO
+            name=sign_dialog_text.CRYPTOPRO_RADIO,
         )
 
     @with_logging
     def sign_by_signature_with_choose_plugin(self) -> None:
-        with allure.step('Подписание ЭП и выбор плагина'):
+        with allure.step("Подписание ЭП и выбор плагина"):
             self.__sign_dialog_title.wait_for()
             self.__sign_dialog_sign_button.click()
             self.__cryptopro_title.wait_for()
@@ -68,7 +68,7 @@ class SignDialog:
 
     @with_logging
     def sign_by_signature(self) -> None:
-        with allure.step('Подписание ЭП'):
+        with allure.step("Подписание ЭП"):
             self.__sign_dialog_title.wait_for()
             self.__sign_dialog_sign_button.click()
             self.__choose_sign_dialog_title.wait_for()

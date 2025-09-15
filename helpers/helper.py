@@ -6,8 +6,6 @@ from typing import List, Optional
 
 import pytz as pytz
 
-import settings
-
 
 def current_datetime_custom() -> str:
     timezone = pytz.timezone(zone="Europe/Moscow")
@@ -24,11 +22,11 @@ def notice_create_date_current() -> str:
 
 
 def get_datetime(
-        delta_type: str,
-        value: int,
-        tz: str = None,
-        include_date: bool = True,
-        include_time: bool = True
+    delta_type: str,
+    value: int,
+    tz: str = None,
+    include_date: bool = True,
+    include_time: bool = True,
 ) -> str:  # [minutes, hours, days, weeks]
 
     try:
@@ -55,30 +53,15 @@ def get_datetime(
 
 
 def date_plus_days(value: int) -> str:
-    return get_datetime(
-        delta_type='days',
-        value=value,
-        include_date=True,
-        include_time=False
-    )
+    return get_datetime(delta_type="days", value=value, include_date=True, include_time=False)
 
 
 def time_plus_minutes(value: int) -> str:
-    return get_datetime(
-        delta_type='minutes',
-        value=value,
-        include_date=False,
-        include_time=True
-    )
+    return get_datetime(delta_type="minutes", value=value, include_date=False, include_time=True)
 
 
 def time_plus_hours(value: int) -> str:
-    return get_datetime(
-        delta_type='hours',
-        value=value,
-        include_date=False,
-        include_time=True
-    )
+    return get_datetime(delta_type="hours", value=value, include_date=False, include_time=True)
 
 
 def load_config(project_path: str, file: str) -> dict:
@@ -88,16 +71,36 @@ def load_config(project_path: str, file: str) -> dict:
         return json.loads(cfg.read())
 
 
-def get_user_from_json(user, key):
-    with open(settings.USERS, 'r', encoding='utf-8') as file:
-        data = json.load(file)
-        if user in data['users']:
-            if key in data['users'][user]:
-                return data['users'][user][key]
-            else:
-                raise KeyError(f'Ключ {key} не найден для пользователя {user} в JSON')
-        else:
-            raise KeyError(f'Пользователь {user} не найден в JSON')
+def get_user_from_env(user: str, key: str) -> str:
+    """Get user data from environment variables.
+
+    Args:
+        user: The user identifier (e.g., 'CUSTOMER1_TESTOOS' or 'customer1_testoos')
+        key: The data key to retrieve (e.g., 'login', 'password')
+
+    Returns:
+        The requested user data as a string
+
+    Raises:
+        KeyError: If the user or key is not found in environment variables
+    """
+    # Convert to uppercase once to handle both cases
+    user_upper = user.upper()
+    key_upper = key.upper()
+
+    # Try to get the value from environment variables
+    value = os.environ.get(f"{user_upper}_{key_upper}")
+
+    if value is None:
+        # Try alternative format (for backward compatibility)
+        value = os.environ.get(f"{user_upper}_{key_upper}")
+
+    if value is None:
+        raise KeyError(
+            f"User '{user_upper}' with key '{key_upper}' not found in environment variables. "
+            f"Make sure you have a .env file with the required credentials."
+        )
+    return value
 
 
 def get_module_strings(module, num_strings: Optional[int] = None, all_strings: bool = False) -> List[str]:

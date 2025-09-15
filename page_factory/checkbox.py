@@ -6,7 +6,7 @@ from page_factory.component import Component
 class Checkbox(Component):
     @property
     def type_of(self) -> str:
-        return '[CHECKBOX]'
+        return "[CHECKBOX]"
 
     def set_checked(self, checked: bool, **kwargs) -> None:
         """

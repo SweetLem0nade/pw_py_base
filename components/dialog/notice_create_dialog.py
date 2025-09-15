@@ -19,73 +19,73 @@ class NoticeCreateDialog:
         self.__dialog_title = Title(
             page=page,
             locator=f'//div[@role="dialog"]//div[text()="{notice_create_dialog_text.TITLE_CREATE_DRAFT}"]',
-            name=notice_create_dialog_text.TITLE_CREATE_DRAFT
+            name=notice_create_dialog_text.TITLE_CREATE_DRAFT,
         )
         self.__manual_radio = Radio(
             page=page,
             locator=f'//label[.="{notice_create_dialog_text.RADIO_MANUAL}"]/parent::div//input',
-            name=notice_create_dialog_text.RADIO_MANUAL
+            name=notice_create_dialog_text.RADIO_MANUAL,
         )
         self.__etp_purchase_method_list_picker = Picker(
             page=page,
             locator='//input[@name="etp_type"]/../../div[contains(@id,"picker")]',
-            name='Способ закупки ЭТП'
+            name="Способ закупки ЭТП",
         )
         self.__eis_purchase_method_list_picker = Picker(
             page=page,
             locator=f'//input[@placeholder="{notice_create_dialog_text.INPUT_PLACEHOLDER_MANUAL_EIS_PURCHASE_TYPE}"]'
-                    f'/../../div[contains(@id,"picker")]',
-            name=notice_create_dialog_text.INPUT_PLACEHOLDER_MANUAL_EIS_PURCHASE_TYPE
+            f'/../../div[contains(@id,"picker")]',
+            name=notice_create_dialog_text.INPUT_PLACEHOLDER_MANUAL_EIS_PURCHASE_TYPE,
         )
         self.__etp_zk_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZK}"]',
-            name=purchase_type_text.CORP_ZK
+            name=purchase_type_text.CORP_ZK,
         )
         self.__etp_ok_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_OK}"]',
-            name=purchase_type_text.CORP_OK
+            name=purchase_type_text.CORP_OK,
         )
         self.__etp_zp_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZP}"]',
-            name=purchase_type_text.CORP_ZP
+            name=purchase_type_text.CORP_ZP,
         )
         self.__etp_zpp_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZPP}"]',
-            name=purchase_type_text.CORP_ZPP
+            name=purchase_type_text.CORP_ZPP,
         )
         self.__etp_auc_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_AUC}"]',
-            name=purchase_type_text.CORP_AUC
+            name=purchase_type_text.CORP_AUC,
         )
         self.__etp_po_corp_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_PO}"]',
-            name=purchase_type_text.CORP_PO
+            name=purchase_type_text.CORP_PO,
         )
         self.__without_eis_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_methods_text.WITHOUT_EIS}"]',
-            name=purchase_methods_text.WITHOUT_EIS
+            name=purchase_methods_text.WITHOUT_EIS,
         )
         self.__eis_purchase_method_from_etp_list_picker = Picker(
             page=page,
             locator='//input[@name="eis_type"]/../../div[contains(@id,"picker")]',
-            name='Способ закупки'
+            name="Способ закупки",
         )
         self.__zk_without_eis_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_methods_text.CORP_ZK_WITHOUT_EIS}"]',
-            name=purchase_methods_text.CORP_ZK_WITHOUT_EIS
+            name=purchase_methods_text.CORP_ZK_WITHOUT_EIS,
         )
         self.__create_draft_button = Button(
             page=page,
             locator=f'{Locators.ACTIVE_DIALOG}//a{Locators.NOT_HIDDEN_NOT_DISABLED}[.="{notice_create_dialog_text.BUTTON_CREATE_DRAFT}"]',
-            name=notice_create_dialog_text.BUTTON_CREATE_DRAFT
+            name=notice_create_dialog_text.BUTTON_CREATE_DRAFT,
         )
 
     def __is_notice_create_dialog_opened(self) -> None:
@@ -119,7 +119,7 @@ class NoticeCreateDialog:
                 self.__etp_po_corp_list_item.click()
 
         self.__eis_purchase_method_list_picker.click()
-        self.page.wait_for_load_state(state='networkidle')
+        self.page.wait_for_load_state(state="networkidle")
 
         match eis_purchase_method:
             case purchase_methods_text.WITHOUT_EIS:
@@ -130,13 +130,15 @@ class NoticeCreateDialog:
 
     @with_logging
     def create_draft_by_manual(self, etp_purchase_method: str, eis_purchase_method: str) -> None:
-        with allure.step(f'Выбор способа закупки ЭТП: "{etp_purchase_method}", '
-                         f'Выбор способа закупки ЕИС: {eis_purchase_method} '
-                         f'и создание черновика'):
+        with allure.step(
+            f'Выбор способа закупки ЭТП: "{etp_purchase_method}", '
+            f"Выбор способа закупки ЕИС: {eis_purchase_method} "
+            f"и создание черновика"
+        ):
             self.__is_notice_create_dialog_opened()
             self.__create_draft_by_manual(
                 etp_purchase_method=etp_purchase_method,
-                eis_purchase_method=eis_purchase_method
+                eis_purchase_method=eis_purchase_method,
             )
 
     @with_logging

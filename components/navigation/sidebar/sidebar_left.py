@@ -16,27 +16,27 @@ class SideBarLeft:
         self.__procedures_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURES}"]',
-            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES,
         )
         self.__procedures_treelist_box = Box(
             page=page,
             locator='//li[@id="ext-treelistitem-1"]/ul[@class="x-treelist-container"]',
-            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURES,
         )
         self.__procedure_create_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE}"]',
-            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE,
         )
         self.__drafts_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS}"]',
-            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS,
         )
         self.__procedures_grid_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID}"]',
-            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID
+            name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID,
         )
 
     def __tree_procedures_open(self) -> None:

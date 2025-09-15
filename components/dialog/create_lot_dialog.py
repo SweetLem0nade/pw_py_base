@@ -16,27 +16,27 @@ class CreateLotDialog(BasePage):
 
         self.__lot_with_plan = Checkbox(
             page=page,
-            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}',
-            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+            locator=f"{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}",
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT,
         )
         self.__add_btn = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{create_lot_dialog_text.BUTTON_ADD}"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT,
         )
         self.__new_lot_cell = Gridcell(
             page=page,
             locator=f'{Locators.GRIDCELL}[.="{create_lot_dialog_text.GRIDCELL_NEW_LOT}"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT,
         )
         # //*[normalize-space() = "Начальная (максимальная) цена договора"]
 
     def __with_plan_checkbox_switch(self, state: str) -> None:
         match state:
-            case 'check':
+            case "check":
                 self.__lot_with_plan.check()
                 self.__lot_with_plan.is_checked()
-            case 'uncheck':
+            case "uncheck":
                 self.__lot_with_plan.uncheck()
                 self.__lot_with_plan.is_unchecked()
 
@@ -52,11 +52,11 @@ class CreateLotDialog(BasePage):
             self.__new_lot_cell.should_be_visible_nth(lot_num)
 
     def add_new_lot(self, with_plan: str) -> None:
-        with allure.step('Добавление лота'):
+        with allure.step("Добавление лота"):
             self.__with_plan_checkbox_switch(with_plan)
             self.__add_lot_from_dialog(lot_num=None)
 
     def add_new_multi_lot(self, state: str, lot_num: int) -> None:
-        with allure.step(f'Добавление лота №{lot_num+1}'):
+        with allure.step(f"Добавление лота №{lot_num+1}"):
             self.__with_plan_checkbox_switch(state)
             self.__add_lot_from_dialog(lot_num)

@@ -12,7 +12,9 @@ from page_factory.input import Input
 from page_factory.list_item import ListItem
 from page_factory.picker import Picker
 from pages.locators import Locators
-from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import NoticeDraftBasePage
+from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
+    NoticeDraftBasePage,
+)
 from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
 from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
 
@@ -24,155 +26,155 @@ class LotListPage(NoticeDraftBasePage):
         self.create_lot_dialog = CreateLotDialog(page)
         self.okpd2_okved2_dialog = Okpd2Okved2Dialog(page)
 
-        self.LOT_CUSTOMER = 'customer1_testoos'  # default
-        self.LOT_NAME = 'Лот'
-        self.START_PRICE = '10000'
-        self.ORDER_PRICING = 'Порядок формирования цены договора указан в документации лота'
-        self.DELIVERY_PLACE = 'Чувашская Республика - Чувашия'
-        self.DELIVERY_ADDRESS = 'ул. Иванова д.12, офис 24'
-        self.TRU_NAME = 'Товар'
-        self.TRU_QTY = '1'
-        self.TRU_OKEI = 'Литр'
+        self.LOT_CUSTOMER = "customer1_testoos"  # default
+        self.LOT_NAME = "Лот"
+        self.START_PRICE = "10000"
+        self.ORDER_PRICING = "Порядок формирования цены договора указан в документации лота"
+        self.DELIVERY_PLACE = "Чувашская Республика - Чувашия"
+        self.DELIVERY_ADDRESS = "ул. Иванова д.12, офис 24"
+        self.TRU_NAME = "Товар"
+        self.TRU_QTY = "1"
+        self.TRU_OKEI = "Мегалитр"
 
         self.__lot_list_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_LOT_LIST}"]',
-            name=notice_draft_base_page_text.TAB_LOT_LIST
+            name=notice_draft_base_page_text.TAB_LOT_LIST,
         )
         self.__lot_common_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_COMMON}"]',
-            name=rq_draft_lot_list_text.TAB_COMMON
+            name=rq_draft_lot_list_text.TAB_COMMON,
         )
         self.__lot_customers_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_CUSTOMERS}"]',
-            name=rq_draft_lot_list_text.TAB_CUSTOMERS
+            name=rq_draft_lot_list_text.TAB_CUSTOMERS,
         )
         self.__lot_tru_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{rq_draft_lot_list_text.TAB_TRU}"]',
-            name=rq_draft_lot_list_text.TAB_TRU
+            name=rq_draft_lot_list_text.TAB_TRU,
         )
         self.__add_lot = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_LOT}"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT,
         )
         self.__lot_with_plan = Checkbox(
             page=page,
-            locator=f'{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}',
-            name=rq_draft_lot_list_text.BUTTON_ADD_LOT
+            locator=f"{Locators.ACTIVE_DIALOG_BOX}{Locators.ACTIVE_CHECKBOX}",
+            name=rq_draft_lot_list_text.BUTTON_ADD_LOT,
         )
         self.__lot_common = Box(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_EXPANDED_BOX}[contains(@id,"notice-lot-common")]',
-            name=notice_draft_base_page_text.LOT_TAB_COMMON_INFO
+            name=notice_draft_base_page_text.LOT_TAB_COMMON_INFO,
         )
         self.__lot_common_lot_name = Input(
             page=page,
             locator=f'{self.__lot_common.locator}//input[@name="name"]',
-            name=rq_draft_lot_list_text.LABEL_LOT_NAME
+            name=rq_draft_lot_list_text.LABEL_LOT_NAME,
         )
         self.__lot_common_start_price = Input(
             page=page,
             locator=f'{self.__lot_common.locator}//input[@name="initialSum"]',
-            name=rq_draft_lot_list_text.LABEL_START_PRICE
+            name=rq_draft_lot_list_text.LABEL_START_PRICE,
         )
         self.__lot_common_order_pricing = Input(
             page=page,
             locator=f'{self.__lot_common.locator}//textarea[@name="orderPricing"]',
-            name=rq_draft_lot_list_text.LABEL_CONTRACT_ORDER_PRICING
+            name=rq_draft_lot_list_text.LABEL_CONTRACT_ORDER_PRICING,
         )
         self.__lot_common_delivery_place = Input(
             page=page,
             locator=f'{self.__lot_common.locator}//input[@placeholder="Введите текст для поиска субъекта"]',
-            name=rq_draft_lot_list_text.LABEL_DELIVERY_PLACE
+            name=rq_draft_lot_list_text.LABEL_DELIVERY_PLACE,
         )
         self.__lot_common_delivery_address = Input(
             page=page,
             locator=f'{self.__lot_common.locator}//textarea[@name="address"]',
-            name=rq_draft_lot_list_text.LABEL_DELIVERY_ADDRESS
+            name=rq_draft_lot_list_text.LABEL_DELIVERY_ADDRESS,
         )
         self.__add_customer_btn = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_CUSTOMER}"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_CUSTOMER
+            name=rq_draft_lot_list_text.BUTTON_ADD_CUSTOMER,
         )
         self.__add_customer_picker = Picker(
             page=page,
-            locator=f'{Locators.ACTIVE_DIALOG}{Locators.COMBO_PICKER}',
-            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG
+            locator=f"{Locators.ACTIVE_DIALOG}{Locators.COMBO_PICKER}",
+            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG,
         )
         self.__add_customer = ListItem(
             page=page,
-            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_json(user=self.LOT_CUSTOMER, key="short_name")}"]',
-            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG
+            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_env(user=self.LOT_CUSTOMER, key="short_name")}"]',
+            name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG,
         )
         self.__add_tru_btn = Button(
             page=page,
             locator=f'{Locators.ACTIVE_BUTTON}[.="{rq_draft_lot_list_text.BUTTON_ADD_TRU}"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_TRU
+            name=rq_draft_lot_list_text.BUTTON_ADD_TRU,
         )
         self.__tru_name_cell = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]',
-            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+            locator=f"({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]",
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME,
         )
         self.__tru_name_cell_filled = Input(
             page=page,
             locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]//div[contains(text(),"{self.TRU_NAME}")]',
-            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME,
         )
         self.__tru_name_input = Input(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="additionalInfo"]',
-            name=rq_draft_lot_list_text.HEADER_TRU_NAME
+            name=rq_draft_lot_list_text.HEADER_TRU_NAME,
         )
         self.__tru_qty_cell = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]',
-            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY
+            locator=f"({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]",
+            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY,
         )
         self.__tru_qty_cell_filled = Input(
             page=page,
             locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]//div[contains(text(),"{self.TRU_QTY}")]',
-            name=self.TRU_QTY
+            name=self.TRU_QTY,
         )
         self.__tru_qty_input = Input(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="qty"]',
-            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY
+            name=rq_draft_lot_list_text.HEADER_TRU_QUANTITY,
         )
         self.__tru_okei_cell = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]',
-            name=rq_draft_lot_list_text.HEADER_TRU_OKEI
+            locator=f"({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]",
+            name=rq_draft_lot_list_text.HEADER_TRU_OKEI,
         )
         self.__tru_okei_cell_filled = Input(
             page=page,
             locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]//div[contains(text(),"{self.TRU_OKEI}")]',
-            name=self.TRU_OKEI
+            name=self.TRU_OKEI,
         )
         self.__tru_okei_input = Input(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//input[@name="okei_name"]',
-            name=rq_draft_lot_list_text.HEADER_TRU_OKEI
+            name=rq_draft_lot_list_text.HEADER_TRU_OKEI,
         )
         self.__tru_okei_list_item = ListItem(
             page=page,
             locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{self.TRU_OKEI}"]',
-            name=self.TRU_OKEI
+            name=self.TRU_OKEI,
         )
         self.__tru_okpd2_input = Input(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//a[.="Выберите ОКПД2"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_OKPD2
+            name=rq_draft_lot_list_text.BUTTON_ADD_OKPD2,
         )
         self.__tru_okved2_input = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}//a[.="Выберите ОКВЭД2"]',
-            name=rq_draft_lot_list_text.BUTTON_ADD_OKVED2
+            name=rq_draft_lot_list_text.BUTTON_ADD_OKVED2,
         )
 
     def __add_new_lot_button(self) -> None:
@@ -180,7 +182,7 @@ class LotListPage(NoticeDraftBasePage):
         self.active_dialog_body.should_be_visible()
 
     @with_logging
-    @allure.step('Добавление нового лота')
+    @allure.step("Добавление нового лота")
     def add_lot_from_dialog(self, with_plan: str) -> None:
         self.procedure_tab_switch(tab_type=notice_draft_base_page_text.TAB_LOT_LIST)
         self.is_page_with_tabs_opened()
@@ -198,7 +200,7 @@ class LotListPage(NoticeDraftBasePage):
             if lot_num is not None:
                 for i in range(lot_num):
                     self.START_PRICE = str(int(self.START_PRICE) + i + 1000)
-                    self.LOT_NAME = f'{self.LOT_NAME} {i + 1}'
+                    self.LOT_NAME = f"{self.LOT_NAME} {i + 1}"
 
                     self.__lot_common_lot_name.fill(value=self.LOT_NAME)
                     self.__lot_common_start_price.fill(value=self.START_PRICE)

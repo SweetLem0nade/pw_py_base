@@ -7,9 +7,15 @@ from page_factory.component import Component
 class Input(Component):  # [Input, Textarea]
     @property
     def type_of(self) -> str:
-        return '[INPUT]'
+        return "[INPUT]"
 
-    def fill(self, value: str, validate_value: bool = True, press_enter: bool = None, **kwargs):
+    def fill(
+        self,
+        value: str,
+        validate_value: bool = True,
+        press_enter: bool = None,
+        **kwargs,
+    ):
         with allure.step(f'Заполнение {self.type_of} "{self.name}" значением "{value}"'):
             locator = self.get_locator(**kwargs)
             locator.fill(value)
@@ -19,7 +25,13 @@ class Input(Component):  # [Input, Textarea]
             if press_enter:
                 self.page.keyboard.press("Enter")
 
-    def fill_with_enter(self, value: str, validate_value: bool = True, press_enter: bool = True, **kwargs):
+    def fill_with_enter(
+        self,
+        value: str,
+        validate_value: bool = True,
+        press_enter: bool = True,
+        **kwargs,
+    ):
         with allure.step(f'Заполнение {self.type_of} "{self.name}" значением "{value}"'):
             locator = self.get_locator(**kwargs)
             locator.fill(value)

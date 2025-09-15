@@ -7,10 +7,12 @@ __pycache__/
 .idea/
 .pytest_cache/
 venv/
-!/tests/for_practice/
 
 # Reporting
 !/tests/.reports/
 
 # Logs
 *.log
+
+# Environment
+.env
