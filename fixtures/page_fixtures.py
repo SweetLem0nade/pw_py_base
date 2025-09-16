@@ -62,94 +62,28 @@ def get_browser_page(get_playwright, request):
 
     context.set_default_timeout(settings.TIMEOUT)
 
+    # If it's a persistent context (Chromium), use bro.pages[0], else create a new page
+    if browser == "chromium":
+        new_page = bro.pages[0]  # Persistent context automatically starts with a default page
+    else:
+        new_page = context.new_page()
     try:
-        # If it's a persistent context (Chromium), use bro.pages[0], else create a new page
-        if browser == "chromium":
-            # Add a small delay to allow the persistent context to fully initialize
-            import time
-
-            time.sleep(1)
-            new_page = bro.pages[0]  # Persistent context automatically starts with a default page
-            # Ensure the page is loaded
-            new_page.wait_for_load_state("domcontentloaded")
-        else:
-            new_page = context.new_page()
-
-        # Start tracing
         new_page.context.tracing.start(screenshots=True, snapshots=True, sources=True)
-
-        # Clear storage in a safe way
-        try:
-            # Navigate to about:blank to ensure we have a valid context
-            new_page.goto("about:blank", wait_until="domcontentloaded")
-            # Clear storage using evaluate_handle for better error handling
-            new_page.evaluate(
-                """() => {
-                try {
-                    if (window.localStorage) window.localStorage.clear();
-                    if (window.sessionStorage) window.sessionStorage.clear();
-                    const inputs = document.querySelectorAll('input');
-                    if (inputs && inputs.length > 0) {
-                        inputs.forEach(input => input.value = '');
-                    }
-                    return true;
-                } catch (e) {
-                    console.warn('Could not clear storage:', e);
-                    return false;
-                }
-            }"""
-            )
-        except Exception as e:
-            print(f"Warning: Could not clear storage: {e}")
-
         yield new_page
-
     finally:
         # This block ensures the cleanup happens even if the test fails
-        try:
-            # Stop tracing if not already stopped
-            if not new_page.is_closed() and hasattr(new_page.context, "tracing"):
-                try:
-                    new_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
-                except Exception as e:
-                    print(f"Warning: Could not stop tracing: {e}")
-
-            # Clear cookies and permissions
-            try:
-                if not new_page.is_closed():
-                    new_page.context.clear_cookies()
-                    new_page.context.clear_permissions()
-            except Exception as e:
-                print(f"Warning: Could not clear cookies/permissions: {e}")
-
-            # Close the page if it's still open
-            if not new_page.is_closed():
-                try:
-                    new_page.close()
-                except Exception as e:
-                    print(f"Warning: Error closing page: {e}")
-
-            # Close the context if it's still open
-            if not context.is_closed():
-                try:
-                    context.close()
-                except Exception as e:
-                    print(f"Warning: Error closing context: {e}")
-
-            # Close the browser if it's still connected
-            if hasattr(bro, "is_connected") and bro.is_connected():
-                try:
-                    bro.close()
-                except Exception as e:
-                    print(f"Warning: Error closing browser: {e}")
-
-        except Exception as e:
-            print(f"Error during cleanup: {e}")
-
-        # Force cleanup of any remaining resources
-        import gc
-
-        gc.collect()
+        # Clear session data (cookies, local storage, and session storage)
+        context.clear_cookies()
+        context.clear_permissions()
+        new_page.evaluate("window.localStorage.clear(); window.sessionStorage.clear();")
+        new_page.evaluate("document.querySelectorAll('input').forEach(input => input.value = '');")
+    try:
+        new_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
+    except Exception:
+        pass
+    new_page.close()
+    new_page.context.close()
+    bro.close()
 
 
 # Фикстура для очистки профиля Chrome после всех тестов
@@ -165,7 +99,7 @@ def cleanup_chrome_profiles():
         print(f"Failed to delete main Chrome profile: {e}")
 
 
-# Передача экземляров классов страниц под управление playwright
+# Передача экземпляров классов страниц под управление playwright
 @allure.title.setup(
     "Создание фикстуры auth_elk_page для передачи AuthElkPage в get_browser_page",
     hidden=True,

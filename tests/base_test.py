@@ -16,7 +16,8 @@ from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTab
 
 class TestBase:
 
-    def _get_user_data(self, user: str) -> tuple[str, str]:
+    @staticmethod
+    def _get_user_data(user: str) -> tuple[str, str]:
         """Helper method to get user data from environment variables.
 
         Args:
@@ -29,8 +30,7 @@ class TestBase:
         role = helper.get_user_from_env(user=user, key="role")
         return login, role
 
-    """
-    Передача экземпляров переменных в тесты для
+    """Передача экземпляров переменных в тесты для
     последующей инъекции из inject_pages_to_class
     """
     auth_elk_page: AuthElkPage = None

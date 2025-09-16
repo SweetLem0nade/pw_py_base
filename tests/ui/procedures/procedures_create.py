@@ -9,7 +9,7 @@ from pages.base_page.text import purchase_methods_text
 from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
 from tests.base_test import TestBase
 
-customer = "customer1_testoos"
+customer = "CUSTOMER1_TESTOOS"
 
 
 @allure.epic("UI - Создание процедур")
