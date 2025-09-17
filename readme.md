@@ -17,7 +17,8 @@
 4. `git config --global user.name {"name"}` `git config --global user.email {"email"}` to set git credentials
 5. `python -m playwright codegen {url}` to run recorder
 6. `from_root(filename) from_here(filename)` to get file from root or from current folder
-7. `autoflake --remove-all-unused-imports --recursive --in-place --exclude=__init__.py C:\Users\User\PycharmProjects\pw_py_base/` to remove unused imports from whole project
+7. `autoflake --remove-all-unused-imports --recursive --in-place --exclude=__init__.py C:\Users\User\PycharmProjects\pw_py_base/` 
+to remove unused imports from whole project
 8. `black .` to format all project code to PEP 8
 - **Allure installation:** 
 1. Documentation https://docs.qameta.io/allure/#_windows
