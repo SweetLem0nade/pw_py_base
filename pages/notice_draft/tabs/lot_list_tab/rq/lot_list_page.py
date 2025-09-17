@@ -1,8 +1,8 @@
 import allure
 from playwright.sync_api import Page
 
-from components.dialog.create_lot_dialog import CreateLotDialog
-from components.dialog.okpd2_okved2_dialog import Okpd2Okved2Dialog
+from pages.page_components.dialog.create_lot_dialog import CreateLotDialog
+from pages.page_components.dialog.okpd2_okved2_dialog import Okpd2Okved2Dialog
 from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
@@ -34,7 +34,7 @@ class LotListPage(NoticeDraftBasePage):
         self.DELIVERY_ADDRESS = "ул. Иванова д.12, офис 24"
         self.TRU_NAME = "Товар"
         self.TRU_QTY = "1"
-        self.TRU_OKEI = "Мегалитр"
+        self.TRU_OKEI = "Мегабайт"
 
         self.__lot_list_tab = Button(
             page=page,
@@ -183,7 +183,7 @@ class LotListPage(NoticeDraftBasePage):
 
     @with_logging
     @allure.step("Добавление нового лота")
-    def add_lot_from_dialog(self, with_plan: str) -> None:
+    def add_lot_from_dialog(self, with_plan: bool) -> None:
         self.procedure_tab_switch(tab_type=notice_draft_base_page_text.TAB_LOT_LIST)
         self.is_page_with_tabs_opened()
         self.__add_new_lot_button()

@@ -108,3 +108,8 @@ NOTICE_FILE = from_root("data", "files", "attachments", "документаци�
 
 # CSP sign title
 SIGN_CERTIFICATE = "Тестовый Тест от 04.08"
+
+# Global variables
+PROCEDURE_NAME = ""
+PROCEDURE_NUMBER = ""
+ACTIVE_TAB = ""

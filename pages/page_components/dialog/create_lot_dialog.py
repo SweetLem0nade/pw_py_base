@@ -1,7 +1,7 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from components.dialog.text import create_lot_dialog_text
+from pages.page_components.dialog.text import create_lot_dialog_text
 from page_factory.button import Button
 from page_factory.checkbox import Checkbox
 from page_factory.gridcell import Gridcell
@@ -31,12 +31,12 @@ class CreateLotDialog(BasePage):
         )
         # //*[normalize-space() = "Начальная (максимальная) цена договора"]
 
-    def __with_plan_checkbox_switch(self, state: str) -> None:
+    def __with_plan_checkbox_switch(self, state: bool) -> None:
         match state:
-            case "check":
+            case True:
                 self.__lot_with_plan.check()
                 self.__lot_with_plan.is_checked()
-            case "uncheck":
+            case False:
                 self.__lot_with_plan.uncheck()
                 self.__lot_with_plan.is_unchecked()
 
@@ -51,12 +51,12 @@ class CreateLotDialog(BasePage):
         elif lot_num is not None:
             self.__new_lot_cell.should_be_visible_nth(lot_num)
 
-    def add_new_lot(self, with_plan: str) -> None:
+    def add_new_lot(self, with_plan: bool) -> None:
         with allure.step("Добавление лота"):
             self.__with_plan_checkbox_switch(with_plan)
             self.__add_lot_from_dialog(lot_num=None)
 
-    def add_new_multi_lot(self, state: str, lot_num: int) -> None:
+    def add_new_multi_lot(self, with_plan: bool, lot_num: int) -> None:
         with allure.step(f"Добавление лота №{lot_num+1}"):
-            self.__with_plan_checkbox_switch(state)
+            self.__with_plan_checkbox_switch(with_plan)
             self.__add_lot_from_dialog(lot_num)

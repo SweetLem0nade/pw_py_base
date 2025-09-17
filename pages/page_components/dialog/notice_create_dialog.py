@@ -1,7 +1,7 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from components.dialog.text import notice_create_dialog_text
+from pages.page_components.dialog.text import notice_create_dialog_text
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.list_item import ListItem

@@ -1,7 +1,7 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from components.navigation.sidebar.text import sidebar_right_text
+from pages.page_components.navigation.sidebar.text import sidebar_right_text
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
 from page_factory.button import Button

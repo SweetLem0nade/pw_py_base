@@ -2,7 +2,7 @@ import glamor as allure
 import pytest
 
 import settings
-from components.navigation.sidebar.text import sidebar_left_text
+from pages.page_components.navigation.sidebar.text import sidebar_left_text
 from data.parameters import params
 from helpers.loguru_decorator import with_logging
 from pages.base_page.text import purchase_methods_text
@@ -15,8 +15,8 @@ customer = "CUSTOMER1_TESTOOS"
 @allure.epic("UI - Создание процедур")
 class TestProceduresCreate(TestBase):
 
-    @allure.feature("Создание черновиков всех КОРП процедур")
-    @allure.story("Создание всех типов процедур без ЕИС")
+    @allure.feature("Создание черновиков всех 223 одноэтапных процедур")
+    @allure.story("Создание процедур без ЕИС")
     @allure.description(
         "Авторизация под заказчиком \n"
         + 'Открыть меню "Создать закупку" \n'
@@ -49,8 +49,8 @@ class TestProceduresCreate(TestBase):
             self.common_tab_page.etp_purchase_method_text.should_be_visible()
             self.notice_draft_page.logout_by_link()
 
-    @allure.feature("Создание черновиков всех КОРП процедур")
-    @allure.story("Создание всех типов процедур без ЕИС")
+    @allure.feature("Публикация всех 223 одноэтапных процедур")
+    @allure.story("Создание процедур без ЕИС")
     @allure.description(
         "Авторизация под заказчиком \n"
         + 'Открыть меню "Создать закупку" \n'
@@ -63,7 +63,10 @@ class TestProceduresCreate(TestBase):
     @with_logging
     @pytest.mark.parametrize(**params.all_corp_etp_purchase_methods)
     @pytest.mark.smoke
-    def test02_create_all_corp_procedure_drafts_and_publish(self, etp_purchase_method: str):
+    def test02_publish_all_223_1stage_procedures(
+        self,
+        etp_purchase_method: str,
+    ):
         self.auth_elk_page.open_auth_page()
         self.auth_elk_page.auth_by_login_password(user=customer)
         self.procedures_page.sidebar_left.tree_procedures_choose_item(
@@ -81,17 +84,21 @@ class TestProceduresCreate(TestBase):
         )
         with allure.step(f'В черновике закупки отображается "Способ закупки ЭТП": {etp_purchase_method}'):
             self.common_tab_page.etp_purchase_method_text.should_be_visible()
-        self.common_tab_page.fill_tab(check_texts=False, no_public_checkbox="uncheck")
+        self.common_tab_page.fill_tab(check_texts=False, no_public_checkbox=False)
         self.stages_tab_page.fill_tab(etp_purchase_method=etp_purchase_method)
         self.lot_list_page.LOT_CUSTOMER = customer
-        self.lot_list_page.add_lot_from_dialog(with_plan="uncheck")
+        self.lot_list_page.add_lot_from_dialog(with_plan=False)
         self.lot_list_page.fill_common_tab()
         self.lot_list_page.fill_customers_tab()
         self.lot_list_page.fill_tru_tab()
         self.documentation_tab_page.upload_file(file_path=settings.NOTICE_FILE)
         self.documentation_tab_page.footer_button(button_type=notice_draft_base_page_text.FOOTER_PUBLISH_BTN),
         self.documentation_tab_page.alert_dialog.wait_alert_dialog2_click_yes()
-        self.documentation_tab_page.sign_dialog.sign_by_signature_with_choose_plugin()
+        self.documentation_tab_page.sign_dialog.sign_by_signature_with_choose_plugin(
+            is_sign_match_user=False, is_m4d=False
+        )
+        self.procedures_page.toast_dialog.wait_toast_success_dialog_click_close()
+        self.procedures_page.search_procedure_in_grid()
         self.notice_draft_page.logout_by_link()
 
 

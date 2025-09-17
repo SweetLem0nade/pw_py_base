@@ -208,7 +208,7 @@ class StagesTabPage(NoticeDraftBasePage):
             self.procedure_tab_switch(tab_type=notice_draft_base_page_text.TAB_PUBLICATION_ORDER)
             self.is_page_with_tabs_opened()
 
-            if check_texts is True:
+            if check_texts:
                 self.check_active_box_texts(
                     xpath=self.active_tab_body.locator,
                     module=rq_draft_stage_dates_text,

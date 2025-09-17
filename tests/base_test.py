@@ -19,10 +19,8 @@ class TestBase:
     @staticmethod
     def _get_user_data(user: str) -> tuple[str, str]:
         """Helper method to get user data from environment variables.
-
         Args:
             user: User identifier (e.g., 'CUSTOMER1_TESTOOS')
-
         Returns:
             tuple: (login, role) - User's login and role
         """

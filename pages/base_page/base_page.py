@@ -3,8 +3,8 @@ from playwright.sync_api import Page
 from requests import Response
 
 import settings
-from components.dialog.sign_dialog import SignDialog
-from components.dialog.toast_dialog import ToastDialog
+from pages.page_components.dialog.sign_dialog import SignDialog
+from pages.page_components.dialog.toast_dialog import ToastDialog
 from helpers.helper import get_module_strings
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
@@ -16,20 +16,17 @@ class BasePage:
     def __init__(self, page: Page) -> None:
         self.page = page
 
-        from components.navigation.sidebar.sidebar_left import SideBarLeft
+        from pages.page_components.navigation.sidebar.sidebar_left import SideBarLeft
 
         self.sidebar_left = SideBarLeft(page)
-        from components.navigation.header.header import Header
+        from pages.page_components.navigation.header.header import Header
 
         self.header = Header(page)
-        from components.dialog.alert_dialog import AlertDialog
+        from pages.page_components.dialog.alert_dialog import AlertDialog
 
         self.alert_dialog = AlertDialog(page)
         self.sign_dialog = SignDialog(page)
         self.toast_dialog = ToastDialog(page)
-
-        self.procedure_name = None
-        self.active_tab = None
 
         self.active_progress_bar = Box(page=page, locator=Locators.ACTIVE_PROGRESS_BAR, name="Прогресс бар")
         self.active_tab_body = Box(

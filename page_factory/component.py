@@ -111,3 +111,8 @@ class Component(ABC):
         with allure.step(f'Проверка наличия текста в {self.type_of} с названием "{self.name}"'):
             locator = self.get_locator(**kwargs)
             expect(locator).to_contain_text(text)
+
+    def get_inner_text(self, **kwargs) -> str:
+        with allure.step(f'Получение текста из {self.type_of} с названием "{self.name}"'):
+            locator = self.get_locator(**kwargs)
+            return locator.inner_text()

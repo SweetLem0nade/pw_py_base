@@ -1,7 +1,7 @@
 from playwright.sync_api import Page
 
-from components.navigation.header.text import header_text
-from components.navigation.sidebar.sidebar_right import SideBarRight
+from pages.page_components.navigation.header.text import header_text
+from pages.page_components.navigation.sidebar.sidebar_right import SideBarRight
 from page_factory.button import Button
 from page_factory.input import Input
 from page_factory.list_box import ListBox
