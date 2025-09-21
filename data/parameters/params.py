@@ -8,7 +8,6 @@ from pages.base_page.text import purchase_type_text
 @dataclass(frozen=True, kw_only=True, slots=True)
 class Params:
     """dataclass с данными для параметризованных тестов.
-
     argnames: Название параметра.
     argvalues: Список значений.
     ids: Описание тестовых данных, соответствующих значениям аргументов.
