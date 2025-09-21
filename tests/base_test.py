@@ -1,51 +1,64 @@
 from helpers import helper
-from pages.auth.auth_bo_page import AuthBackOfficePage
-from pages.auth.auth_elk_page import AuthElkPage
-from pages.auth.auth_eruz_page import AuthEruzPage
-from pages.grid.procedures_grid_page import ProceduresGridPage
-from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
-    NoticeDraftBasePage,
-)
-from pages.notice_draft.tabs.common_tab.common_tab_base_page import CommonTabPage
-from pages.notice_draft.tabs.documentation_tab.documentation_tab_page import (
-    DocumentationTabPage,
-)
-from pages.notice_draft.tabs.lot_list_tab.rq.lot_list_page import LotListPage
-from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTabPage
-from services.auth_service import AuthService
-from services.grid_service import GridService
-from services.procedure_service import ProcedureService
-from services.sign_service import SignService
+from services import ServiceFactory
 
 
 class TestBase:
+    """
+    Базовый класс для тестов.
+    Сервисы создаются через фабрику.
+    """
+
+    def setup_method(self):
+        """
+        Метод настройки для каждого теста.
+        Вызывается автоматически pytest перед каждым тестом.
+        Используйте этот метод вместо __init__ для инициализации.
+        """
+
+    def teardown_method(self):
+        """
+        Метод очистки для каждого теста.
+        Вызывается автоматически pytest после каждого теста.
+        """
+
     @staticmethod
     def _get_user_data(user: str) -> tuple[str, str]:
-        """Helper method to get user data from environment variables.
+        """
+        Получает логин и роль пользователя из переменных окружения.
         Args:
-            user: User identifier (e.g., 'CUSTOMER1_TESTOOS')
+            user: Наименование пользователя
         Returns:
-            tuple: (login, role) - User's login and role
+            tuple: (login, role)
         """
         login = helper.get_user_from_env(user=user, key="login")
         role = helper.get_user_from_env(user=user, key="role")
         return login, role
 
-    """Передача экземпляров переменных в тесты для
-    последующей инъекции из inject_pages_to_class
-    """
-    auth_elk_page: AuthElkPage = None
-    auth_eruz_page: AuthEruzPage = None
-    auth_bo_page: AuthBackOfficePage = None
-    procedures_grid_page: ProceduresGridPage = None
-    notice_draft_page: NoticeDraftBasePage = None
-    common_tab_page: CommonTabPage = None
-    stages_tab_page: StagesTabPage = None
-    lot_list_page: LotListPage = None
-    documentation_tab_page: DocumentationTabPage = None
+    @staticmethod
+    def create_service(service_type: str, service_factory: ServiceFactory):
+        """
+        Метод для создания сервисов через фабрику.
+        Args:
+            service_type: Тип сервиса
+            service_factory: Экземпляр ServiceFactory.
+        Returns:
+            Сервис нужного типа.
+        Raises:
+            ValueError: Если тип сервиса неизвестен.
+        """
+        SERVICE_REGISTRY = {
+            "auth": "AuthService",
+            "procedure": "ProcedureService",
+            "grid": "GridService",
+            "sign": "SignService",
+        }
 
-    "Передача сервисов"
-    auth_service: AuthService = None
-    grid_service: GridService = None
-    procedure_service: ProcedureService = None
-    sign_service: SignService = None
+        if service_type not in SERVICE_REGISTRY:
+            raise ValueError(f"Неизвестный тип сервиса: {service_type}")
+
+        # Динамически импортируем класс сервиса (чтобы избежать circular imports)
+        class_name = SERVICE_REGISTRY[service_type]
+        module = __import__(f"services.{class_name.lower()}", fromlist=[class_name])
+        service_class = getattr(module, class_name)
+
+        return service_factory.create(service_class)

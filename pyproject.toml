@@ -1,8 +1,8 @@
 [tool.pytest.ini_options]
-encoding = "utf-8"
 pythonpath = "."
 addopts = [
     "--verbose",
+    "--tb=short",
     "--color=yes",
     "--alluredir=../../../.reports/allure-report/"
 ]

@@ -1,11 +1,22 @@
 import os
 
+import pytest
+
 import settings
+from services import create_service_factory
 
 pytest_plugins = [
-    "fixtures.page_fixtures",
+    "fixtures.browser_fixtures",
     "fixtures.allure_fixtures",
 ]
+
+
+@pytest.fixture
+def service_factory(get_browser_page):
+    """Фикстура предоставляет фабрику сервисов для тестов."""
+    factory = create_service_factory(get_browser_page)
+    yield factory
+    factory.clear_cache()
 
 
 def pytest_addoption(parser) -> None:

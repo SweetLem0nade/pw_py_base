@@ -1,4 +1,5 @@
 import importlib.metadata
+import os
 import platform
 from collections.abc import Callable
 from os import path
@@ -10,7 +11,6 @@ from _pytest.fixtures import SubRequest
 from pytest import hookimpl
 
 import settings
-from pages.base_page.base_page import BasePage
 
 
 @hookimpl(tryfirst=True, hookwrapper=True)
@@ -22,31 +22,41 @@ def pytest_runtest_makereport(item, call):
 
 
 @pytest.fixture(scope="function", autouse=True)
-@allure.title.setup("Инициализация метода для добавления скриншота и архива trace.zip в Allure report")
-@allure.title.teardown("Добавление скриншота и архива trace.zip в Allure report")
-def attach_screenshot_and_trace(get_browser_page, request):
+def attach_screenshot_and_trace(request):
+    """
+    Автоматически добавляет скриншот и trace в allure при падении теста
+    """
     yield
-    if request.node.result_call.failed:
-        for arg in request.node.funcargs.values():
-            if isinstance(arg, BasePage):
-                try:
-                    get_browser_page.context.tracing.stop(path=settings.TRACE_FILE_DIR)
-                except Exception:
-                    pass
+
+    # Работаем только если тест упал
+    if not hasattr(request.node, "result_call") or not request.node.result_call.failed:
+        return
+
+    # Ищем страницу среди аргументов теста
+    for arg in request.node.funcargs.values():
+        if hasattr(arg, "page") and hasattr(arg.page, "screenshot"):
+            try:
+                # Скриншот всегда делаем
                 allure.attach(
                     body=arg.page.screenshot(),
                     name="screenshot.png",
                     attachment_type=allure.attachment_type.PNG,
                 )
-                allure.attach.file(source=settings.TRACE_FILE_DIR, name="trace.zip", extension="zip")
-                break
+
+                # Пытаемся прикрепить trace, если он есть
+                trace_path = getattr(request.node, "trace_file_path", None)
+                if trace_path and os.path.exists(trace_path):
+                    allure.attach.file(source=trace_path, name="trace.zip", extension="zip")
+
+            except Exception as e:
+                print(f"⚠️ Не удалось прикрепить вложения к allure: {e}")
+            break
 
 
 @pytest.fixture(scope="session", autouse=True)
 @allure.title.setup("Инициализация метода для добавления environment.properties в Allure report")
 @allure.title.teardown("Добавление environment.properties в Allure report")
 def add_allure_environment_property(request: SubRequest) -> Callable | None:
-    """function to add data for allure report in environment.properties"""
     environment_properties = dict()
 
     def maker(key: str, value: Any):

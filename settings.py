@@ -46,8 +46,9 @@ BROWSER_OPTIONS = os.getenv(
     },
 )
 
-# Pytest
+# Timeout
 TIMEOUT = os.getenv("TIMEOUT", 15_000)
+NAVIGATION_TIMEOUT = os.getenv("NAVIGATION_TIMEOUT", 30_000)
 
 # Allure
 REPORTS_DIR = os.getenv("REPORTS_DIR", from_root(".reports").__str__())

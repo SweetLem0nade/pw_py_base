@@ -7,7 +7,7 @@ from pages.grid.procedures_grid_page import ProceduresGridPage
 from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
 from pages.notice_draft.tabs.common_tab.common_tab_base_page import CommonTabPage
 from pages.notice_draft.tabs.documentation_tab.documentation_tab_page import DocumentationTabPage
-from pages.notice_draft.tabs.lot_list_tab.rq import LotListPage
+from pages.notice_draft.tabs.lot_list_tab.rq.lot_list_page import LotListPage
 from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTabPage
 from pages.page_components.navigation.sidebar.text import sidebar_left_text
 from services.grid_service import GridService

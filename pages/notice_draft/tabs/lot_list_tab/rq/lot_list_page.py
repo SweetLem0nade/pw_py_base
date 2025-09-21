@@ -26,16 +26,6 @@ class LotListPage(NoticeDraftBasePage):
         self.create_lot_dialog = CreateLotDialog(page)
         self.okpd2_okved2_dialog = Okpd2Okved2Dialog(page)
 
-        self.LOT_CUSTOMER = "customer1_testoos"  # default
-        self.LOT_NAME = "Лот"
-        self.START_PRICE = "10000"
-        self.ORDER_PRICING = "Порядок формирования цены договора указан в документации лота"
-        self.DELIVERY_PLACE = "Чувашская Республика - Чувашия"
-        self.DELIVERY_ADDRESS = "ул. Иванова д.12, офис 24"
-        self.TRU_NAME = "Товар"
-        self.TRU_QTY = "1"
-        self.TRU_OKEI = "Мегабайт"
-
         self.__lot_list_tab = Button(
             page=page,
             locator=f'{Locators.ACTIVE_TAB_BUTTON}[.="{notice_draft_base_page_text.TAB_LOT_LIST}"]',
@@ -108,7 +98,7 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.__add_customer = ListItem(
             page=page,
-            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_env(user=self.LOT_CUSTOMER, key="short_name")}"]',
+            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_env(user=rq_draft_lot_list_text.LOT_CUSTOMER, key="short_name")}"]',
             name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG,
         )
         self.__add_tru_btn = Button(
@@ -123,7 +113,7 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.__tru_name_cell_filled = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]//div[contains(text(),"{self.TRU_NAME}")]',
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[3]//div[contains(text(),"{rq_draft_lot_list_text.TRU_NAME}")]',
             name=rq_draft_lot_list_text.HEADER_TRU_NAME,
         )
         self.__tru_name_input = Input(
@@ -138,8 +128,8 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.__tru_qty_cell_filled = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]//div[contains(text(),"{self.TRU_QTY}")]',
-            name=self.TRU_QTY,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[4]//div[contains(text(),"{rq_draft_lot_list_text.TRU_QTY}")]',
+            name=rq_draft_lot_list_text.TRU_QTY,
         )
         self.__tru_qty_input = Input(
             page=page,
@@ -153,8 +143,8 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.__tru_okei_cell_filled = Input(
             page=page,
-            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]//div[contains(text(),"{self.TRU_OKEI}")]',
-            name=self.TRU_OKEI,
+            locator=f'({Locators.ACTIVE_TAB_IN_TAB_EXPANDED_BOX}{Locators.GRIDCELL})[5]//div[contains(text(),"{rq_draft_lot_list_text.TRU_OKEI}")]',
+            name=rq_draft_lot_list_text.TRU_OKEI,
         )
         self.__tru_okei_input = Input(
             page=page,
@@ -163,8 +153,8 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.__tru_okei_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{self.TRU_OKEI}"]',
-            name=self.TRU_OKEI,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{rq_draft_lot_list_text.TRU_OKEI}"]',
+            name=rq_draft_lot_list_text.TRU_OKEI,
         )
         self.__tru_okpd2_input = Input(
             page=page,
@@ -189,9 +179,9 @@ class LotListPage(NoticeDraftBasePage):
         self.__add_new_lot_button()
         self.create_lot_dialog.add_new_lot(with_plan)
 
-    def add_multi_lots_from_dialog(self, check: str, lot_num: int) -> None:
+    def add_multi_lots_from_dialog(self, with_plan: bool, lot_num: int) -> None:
         self.__add_new_lot_button()
-        self.create_lot_dialog.add_new_multi_lot(check, lot_num)
+        self.create_lot_dialog.add_new_multi_lot(with_plan, lot_num)
 
     @with_logging
     def fill_common_tab(self, lot_num: int = None) -> None:
@@ -199,20 +189,20 @@ class LotListPage(NoticeDraftBasePage):
             self.__lot_common.should_be_visible()
             if lot_num is not None:
                 for i in range(lot_num):
-                    self.START_PRICE = str(int(self.START_PRICE) + i + 1000)
-                    self.LOT_NAME = f"{self.LOT_NAME} {i + 1}"
+                    rq_draft_lot_list_text.START_PRICE = str(int(rq_draft_lot_list_text.START_PRICE) + i + 1000)
+                    rq_draft_lot_list_text.LOT_NAME = f"{rq_draft_lot_list_text.LOT_NAME} {i + 1}"
 
-                    self.__lot_common_lot_name.fill(value=self.LOT_NAME)
-                    self.__lot_common_start_price.fill(value=self.START_PRICE)
-                    self.__lot_common_order_pricing.fill(value=self.ORDER_PRICING)
-                    self.__lot_common_delivery_place.fill(value=self.DELIVERY_PLACE)
-                    self.__lot_common_delivery_address.fill(value=self.DELIVERY_ADDRESS)
+                    self.__lot_common_lot_name.fill(value=rq_draft_lot_list_text.LOT_NAME)
+                    self.__lot_common_start_price.fill(value=rq_draft_lot_list_text.START_PRICE)
+                    self.__lot_common_order_pricing.fill(value=rq_draft_lot_list_text.ORDER_PRICING)
+                    self.__lot_common_delivery_place.fill(value=rq_draft_lot_list_text.DELIVERY_PLACE)
+                    self.__lot_common_delivery_address.fill(value=rq_draft_lot_list_text.DELIVERY_ADDRESS)
             else:
-                self.__lot_common_lot_name.fill(value=self.LOT_NAME)
-                self.__lot_common_start_price.fill(value=self.START_PRICE)
-                self.__lot_common_order_pricing.fill(value=self.ORDER_PRICING)
-                self.__lot_common_delivery_place.fill(value=self.DELIVERY_PLACE)
-                self.__lot_common_delivery_address.fill(value=self.DELIVERY_ADDRESS)
+                self.__lot_common_lot_name.fill(value=rq_draft_lot_list_text.LOT_NAME)
+                self.__lot_common_start_price.fill(value=rq_draft_lot_list_text.START_PRICE)
+                self.__lot_common_order_pricing.fill(value=rq_draft_lot_list_text.ORDER_PRICING)
+                self.__lot_common_delivery_place.fill(value=rq_draft_lot_list_text.DELIVERY_PLACE)
+                self.__lot_common_delivery_address.fill(value=rq_draft_lot_list_text.DELIVERY_ADDRESS)
 
     @with_logging
     def fill_customers_tab(self) -> None:
@@ -230,13 +220,13 @@ class LotListPage(NoticeDraftBasePage):
             self.active_tab_in_tab_body.should_be_visible()
             self.__add_tru_btn.click()
             self.__tru_name_cell.double_click()
-            self.__tru_name_input.fill_with_enter(self.TRU_NAME)
+            self.__tru_name_input.fill_with_enter(rq_draft_lot_list_text.TRU_NAME)
             self.__tru_name_cell_filled.should_be_visible()
             self.__tru_qty_cell.double_click()
-            self.__tru_qty_input.fill_with_enter(self.TRU_QTY)
+            self.__tru_qty_input.fill_with_enter(rq_draft_lot_list_text.TRU_QTY)
             self.__tru_qty_cell_filled.should_be_visible()
             self.__tru_okei_cell.double_click()
-            self.__tru_okei_input.fill(self.TRU_OKEI)
+            self.__tru_okei_input.fill(rq_draft_lot_list_text.TRU_OKEI)
             self.__tru_okei_list_item.click()
             self.__tru_okei_cell_filled.should_be_visible()
             self.__tru_okpd2_input.click()

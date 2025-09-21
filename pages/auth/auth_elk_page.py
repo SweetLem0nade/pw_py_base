@@ -1,6 +1,5 @@
 import glamor as allure
 from playwright.sync_api import Page
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 import settings
 from helpers import helper
@@ -69,16 +68,16 @@ class AuthElkPage(BasePage):
             self.__login_button.click()
             self.page.wait_for_url(settings.BASE_AUTH_ELK_CORP_URL)
             self.page.wait_for_load_state(state="networkidle")
-            for attempt in range(1, 3):
-                try:
-                    with allure.step(f"⏳ Ожидание диалогового окна #{attempt}"):
-                        self.alert_dialog.alert_dialog_title.wait_with_timeout(timeout=3000)
-                        with allure.step(f"⏳ Закрытие диалогового окна #{attempt}"):
-                            self.alert_dialog.wait_alert_dialog_click_close()
-                            self.page.wait_for_load_state(state="networkidle")
-                except PlaywrightTimeoutError:
-                    with allure.step(f"❌ Диалоговое окно #{attempt} не найдено, завершение проверки"):
-                        break
+            # for attempt in range(1, 3):
+            #     try:
+            #         with allure.step(f"⏳ Ожидание диалогового окна #{attempt}"):
+            #             self.alert_dialog.alert_dialog_title.wait_with_timeout(timeout=3000)
+            #             with allure.step(f"⏳ Закрытие диалогового окна #{attempt}"):
+            #                 self.alert_dialog.wait_alert_dialog_click_close()
+            #                 self.page.wait_for_load_state(state="networkidle")
+            #     except PlaywrightTimeoutError:
+            #         with allure.step(f"❌ Диалоговое окно #{attempt} не найдено, завершение проверки"):
+            #             break
 
             actual_title = self.page.title()
             expected_title = settings.BASE_STAND_PAGE_TITLE
