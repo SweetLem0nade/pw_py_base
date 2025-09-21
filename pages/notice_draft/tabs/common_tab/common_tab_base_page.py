@@ -8,6 +8,7 @@ from helpers.loguru_decorator import with_logging
 from page_factory.checkbox import Checkbox
 from page_factory.input import Input
 from page_factory.text import Text
+from pages.base_page.base_page import BasePage
 from pages.locators import Locators
 from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
     NoticeDraftBasePage,
@@ -18,11 +19,13 @@ from pages.notice_draft.tabs.common_tab.text import common_tab_text
 
 # Вкладка "Общая информация"
 class CommonTabPage(NoticeDraftBasePage):
-    def __init__(self, page: Page) -> None:
-        super().__init__(page)
+    def __init__(self, page: Page, base_page: BasePage) -> None:
+        super().__init__(page, base_page)
+        self.base_page = base_page
+
         self.procedure_fill_name = "Auto" + f"{helper.current_datetime_custom()}"
 
-        self.__procedure_name_input = Input(
+        self.procedure_name_input = Input(
             page=page,
             locator=f'//span[text()="{common_tab_text.LABEL_PROCEDURE_NAME}"]/ancestor::label/'
             f'following-sibling::div//textarea[@name="name"]',
@@ -33,23 +36,23 @@ class CommonTabPage(NoticeDraftBasePage):
             locator="",  # будет взят из etp_purchase_method_text_locator
             name="",  # будет взят из etp_purchase_method_text_name
         )
-        self.__no_public_checkbox = Checkbox(
+        self.no_public_checkbox = Checkbox(
             page=page,
             locator=f'{Locators.ACTIVE_CHECKBOX}[@name="noPublic"]',
             name=common_tab_text.LABEL_NO_PUBLIC,
         )
 
     @staticmethod
-    def etp_purchase_method_text_locator(purchase_method):
+    def _etp_purchase_method_text_locator(purchase_method):
         locator = f'//label[.="{common_tab_text.LABEL_PURCHASE_METHOD}"]//following-sibling::div//*[contains(text(),"{purchase_method}")]'
         return locator
 
     @staticmethod
-    def etp_purchase_method_text_name(purchase_method):
+    def _etp_purchase_method_text_name(purchase_method):
         name = f'{common_tab_text.LABEL_PURCHASE_METHOD} "{purchase_method}"'
         return name
 
-    def __check_dates(self, xpath) -> None:
+    def _check_dates(self, xpath) -> None:
         date_create = helper.notice_create_date_current()
         text_data = Text(
             page=self.page,
@@ -60,7 +63,7 @@ class CommonTabPage(NoticeDraftBasePage):
         text_data.name = f"{common_tab_text.LABEL_LAST_UPDATED} {date_create}"
         text_data.should_be_visible_nth(1)
 
-    def __check_suiz(self, xpath) -> None:
+    def _check_suiz(self, xpath) -> None:
         suiz_text = self.page.url[-6:]
         text_data = Text(
             page=self.page,
@@ -73,28 +76,28 @@ class CommonTabPage(NoticeDraftBasePage):
     def check_page_texts_and_dates(self, xpath) -> None:
         with allure.step("Проверка дат и текста"):
             module = common_tab_text
-            self.__check_suiz(xpath=xpath)
-            self.__check_dates(xpath=xpath)
-            self.check_active_box_texts(xpath=xpath, module=module, num_strings=None, all_strings=True)
+            self._check_suiz(xpath=xpath)
+            self._check_dates(xpath=xpath)
+            self.base_page.check_active_box_texts(xpath=xpath, module=module, num_strings=None, all_strings=True)
 
-    def __procedure_title_fill(self) -> None:
-        self.__procedure_name_input.fill(self.procedure_fill_name, validate_value=True)
+    def _procedure_title_fill(self) -> None:
+        self.procedure_name_input.fill(self.procedure_fill_name, validate_value=True)
         settings.PROCEDURE_NAME = self.procedure_fill_name
         logger.info(f"Введено наименование процедуры: {settings.PROCEDURE_NAME}")
 
-    def __no_public_checkbox_switch(self, state: bool) -> None:
+    def _no_public_checkbox_switch(self, state: bool) -> None:
         match state:
             case True:
-                self.__no_public_checkbox.check()
-                self.__no_public_checkbox.is_checked()
+                self.no_public_checkbox.check()
+                self.no_public_checkbox.is_checked()
             case False:
-                self.__no_public_checkbox.uncheck()
-                self.__no_public_checkbox.is_unchecked()
+                self.no_public_checkbox.uncheck()
+                self.no_public_checkbox.is_unchecked()
 
     @with_logging
     def fill_tab(self, no_public_checkbox: bool, check_texts: bool = None) -> None:
         with allure.step(f'Заполнение вкладки "{notice_draft_base_page_text.LOT_TAB_COMMON_INFO}"'):
             if check_texts:
-                self.check_page_texts_and_dates(xpath=self.active_tab_body.locator)
-            self.__procedure_title_fill()
-            self.__no_public_checkbox_switch(no_public_checkbox)
+                self.check_page_texts_and_dates(xpath=self.base_page.active_tab_body.locator)
+            self._procedure_title_fill()
+            self._no_public_checkbox_switch(no_public_checkbox)

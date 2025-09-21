@@ -1,11 +1,9 @@
 from helpers import helper
-from services import ServiceFactory
 
 
 class TestBase:
     """
     Базовый класс для тестов.
-    Сервисы создаются через фабрику.
     """
 
     def setup_method(self):

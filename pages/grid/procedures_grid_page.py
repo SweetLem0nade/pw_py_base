@@ -44,12 +44,12 @@ class ProceduresGridPage(BasePage):
             name="Номер закупки",
         )
 
-    def __fill_search_procedure_input_and_click(self) -> None:
+    def _fill_search_procedure_input_and_click(self) -> None:
         self.search_procedure_input.fill(settings.PROCEDURE_NAME, validate_value=True)
         self.search_procedure_button.click()
 
     @with_logging
-    def __is_procedure_shown_in_grid(self):
+    def _is_procedure_shown_in_grid(self):
         """Проверяет отображение процедуры в гриде с повторением при неудаче."""
         max_attempts = 3
         pause_time_sec = 3
@@ -90,5 +90,5 @@ class ProceduresGridPage(BasePage):
     @with_logging
     def search_procedure_in_grid(self):
         with allure.step("Поиск опубликованной процедуры в гриде закупок"):
-            self.__fill_search_procedure_input_and_click()
-            self.__is_procedure_shown_in_grid()
+            self._fill_search_procedure_input_and_click()
+            self._is_procedure_shown_in_grid()

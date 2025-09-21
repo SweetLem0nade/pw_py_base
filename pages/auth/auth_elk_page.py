@@ -17,33 +17,31 @@ class AuthElkPage(BasePage):
         super().__init__(page)
         self.procedures_page = ProceduresGridPage(page)
 
-        self.__email_input = Input(
+        self.email_input = Input(
             page=page,
             locator='//input[@id="email"]',
             name=auth_elk_page_text.INPUT_PLACEHOLDER_EMAIL,
         )
-        self.__password_input = Input(
+        self.password_input = Input(
             page=page,
             locator='//input[@id="password"]',
             name=auth_elk_page_text.INPUT_PLACEHOLDER_PASSWORD,
         )
-        self.__login_button = Button(
+        self.login_button = Button(
             page=page,
             locator='//button[@id="password-submit-button"]',
             name=auth_elk_page_text.BUTTON_LOGIN,
         )
-        self.__roseltorg_image = Image(
+        self.roseltorg_image = Image(
             page=page,
             locator=f'//img[@alt="{auth_elk_page_text.IMG_ERUZ}"]',
             name=auth_elk_page_text.IMG_ERUZ,
         )
-        self.__eruz_button = Button(
+        self.eruz_button = Button(
             page=page,
             locator=f'//button/p[.="{auth_elk_page_text.BUTTON_ERUZ}"]',
             name=auth_elk_page_text.BUTTON_ERUZ,
         )
-
-    # ЕЛК
 
     @with_logging
     def open_auth_page(self) -> None:
@@ -52,10 +50,10 @@ class AuthElkPage(BasePage):
     def is_auth_page_opened(self) -> None:
         with allure.step(f"Проверка открытия страницы: {auth_elk_page_text.TITLE_AUTH_PAGE}"):
             self.page.wait_for_url(settings.BASE_AUTH_ELK_CORP_URL)
-            self.__roseltorg_image.wait_for()
-            self.__email_input.should_be_visible()
-            self.__password_input.should_be_visible()
-            self.__login_button.should_be_visible()
+            self.roseltorg_image.wait_for()
+            self.email_input.should_be_visible()
+            self.password_input.should_be_visible()
+            self.login_button.should_be_visible()
             assert self.page.title() == f"{auth_elk_page_text.TITLE_AUTH_PAGE}"
 
     @with_logging
@@ -63,9 +61,9 @@ class AuthElkPage(BasePage):
         login = helper.get_user_from_env(user=user, key="login")
         password = helper.get_user_from_env(user=user, key="password")
         with allure.step(f'Авторизация через логин/пароль "{login} / {password}"'):
-            self.__email_input.fill(login)
-            self.__password_input.fill(password)
-            self.__login_button.click()
+            self.email_input.fill(login)
+            self.password_input.fill(password)
+            self.login_button.click()
             self.page.wait_for_url(settings.BASE_AUTH_ELK_CORP_URL)
             self.page.wait_for_load_state(state="networkidle")
             # for attempt in range(1, 3):
@@ -85,7 +83,6 @@ class AuthElkPage(BasePage):
                 f"❌ Заголовок страницы не совпадает. " f"Ожидалось: '{expected_title}', " f"Получено: '{actual_title}'"
             )
 
-    # ЕРУЗ
     @with_logging
     def click_eruz_button(self) -> None:
-        self.__eruz_button.click()
+        self.eruz_button.click()

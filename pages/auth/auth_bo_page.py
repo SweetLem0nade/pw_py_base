@@ -16,17 +16,17 @@ class AuthBackOfficePage(BasePage):
         super().__init__(page)
         self.procedures_page = ProceduresGridPage(page)
 
-        self.__login_bo_input = Input(
+        self.login_bo_input = Input(
             page=page,
             locator='//input[@id="username"]',
             name=auth_page_bo_text.INPUT_PLACEHOLDER_LOGIN,
         )
-        self.__password_bo_input = Input(
+        self.password_bo_input = Input(
             page=page,
             locator='//input[@id="password"]',
             name=auth_page_bo_text.INPUT_PLACEHOLDER_PASSWORD,
         )
-        self.__login_bo_button = Button(
+        self.login_bo_button = Button(
             page=page,
             locator='//button[@type="submit"]',
             name=auth_page_bo_text.BUTTON_LOGIN,
@@ -40,9 +40,9 @@ class AuthBackOfficePage(BasePage):
     def is_auth_bo_page_opened(self) -> None:
         with allure.step(f"Проверка открытия страницы: {auth_page_bo_text.TITLE_AUTH_BO_PAGE}"):
             self.page.wait_for_url(settings.BASE_AUTH_BO_CORP_URL)
-            self.__login_bo_input.should_be_visible()
-            self.__password_bo_input.should_be_visible()
-            self.__login_bo_button.should_be_visible()
+            self.login_bo_input.should_be_visible()
+            self.password_bo_input.should_be_visible()
+            self.login_bo_button.should_be_visible()
             assert self.page.title() == f"{auth_page_bo_text.TITLE_AUTH_BO_PAGE}"
 
     @with_logging
@@ -50,9 +50,9 @@ class AuthBackOfficePage(BasePage):
         login = helper.get_user_from_env(user=user, key="login")
         password = helper.get_user_from_env(user=user, key="password")
         with allure.step(f'Авторизация в Back Office: "{login} / {password}"'):
-            self.__login_bo_input.fill(login)
-            self.__password_bo_input.fill(password)
-            self.__login_bo_button.click()
+            self.login_bo_input.fill(login)
+            self.password_bo_input.fill(password)
+            self.login_bo_button.click()
             self.page.wait_for_url(settings.BASE_AUTH_BO_CORP_URL)
             self.page.wait_for_load_state(state="networkidle")
             # for attempt in range(1, 3):

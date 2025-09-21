@@ -16,30 +16,28 @@ class AuthEruzPage(BasePage):
         super().__init__(page)
         self.procedures_page = ProceduresGridPage(page)
 
-        self.__login_eruz_input = Input(
+        self.login_eruz_input = Input(
             page=page,
             locator='//input[@id="login"]',
             name=auth_eruz_page_text.INPUT_PLACEHOLDER_LOGIN,
         )
-        self.__password_eruz_input = Input(
+        self.password_eruz_input = Input(
             page=page,
             locator='//input[@id="password"]',
             name=auth_eruz_page_text.INPUT_PLACEHOLDER_PASSWORD,
         )
-        self.__login_eruz_button = Button(
+        self.login_eruz_button = Button(
             page=page,
             locator='//button[.=" Войти "]',
             name=auth_eruz_page_text.BUTTON_LOGIN,
         )
 
-    # ERUZ
-
     def is_auth_eruz_page_opened(self) -> None:
         with allure.step(f"Проверка открытия страницы: {auth_eruz_page_text.TITLE_ERUZ_PAGE}"):
             self.page.wait_for_url(settings.BASE_AUTH_ERUZ_CORP_URL)
-            self.__login_eruz_input.should_be_visible()
-            self.__password_eruz_input.should_be_visible()
-            self.__login_eruz_button.should_be_visible()
+            self.login_eruz_input.should_be_visible()
+            self.password_eruz_input.should_be_visible()
+            self.login_eruz_button.should_be_visible()
             assert self.page.title() == f"{auth_eruz_page_text.TITLE_ERUZ_PAGE}"
 
     @with_logging
@@ -47,9 +45,9 @@ class AuthEruzPage(BasePage):
         login = helper.get_user_from_env(user=user, key="login")
         password = helper.get_user_from_env(user=user, key="password")
         with allure.step(f'Авторизация через логин/пароль "{login} / {password}"'):
-            self.__login_eruz_input.fill(login)
-            self.__password_eruz_input.fill(password)
-            self.__login_eruz_button.click()
+            self.login_eruz_input.fill(login)
+            self.password_eruz_input.fill(password)
+            self.login_eruz_button.click()
             self.page.wait_for_url(settings.BASE_CORP_URL)
             self.page.wait_for_load_state(state="networkidle")
             # for attempt in range(1, 3):

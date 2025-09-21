@@ -1,3 +1,5 @@
 BUTTON_FIND = "Найти"
 BUTTON_ADD_CODE = "Добавить выбранный код"
 INPUT_SEARCH_CODE = "Введите значение"
+OKPD2_CODE = "45.20.11.518"
+OKVED2_CODE = "72.10.11"

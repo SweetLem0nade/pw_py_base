@@ -64,17 +64,16 @@ def time_plus_hours(value: int) -> str:
 
 
 def get_user_from_env(user: str, key: str) -> str:
-    """Get user data from environment variables.
+    """
+    Получаем данные юзеров из env
 
     Args:
-        user: The user identifier (e.g., 'CUSTOMER1_TESTOOS' or 'customer1_testoos')
-        key: The data key to retrieve (e.g., 'login', 'password')
-
+        user: Идентификатор пользователя (например, 'CUSTOMER1_TESTOOS' или 'customer1_testoos')
+        key: ключ для получения данных (например, "логин", "пароль").
     Returns:
-        The requested user data as a string
-
+        Данные юзеров в виде строки
     Raises:
-        KeyError: If the user or key is not found in environment variables
+        KeyError: Если юзер или ключ не найден в env
     """
     # Convert to uppercase once to handle both cases
     user_upper = user.upper()
@@ -103,5 +102,5 @@ def get_module_strings(module, num_strings: int | None = None, all_strings: bool
         return [x[1] for x in strings]
     else:
         if num_strings is None:
-            raise ValueError("num_strings must be specified if all_strings is False")
+            raise ValueError("Значение num_strings должно быть указано, если значение all_strings равно False")
         return [x[1] for x in strings[:num_strings]]

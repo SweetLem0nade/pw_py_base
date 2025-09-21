@@ -13,53 +13,53 @@ class SideBarLeft:
         self.page = page
         self.notice_create_dialog = NoticeCreateDialog(page)
 
-        self.__procedures_treelistitem = TreeListItem(
+        self.procedures_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURES}"]',
             name=sidebar_left_text.TREELIST_ITEM_PROCEDURES,
         )
-        self.__procedures_treelist_box = Box(
+        self.procedures_treelist_box = Box(
             page=page,
             locator='//li[@id="ext-treelistitem-1"]/ul[@class="x-treelist-container"]',
             name=sidebar_left_text.TREELIST_ITEM_PROCEDURES,
         )
-        self.__procedure_create_treelistitem = TreeListItem(
+        self.procedure_create_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE}"]',
             name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE,
         )
-        self.__drafts_treelistitem = TreeListItem(
+        self.drafts_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS}"]',
             name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS,
         )
-        self.__procedures_grid_treelistitem = TreeListItem(
+        self.procedures_grid_treelistitem = TreeListItem(
             page=page,
             locator=f'//li[@id="ext-treelistitem-1"]//div[text()="{sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID}"]',
             name=sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID,
         )
 
-    def __tree_procedures_open(self) -> None:
-        self.__procedures_treelistitem.click()
+    def _tree_procedures_open(self) -> None:
+        self.procedures_treelistitem.click()
 
-    def __is_tree_procedures_opened(self) -> None:
-        self.__procedures_treelist_box.wait_for()
-        self.__procedure_create_treelistitem.should_be_visible()
-        self.__drafts_treelistitem.should_be_visible()
-        self.__procedures_grid_treelistitem.should_be_visible()
+    def _is_tree_procedures_opened(self) -> None:
+        self.procedures_treelist_box.wait_for()
+        self.procedure_create_treelistitem.should_be_visible()
+        self.drafts_treelistitem.should_be_visible()
+        self.procedures_grid_treelistitem.should_be_visible()
 
-    def __tree_procedures_select(self, item_type: str) -> None:
+    def _tree_procedures_select(self, item_type: str) -> None:
         match item_type:
             case sidebar_left_text.TREELIST_ITEM_PROCEDURE_CREATE:
-                self.__procedure_create_treelistitem.click()
+                self.procedure_create_treelistitem.click()
             case sidebar_left_text.TREELIST_ITEM_PROCEDURE_DRAFTS:
-                self.__drafts_treelistitem.click()
+                self.drafts_treelistitem.click()
             case sidebar_left_text.TREELIST_ITEM_PROCEDURE_GRID:
-                self.__procedures_grid_treelistitem.click()
+                self.procedures_grid_treelistitem.click()
 
     @with_logging
     def tree_procedures_choose_item(self, item_type: str) -> None:
         with allure.step(f'Выбор пункта "{item_type}" в выпадашке "Закупки" левого сайдбара'):
-            self.__tree_procedures_open()
-            self.__is_tree_procedures_opened()
-            self.__tree_procedures_select(item_type=item_type)
+            self._tree_procedures_open()
+            self._is_tree_procedures_opened()
+            self._tree_procedures_select(item_type=item_type)

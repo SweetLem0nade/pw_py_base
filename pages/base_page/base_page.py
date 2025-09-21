@@ -10,25 +10,27 @@ from page_factory.text import Text
 from pages.locators import Locators
 from pages.page_components.dialog.sign_dialog import SignDialog
 from pages.page_components.dialog.toast_dialog import ToastDialog
+from pages.page_components.dialog.alert_dialog import AlertDialog
+from pages.page_components.navigation.header.header import Header
+from pages.page_components.navigation.sidebar.sidebar_left import SideBarLeft
 
 
 class BasePage:
     def __init__(self, page: Page) -> None:
         self.page = page
 
-        from pages.page_components.navigation.sidebar.sidebar_left import SideBarLeft
+        """Инициализация компонентов при первом вызове ниже"""
+        self._sidebar_left = None
+        self._header = None
+        self._alert_dialog = None
+        self._sign_dialog = None
+        self._toast_dialog = None
 
-        self.sidebar_left = SideBarLeft(page)
-        from pages.page_components.navigation.header.header import Header
-
-        self.header = Header(page)
-        from pages.page_components.dialog.alert_dialog import AlertDialog
-
-        self.alert_dialog = AlertDialog(page)
-        self.sign_dialog = SignDialog(page)
-        self.toast_dialog = ToastDialog(page)
-
-        self.active_progress_bar = Box(page=page, locator=Locators.ACTIVE_PROGRESS_BAR, name="Прогресс бар")
+        self.active_progress_bar = Box(
+            page=page,
+            locator=Locators.ACTIVE_PROGRESS_BAR,
+            name="Прогресс бар"
+        )
         self.active_tab_body = Box(
             page=page,
             locator=Locators.ACTIVE_TAB_EXPANDED_BOX,
@@ -64,6 +66,37 @@ class BasePage:
             locator=f"{Locators.ACTIVE_TOOLBAR_FOOTER_BOX}",
             name="Футер страницы",
         )
+
+    """Ленивая инициализация компонентов"""
+    @property
+    def sidebar_left(self):
+        if self._sidebar_left is None:
+            self._sidebar_left = SideBarLeft(self.page)
+        return self._sidebar_left
+
+    @property
+    def header(self):
+        if self._header is None:
+            self._header = Header(self.page)
+        return self._header
+
+    @property
+    def alert_dialog(self):
+        if self._alert_dialog is None:
+            self._alert_dialog = AlertDialog(self.page)
+        return self._alert_dialog
+
+    @property
+    def sign_dialog(self):
+        if self._sign_dialog is None:
+            self._sign_dialog = SignDialog(self.page)
+        return self._sign_dialog
+
+    @property
+    def toast_dialog(self):
+        if self._toast_dialog is None:
+            self._toast_dialog = ToastDialog(self.page)
+        return self._toast_dialog
 
     @with_logging
     def visit(self, url: str) -> Response | None:

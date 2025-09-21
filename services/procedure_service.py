@@ -3,6 +3,7 @@ from playwright.sync_api import Page
 
 import settings
 from helpers.loguru_decorator import with_logging
+from pages.base_page.base_page import BasePage
 from pages.grid.procedures_grid_page import ProceduresGridPage
 from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
 from pages.notice_draft.tabs.common_tab.common_tab_base_page import CommonTabPage
@@ -17,11 +18,12 @@ from services.sign_service import SignService
 class ProcedureService:
     def __init__(self, page: Page) -> None:
         self.page = page
+        self.base_page = BasePage(page)
         self.procedures_grid_page = ProceduresGridPage(page)
-        self.common_tab_page = CommonTabPage(page)
-        self.stages_tab_page = StagesTabPage(page)
-        self.lot_list_page = LotListPage(page)
-        self.documentation_tab_page = DocumentationTabPage(page)
+        self.common_tab_page = CommonTabPage(page, base_page=self.base_page)
+        self.stages_tab_page = StagesTabPage(page, base_page=self.base_page)
+        self.lot_list_page = LotListPage(page, base_page=self.base_page)
+        self.documentation_tab_page = DocumentationTabPage(page, base_page=self.base_page)
         self.grid_service = GridService(page)
         self.sign_service = SignService(page)
 
@@ -35,9 +37,9 @@ class ProcedureService:
                 etp_purchase_method=etp_purchase_method, eis_purchase_method=eis_purchase_method
             )
             self.common_tab_page.etp_purchase_method_text.locator = (
-                self.common_tab_page.etp_purchase_method_text_locator(purchase_method=etp_purchase_method)
+                self.common_tab_page._etp_purchase_method_text_locator(purchase_method=etp_purchase_method)
             )
-            self.common_tab_page.etp_purchase_method_text.name = self.common_tab_page.etp_purchase_method_text_name(
+            self.common_tab_page.etp_purchase_method_text.name = self.common_tab_page._etp_purchase_method_text_name(
                 purchase_method=etp_purchase_method
             )
             with allure.step(f'В черновике закупки отображается "Способ закупки ЭТП": {etp_purchase_method}'):
@@ -58,7 +60,7 @@ class ProcedureService:
     @with_logging
     def click_publish_click_yes(self) -> None:
         self.documentation_tab_page.footer_button(button_type=notice_draft_base_page_text.FOOTER_PUBLISH_BTN)
-        self.documentation_tab_page.alert_dialog.wait_alert_dialog2_click_yes()
+        self.base_page.alert_dialog.wait_alert_dialog2_click_yes()
 
     @with_logging
     @allure.step("Создание закупки")
