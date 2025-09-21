@@ -1,17 +1,17 @@
 import inspect
-import json
 import os
-from _datetime import datetime, timedelta
-from typing import List, Optional
 
 import pytz as pytz
+from _datetime import datetime, timedelta
 
 
+# формат - ddmmyyhhmmss + 4 цифры из миллисекунд
 def current_datetime_custom() -> str:
     timezone = pytz.timezone(zone="Europe/Moscow")
     now = datetime.now(timezone)
-    date_time_str = now.strftime("%Y%m%d%H%M%S%f")
-    return date_time_str
+    full_str = now.strftime("%d%m%y%H%M%S%f")
+    result = full_str[:-2]
+    return result
 
 
 def notice_create_date_current() -> str:
@@ -28,7 +28,6 @@ def get_datetime(
     include_date: bool = True,
     include_time: bool = True,
 ) -> str:  # [minutes, hours, days, weeks]
-
     try:
         if tz:
             timezone = pytz.timezone(tz)
@@ -64,13 +63,6 @@ def time_plus_hours(value: int) -> str:
     return get_datetime(delta_type="hours", value=value, include_date=False, include_time=True)
 
 
-def load_config(project_path: str, file: str) -> dict:
-    """request.session.fspath.strpath - path to project root"""
-    config_file = os.path.join(project_path, file)
-    with open(config_file) as cfg:
-        return json.loads(cfg.read())
-
-
 def get_user_from_env(user: str, key: str) -> str:
     """Get user data from environment variables.
 
@@ -103,7 +95,7 @@ def get_user_from_env(user: str, key: str) -> str:
     return value
 
 
-def get_module_strings(module, num_strings: Optional[int] = None, all_strings: bool = False) -> List[str]:
+def get_module_strings(module, num_strings: int | None = None, all_strings: bool = False) -> list[str]:
     strings = [(name, obj) for name, obj in inspect.getmembers(module) if isinstance(obj, str) and name.isupper()]
     source_lines = inspect.getsourcelines(module)[0]
     strings.sort(key=lambda x: next(i for i, line in enumerate(source_lines) if line.strip().startswith(x[0])))

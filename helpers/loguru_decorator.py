@@ -1,7 +1,8 @@
 import functools
 import sys
+from collections.abc import Callable
 from time import perf_counter
-from typing import Callable, ParamSpec, TypeVar
+from typing import ParamSpec, TypeVar
 
 from loguru import logger
 

@@ -1,13 +1,13 @@
 from playwright.sync_api import Page
 
-from pages.page_components.navigation.header.text import header_text
-from pages.page_components.navigation.sidebar.sidebar_right import SideBarRight
 from page_factory.button import Button
 from page_factory.input import Input
 from page_factory.list_box import ListBox
 from page_factory.list_item import ListItem
 from page_factory.title import Title
 from pages.locators import Locators
+from pages.page_components.navigation.header.text import header_text
+from pages.page_components.navigation.sidebar.sidebar_right import SideBarRight
 
 
 class Header:

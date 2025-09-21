@@ -1,13 +1,13 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from pages.page_components.dialog.text import create_lot_dialog_text
 from page_factory.button import Button
 from page_factory.checkbox import Checkbox
 from page_factory.gridcell import Gridcell
 from pages.base_page.base_page import BasePage
 from pages.locators import Locators
 from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
+from pages.page_components.dialog.text import create_lot_dialog_text
 
 
 class CreateLotDialog(BasePage):
@@ -57,6 +57,6 @@ class CreateLotDialog(BasePage):
             self.__add_lot_from_dialog(lot_num=None)
 
     def add_new_multi_lot(self, with_plan: bool, lot_num: int) -> None:
-        with allure.step(f"Добавление лота №{lot_num+1}"):
+        with allure.step(f"Добавление лота №{lot_num + 1}"):
             self.__with_plan_checkbox_switch(with_plan)
             self.__add_lot_from_dialog(lot_num)

@@ -1,7 +1,6 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from pages.page_components.dialog.text import notice_create_dialog_text
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.list_item import ListItem
@@ -10,6 +9,7 @@ from page_factory.radio import Radio
 from page_factory.title import Title
 from pages.base_page.text import purchase_methods_text, purchase_type_text
 from pages.locators import Locators
+from pages.page_components.dialog.text import notice_create_dialog_text
 
 
 class NoticeCreateDialog:

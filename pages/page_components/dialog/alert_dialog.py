@@ -2,11 +2,11 @@ import glamor as allure
 from loguru import logger
 from playwright.sync_api import Page
 
-from pages.page_components.dialog.text import alert_dialog_text
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.title import Title
 from pages.locators import Locators
+from pages.page_components.dialog.text import alert_dialog_text
 
 
 class AlertDialog:

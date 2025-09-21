@@ -33,8 +33,7 @@ class StagesTabPage(NoticeDraftBasePage):
         )
         self.__app_start_date_cell = Input(
             page=page,
-            locator=f'(//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_START}"]'
-            f"/../following-sibling::td/div)[1]",
+            locator=f'(//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_START}"]/../following-sibling::td/div)[1]',
             name=rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_START,
         )
         self.__app_start_date_input = Input(
@@ -93,14 +92,12 @@ class StagesTabPage(NoticeDraftBasePage):
         )
         self.__app_end_time_cell = Input(
             page=page,
-            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END}"]'
-            f'/../following-sibling::td/div[.="чч:мм"]',
+            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END}"]/../following-sibling::td/div[.="чч:мм"]',
             name=rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END,
         )
         self.__app_end_time_input = Input(
             page=page,
-            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END}"]'
-            f"/../following-sibling::td//input",
+            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END}"]/../following-sibling::td//input',
             name=rq_draft_stage_dates_text.GRIDCELL_STAGE_APP_END,
         )
         self.__envelopes_time_optional_cell = Input(
@@ -129,8 +126,7 @@ class StagesTabPage(NoticeDraftBasePage):
         )
         self.__total_time_cell = Input(
             page=page,
-            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_TOTAL}"]'
-            f'/../following-sibling::td/div[.="чч:мм"]',
+            locator=f'//div[.="{rq_draft_stage_dates_text.GRIDCELL_STAGE_TOTAL}"]/../following-sibling::td/div[.="чч:мм"]',
             name=rq_draft_stage_dates_text.GRIDCELL_STAGE_TOTAL,
         )
         self.__total_time_input = Input(

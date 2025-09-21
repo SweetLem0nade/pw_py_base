@@ -8,7 +8,6 @@ from tests.base_test import TestBase
 
 @allure.epic("UI - Авторизация")
 class TestAuthTypesCheck(TestBase):
-
     @allure.feature("Проверка авторизации через логин и пароль")
     @allure.story("2 пользователя: заказчик и поставщик")
     @allure.severity("BLOCKER")  # BLOCKER, CRITICAL, NORMAL, MINOR, TRIVIAL
@@ -25,7 +24,7 @@ class TestAuthTypesCheck(TestBase):
         )
         self.auth_elk_page.open_auth_page()
         self.auth_elk_page.auth_by_login_password(user=user)
-        self.procedures_page.header.sidebar_right.logout()
+        self.procedures_grid_page.header.sidebar_right.logout()
         self.auth_elk_page.is_auth_page_opened()
 
     @allure.feature("Проверка авторизации через админку (Back office)")
@@ -43,8 +42,8 @@ class TestAuthTypesCheck(TestBase):
             "Выход из секции через кнопку выхода"
         )
         self.auth_bo_page.open_bo_auth_page()
-        self.auth_bo_page.auth_by_back_office(user=user)
-        self.procedures_page.header.sidebar_right.logout()
+        self.auth_bo_page.auth_by_bo(user=user)
+        self.procedures_grid_page.header.sidebar_right.logout()
         self.auth_bo_page.is_auth_bo_page_opened()
 
     @allure.feature("Проверка авторизации через ЕРУЗ")
@@ -65,7 +64,7 @@ class TestAuthTypesCheck(TestBase):
         self.auth_elk_page.is_auth_page_opened()
         self.auth_elk_page.click_eruz_button()
         self.auth_eruz_page.auth_by_eruz(user=user)
-        self.procedures_page.header.sidebar_right.logout()
+        self.procedures_grid_page.header.sidebar_right.logout()
         self.auth_elk_page.is_auth_page_opened()
 
 

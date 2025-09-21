@@ -14,7 +14,7 @@ from pages.grid.text import procedures_grid_text
 from pages.locators import Locators
 
 
-class ProceduresPage(BasePage):
+class ProceduresGridPage(BasePage):
     def __init__(self, page: Page) -> None:
         super().__init__(page)
 
@@ -68,7 +68,7 @@ class ProceduresPage(BasePage):
             except TimeoutError:
                 if attempt < max_attempts:
                     logger.warning(f"⏰ Таймаут в попытке {attempt}. Кликаю кнопку 'Найти' ...")
-                    logger.info(f"👆 Кликаю кнопку 'Найти' ...")
+                    logger.info("👆 Кликаю кнопку 'Найти' ...")
                     self.search_procedure_button.click()
                     logger.info(f"⏳ Ожидание 3 секунды перед повторной попыткой {attempt + 1}...")
                     time.sleep(pause_time_sec)
@@ -78,7 +78,7 @@ class ProceduresPage(BasePage):
             except Exception as e:
                 if attempt < max_attempts:
                     logger.warning(f"⚠️ Ошибка в попытке {attempt}: {e}")
-                    logger.info(f"👆 Кликаю кнопку 'Найти' ...")
+                    logger.info("👆 Кликаю кнопку 'Найти' ...")
                     self.search_procedure_button.click()
                     logger.info(f"⏳ Ожидание 3 секунды перед повторной попыткой {attempt + 1}...")
                     time.sleep(pause_time_sec)

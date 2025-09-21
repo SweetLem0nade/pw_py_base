@@ -7,9 +7,11 @@ __pycache__/
 .idea/
 .pytest_cache/
 venv/
+.venv/
 
 # Reporting
 !/tests/.reports/
+.reports/
 
 # Logs
 *.log

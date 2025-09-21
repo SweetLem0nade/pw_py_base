@@ -1,3 +1,30 @@
+[tool.pytest.ini_options]
+encoding = "utf-8"
+pythonpath = "."
+addopts = [
+    "--verbose",
+    "--color=yes",
+    "--alluredir=../../../.reports/allure-report/"
+]
+markers = [
+    "smoke: smoke test",
+    "regression: regression test",
+    "sprint: sprint test",
+    "api: API tests"
+]
+
+# [ Live logging to terminal ]
+log_cli = 0 # Loguru
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s | [%(levelname)8s] | %(message)s"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+
+[tool.isort]
+profile = "black"
+line_length = 120
+multi_line_output = 3
+known_first_party = ["data", "fixtures", "helpers", "page_factory", "pages"]
+
 [tool.black]
 line-length = 120
 target-version = ['py311']

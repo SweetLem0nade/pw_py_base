@@ -20,7 +20,7 @@ from pages.notice_draft.tabs.common_tab.text import common_tab_text
 class CommonTabPage(NoticeDraftBasePage):
     def __init__(self, page: Page) -> None:
         super().__init__(page)
-        self.procedure_fill_name = "TEST" + f"{helper.current_datetime_custom()}"
+        self.procedure_fill_name = "Auto" + f"{helper.current_datetime_custom()}"
 
         self.__procedure_name_input = Input(
             page=page,
@@ -41,9 +41,7 @@ class CommonTabPage(NoticeDraftBasePage):
 
     @staticmethod
     def etp_purchase_method_text_locator(purchase_method):
-        locator = '//label[.="{label}"]//following-sibling::div//*[contains(text(),"{method}")]'.format(
-            label=common_tab_text.LABEL_PURCHASE_METHOD, method=purchase_method
-        )
+        locator = f'//label[.="{common_tab_text.LABEL_PURCHASE_METHOD}"]//following-sibling::div//*[contains(text(),"{purchase_method}")]'
         return locator
 
     @staticmethod
@@ -73,7 +71,7 @@ class CommonTabPage(NoticeDraftBasePage):
 
     @with_logging
     def check_page_texts_and_dates(self, xpath) -> None:
-        with allure.step(f"Проверка дат и текста"):
+        with allure.step("Проверка дат и текста"):
             module = common_tab_text
             self.__check_suiz(xpath=xpath)
             self.__check_dates(xpath=xpath)

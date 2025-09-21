@@ -7,15 +7,15 @@ from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.input import Input
-from pages.auth.auth_bo.text import auth_page_bo_text
+from pages.auth.text import auth_page_bo_text
 from pages.base_page.base_page import BasePage
-from pages.grid.procedures_grid import ProceduresPage
+from pages.grid.procedures_grid_page import ProceduresGridPage
 
 
 class AuthBackOfficePage(BasePage):
     def __init__(self, page: Page) -> None:
         super().__init__(page)
-        self.procedures_page = ProceduresPage(page)
+        self.procedures_page = ProceduresGridPage(page)
 
         self.__login_bo_input = Input(
             page=page,
@@ -47,27 +47,28 @@ class AuthBackOfficePage(BasePage):
             assert self.page.title() == f"{auth_page_bo_text.TITLE_AUTH_BO_PAGE}"
 
     @with_logging
-    def auth_by_back_office(self, user: str) -> None:
+    def auth_by_bo(self, user: str) -> None:
         login = helper.get_user_from_env(user=user, key="login")
         password = helper.get_user_from_env(user=user, key="password")
         with allure.step(f'Авторизация в Back Office: "{login} / {password}"'):
-            self.is_auth_bo_page_opened()
             self.__login_bo_input.fill(login)
             self.__password_bo_input.fill(password)
             self.__login_bo_button.click()
             self.page.wait_for_url(settings.BASE_AUTH_BO_CORP_URL)
             self.page.wait_for_load_state(state="networkidle")
-            for i in range(2):
+            for attempt in range(1, 3):
                 try:
-                    with allure.step(f"Проверка появления диалогового окна {i + 1} после авторизации "):
-                        self.alert_dialog.alert_dialog_title.wait_with_timeout(timeout=3000)
-                        with allure.step(f"Диалоговое окно {i + 1} найдено, закрытие"):
+                    with allure.step(f"⏳ Ожидание диалогового окна #{attempt}"):
+                        self.alert_dialog.alert_dialog_title.wait_with_timeout(timeout=2000)
+                        with allure.step(f"⏳ Закрытие диалогового окна #{attempt}"):
                             self.alert_dialog.wait_alert_dialog_click_close()
                             self.page.wait_for_load_state(state="networkidle")
                 except PlaywrightTimeoutError:
-                    with allure.step(f"Диалоговое окно {i + 1} не найдено, выход из цикла"):
+                    with allure.step(f"❌ Диалоговое окно #{attempt} не найдено, завершение проверки"):
                         break
 
-            assert (
-                self.page.title() == settings.BASE_STAND_PAGE_TITLE
-            ), f"Ожидаемый текст: '{settings.BASE_STAND_PAGE_TITLE}', Фактический текст :'{self.page.title()}'"
+            actual_title = self.page.title()
+            expected_title = settings.BASE_STAND_PAGE_TITLE
+            assert actual_title == expected_title, (
+                f"❌ Заголовок страницы не совпадает. " f"Ожидалось: '{expected_title}', " f"Получено: '{actual_title}'"
+            )

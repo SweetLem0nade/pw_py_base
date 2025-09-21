@@ -3,13 +3,13 @@ from playwright.sync_api import Page
 from requests import Response
 
 import settings
-from pages.page_components.dialog.sign_dialog import SignDialog
-from pages.page_components.dialog.toast_dialog import ToastDialog
 from helpers.helper import get_module_strings
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
 from page_factory.text import Text
 from pages.locators import Locators
+from pages.page_components.dialog.sign_dialog import SignDialog
+from pages.page_components.dialog.toast_dialog import ToastDialog
 
 
 class BasePage:

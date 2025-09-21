@@ -1,12 +1,12 @@
 import glamor as allure
 from playwright.sync_api import Page
 
-from pages.page_components.dialog.text import okpd2_okved2_dialog_text
 from page_factory.button import Button
 from page_factory.gridcell import Gridcell
 from page_factory.input import Input
 from pages.base_page.base_page import BasePage
 from pages.locators import Locators
+from pages.page_components.dialog.text import okpd2_okved2_dialog_text
 
 
 class Okpd2Okved2Dialog(BasePage):

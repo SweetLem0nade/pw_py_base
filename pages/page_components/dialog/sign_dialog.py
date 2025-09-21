@@ -2,13 +2,13 @@ import allure
 from playwright.sync_api import Page
 
 import settings
-from pages.page_components.dialog.text import sign_dialog_text
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.gridcell import Gridcell
 from page_factory.radio import Radio
 from page_factory.title import Title
 from pages.locators import Locators
+from pages.page_components.dialog.text import sign_dialog_text
 
 
 class SignDialog:

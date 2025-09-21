@@ -4,13 +4,13 @@ import shutil
 import glamor as allure
 import pytest
 from from_root import from_root
-from playwright.sync_api import sync_playwright, Page
+from playwright.sync_api import Page, sync_playwright
 
 import settings
-from pages.auth.auth_bo.auth_bo_page import AuthBackOfficePage
-from pages.auth.auth_elk.auth_elk_page import AuthElkPage
-from pages.auth.auth_eruz.auth_eruz_page import AuthEruzPage
-from pages.grid.procedures_grid import ProceduresPage
+from pages.auth.auth_bo_page import AuthBackOfficePage
+from pages.auth.auth_elk_page import AuthElkPage
+from pages.auth.auth_eruz_page import AuthEruzPage
+from pages.grid.procedures_grid_page import ProceduresGridPage
 from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
     NoticeDraftBasePage,
 )
@@ -20,6 +20,10 @@ from pages.notice_draft.tabs.documentation_tab.documentation_tab_page import (
 )
 from pages.notice_draft.tabs.lot_list_tab.rq.lot_list_page import LotListPage
 from pages.notice_draft.tabs.stage_dates_tab.rq.stages_tab_page import StagesTabPage
+from services.auth_service import AuthService
+from services.grid_service import GridService
+from services.procedure_service import ProcedureService
+from services.sign_service import SignService
 
 
 @pytest.fixture(scope="session")
@@ -148,8 +152,8 @@ def notice_draft_page(get_browser_page: Page) -> NoticeDraftBasePage:
 )
 @allure.title.teardown("Удаление фикстуры procedures_page", hidden=True)
 @pytest.fixture(scope="function")
-def procedures_page(get_browser_page: Page) -> ProceduresPage:
-    return ProceduresPage(get_browser_page)
+def procedures_page(get_browser_page: Page) -> ProceduresGridPage:
+    return ProceduresGridPage(get_browser_page)
 
 
 @allure.title.setup(
@@ -192,7 +196,26 @@ def documentation_tab_page(get_browser_page: Page) -> DocumentationTabPage:
     return DocumentationTabPage(get_browser_page)
 
 
-#
+@pytest.fixture
+def auth_service(get_browser_page: Page) -> AuthService:
+    return AuthService(get_browser_page)
+
+
+@pytest.fixture
+def grid_service(get_browser_page: Page) -> GridService:
+    return GridService(get_browser_page)
+
+
+@pytest.fixture
+def procedure_service(get_browser_page: Page) -> ProcedureService:
+    return ProcedureService(get_browser_page)
+
+
+@pytest.fixture
+def sign_service(get_browser_page: Page) -> SignService:
+    return SignService(get_browser_page)
+
+
 @pytest.fixture(autouse=True)
 def inject_pages_to_class(
     request,
@@ -205,10 +228,12 @@ def inject_pages_to_class(
     stages_tab_page,
     lot_list_page,
     documentation_tab_page,
+    auth_service,
+    grid_service,
+    sign_service,
+    procedure_service,
 ):
-    """
-    автоматическая фикстура для передачи страниц под управлением playwright в тестовые классы
-    """
+    """автоматическая фикстура для передачи страниц под управлением playwright в тестовые классы"""
     cls = getattr(request.node, "cls", None)
     if cls is not None:
         cls.auth_elk_page = auth_elk_page
@@ -220,5 +245,9 @@ def inject_pages_to_class(
         cls.stages_tab_page = stages_tab_page
         cls.lot_list_page = lot_list_page
         cls.documentation_tab_page = documentation_tab_page
+        cls.auth_service = auth_service
+        cls.grid_service = grid_service
+        cls.sign_service = sign_service
+        cls.procedure_service = procedure_service
 
     yield

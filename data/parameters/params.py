@@ -32,7 +32,7 @@ def _create_auth_params(users: list[str]) -> Params:
         argnames="user",
         argvalues=users,
         ids=[
-            f"User: {get_user_from_env(user=user, key='login')} / " f"{get_user_from_env(user=user, key='password')}"
+            f"User: {get_user_from_env(user=user, key='login')} / {get_user_from_env(user=user, key='password')}"
             for user in users
         ],
     )

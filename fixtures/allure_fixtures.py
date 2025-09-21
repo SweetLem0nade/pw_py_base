@@ -1,8 +1,8 @@
 import importlib.metadata
 import platform
+from collections.abc import Callable
 from os import path
-from typing import Any, Optional
-from typing import Callable
+from typing import Any
 
 import glamor as allure
 import pytest
@@ -45,7 +45,7 @@ def attach_screenshot_and_trace(get_browser_page, request):
 @pytest.fixture(scope="session", autouse=True)
 @allure.title.setup("Инициализация метода для добавления environment.properties в Allure report")
 @allure.title.teardown("Добавление environment.properties в Allure report")
-def add_allure_environment_property(request: SubRequest) -> Optional[Callable]:
+def add_allure_environment_property(request: SubRequest) -> Callable | None:
     """function to add data for allure report in environment.properties"""
     environment_properties = dict()
 

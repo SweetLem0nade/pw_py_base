@@ -2,7 +2,6 @@ import os
 
 import settings
 
-# передача фикстур
 pytest_plugins = [
     "fixtures.page_fixtures",
     "fixtures.allure_fixtures",
@@ -19,7 +18,7 @@ def pytest_addoption(parser) -> None:
         help="Choose platform stand: corp or irao, develop or master",
     )
     parser.addoption("--users", action="store", default=None)
-    parser.addoption("--browser", action="store", default=None)
+    # parser.addoption("--browser", action="store", default=None) # встроено в pytest-playwright
     parser.addoption("--headless", action="store", default=None)
     parser.addoption("--timeout", action="store", default=None)
 
@@ -43,7 +42,7 @@ def pytest_configure(config) -> None:
     settings.TIMEOUT = config.getoption("timeout") or settings.TIMEOUT
 
     # Вывод конфигурации в консоль
-    print(f"\n========================== Test Configuration =================================")
+    print("\n========================== Test Configuration =================================")
     print(f"Stand URL: {settings.BASE_CORP_URL}")
     print(f"ELK URL: {settings.BASE_AUTH_ELK_CORP_URL}")
     print(f"Back Office URL: {settings.BASE_AUTH_BO_CORP_URL}")

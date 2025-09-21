@@ -1,10 +1,11 @@
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 from from_root import from_root
 
 # Load environment variables from .env file if it exists
-env_path = Path(".") / ".env"
+env_path = Path(".env")
 if env_path.is_file():
     load_dotenv(dotenv_path=env_path)
 
@@ -28,7 +29,7 @@ BROWSER_ARGS = os.getenv(
         f"--load-extension={CRYPTOPRO_EXTENTION_PATH}",
         "--enable-extensions",
         "--disable-background-networking",
-        "--disable-component-extensions-with-background-pages" "--extensions-on-chrome-urls",
+        "--disable-component-extensions-with-background-pages--extensions-on-chrome-urls",
         "--show-component-extension-options",
         "--enable-extension-activity-logging",
         "--silent-debugger-extension-api",

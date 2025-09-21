@@ -1,8 +1,6 @@
 import allure
 from playwright.sync_api import Page
 
-from pages.page_components.dialog.create_lot_dialog import CreateLotDialog
-from pages.page_components.dialog.okpd2_okved2_dialog import Okpd2Okved2Dialog
 from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
@@ -17,6 +15,8 @@ from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
 )
 from pages.notice_draft.notice_draft_base_page.text import notice_draft_base_page_text
 from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
+from pages.page_components.dialog.create_lot_dialog import CreateLotDialog
+from pages.page_components.dialog.okpd2_okved2_dialog import Okpd2Okved2Dialog
 
 
 # Вкладка "Список лотов"
