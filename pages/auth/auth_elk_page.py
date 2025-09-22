@@ -2,7 +2,6 @@ import glamor as allure
 from playwright.sync_api import Page
 
 import settings
-from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.image import Image
@@ -57,9 +56,9 @@ class AuthElkPage(BasePage):
             assert self.page.title() == f"{auth_elk_page_text.TITLE_AUTH_PAGE}"
 
     @with_logging
-    def auth_by_login_password(self, user: str) -> None:
-        login = helper.get_user_from_env(user=user, key="login")
-        password = helper.get_user_from_env(user=user, key="password")
+    def auth_by_login_password(self, user) -> None:
+        login = user.login
+        password = user.password
         with allure.step(f'Авторизация через логин/пароль "{login} / {password}"'):
             self.email_input.fill(login)
             self.password_input.fill(password)

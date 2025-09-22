@@ -60,12 +60,12 @@ ALLURE_ENV_FILE_DIR = os.getenv(
 TRACE_FILE_DIR = os.getenv("TRACE_FILE_DIR", from_root(".reports", "trace.zip").__str__())
 
 # URLs
-DEVELOP_CORP_URL = "https://platform223-develop-corp-corp.roseltorg.tech/#procedures/all"
-MASTER_CORP_URL = "https://platform223-master-corp.roseltorg.tech/#procedures/all"
+DEVELOP_CORP_URL = "https://platform223-develop-corp-corp.roseltorg.tech/#procedures"
+MASTER_CORP_URL = "https://platform223-master-corp.roseltorg.tech/#procedures"
 DEVELOP_AUTH_BY_BO_TO_CORP_URL = "https://platform223-develop-corp-corp.roseltorg.tech/#auth/bo"
 MASTER_AUTH_BY_BO_TO_CORP_URL = "https://platform223-master-corp.roseltorg.tech/#auth/bo"
-DEVELOP_AUTH_BY_ELK_TO_CORP_URL = "https://client-cabinet-elk-dev.roseltorg.tech/oauth?response_type=redirect&redirect_uri=https%3A%2F%2Fplatform223-develop-corp-corp.roseltorg.tech%2F%23procedures%2Fall&login_types=esia,password,signature"
-MASTER_AUTH_BY_ELK_TO_CORP_URL = "https://client-cabinet-elk-master.roseltorg.tech/oauth?response_type=redirect&redirect_uri=https%3A%2F%2Fplatform223-master-corp.roseltorg.tech%2F%23procedures%2Fall&login_types=esia,password,signature"
+DEVELOP_AUTH_BY_ELK_TO_CORP_URL = "https://client-cabinet-elk-dev.roseltorg.tech/oauth?response_type=redirect&redirect_uri=https%3A%2F%2Fplatform223-develop-corp-corp.roseltorg.tech%2F%23procedures&login_types=esia,password,signature"
+MASTER_AUTH_BY_ELK_TO_CORP_URL = "https://client-cabinet-elk-master.roseltorg.tech/oauth?response_type=redirect&redirect_uri=https%3A%2F%2Fplatform223-master-corp.roseltorg.tech%2F%23procedures&login_types=esia,password,signature"
 
 BASE_CORP_URL = os.getenv("BASE_CORP_URL", MASTER_CORP_URL)
 BASE_AUTH_ELK_CORP_URL = os.getenv("BASE_AUTH_ELK_CORP_URL", MASTER_AUTH_BY_ELK_TO_CORP_URL)

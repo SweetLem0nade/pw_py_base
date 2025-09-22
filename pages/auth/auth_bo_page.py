@@ -2,7 +2,6 @@ import glamor as allure
 from playwright.sync_api import Page
 
 import settings
-from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.input import Input
@@ -46,9 +45,9 @@ class AuthBackOfficePage(BasePage):
             assert self.page.title() == f"{auth_page_bo_text.TITLE_AUTH_BO_PAGE}"
 
     @with_logging
-    def auth_by_bo(self, user: str) -> None:
-        login = helper.get_user_from_env(user=user, key="login")
-        password = helper.get_user_from_env(user=user, key="password")
+    def auth_by_bo(self, user) -> None:
+        login = user.login
+        password = user.password
         with allure.step(f'Авторизация в Back Office: "{login} / {password}"'):
             self.login_bo_input.fill(login)
             self.password_bo_input.fill(password)

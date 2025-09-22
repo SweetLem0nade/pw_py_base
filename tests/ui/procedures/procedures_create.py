@@ -1,19 +1,17 @@
 import glamor as allure
 import pytest
 
-from data.parameters import params
+from data.parameters.params import PURCHASE_CORP_PARAMS
 from helpers.loguru_decorator import with_logging
 from pages.base_page.text import purchase_methods_text
-from pages.notice_draft.tabs.lot_list_tab.rq.text import rq_draft_lot_list_text
 from services.auth_service import AuthService
 from services.procedure_service import ProcedureService
-from tests.base_test import TestBase
 
 customer = "CUSTOMER1_TESTOOS"
 
 
 @allure.epic("UI - Создание процедур")
-class TestProceduresCreate(TestBase):
+class TestProceduresCreate:
 
     @allure.feature("Публикация всех 223 одноэтапных процедур")
     @allure.story("Создание процедур без ЕИС")
@@ -26,24 +24,22 @@ class TestProceduresCreate(TestBase):
     )
     @allure.severity("BLOCKER")
     @with_logging
-    @pytest.mark.parametrize(**params.all_corp_etp_purchase_methods)
+    @pytest.mark.parametrize(*PURCHASE_CORP_PARAMS)
     @pytest.mark.smoke
-    def test01_publish_all_223_1stage_procedures(
-        self,
-        service_factory,
-        etp_purchase_method: str,
-    ):
+    def test01_publish_all_223_1stage_procedures(self, service_factory, etp_corp_purchase_method):
+        from data.parameters.config import CUSTOMER1
+
         auth_service = service_factory.create(AuthService)
         procedure_service = service_factory.create(ProcedureService)
-        auth_service.auth_by_elk(user=customer)
+        auth_service.auth_by_elk(user=CUSTOMER1)
         procedure_service.create_procedure223(
-            etp_purchase_method=etp_purchase_method,
+            etp_purchase_method=etp_corp_purchase_method.value,
             eis_purchase_method=purchase_methods_text.WITHOUT_EIS,
-            customer=rq_draft_lot_list_text.LOT_CUSTOMER,
+            customer=CUSTOMER1,
             is_sign_match_user=False,
             is_m4d=False,
         )
-        auth_service.logout_by_link()
+        auth_service.logout_by_sidebar()
 
 
 # @allure.feature('Создание процедуры и валидация содержимого вкладок')

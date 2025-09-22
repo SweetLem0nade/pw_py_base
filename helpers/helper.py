@@ -1,5 +1,4 @@
 import inspect
-import os
 
 import pytz as pytz
 from _datetime import datetime, timedelta
@@ -61,37 +60,6 @@ def time_plus_minutes(value: int) -> str:
 
 def time_plus_hours(value: int) -> str:
     return get_datetime(delta_type="hours", value=value, include_date=False, include_time=True)
-
-
-def get_user_from_env(user: str, key: str) -> str:
-    """
-    Получаем данные юзеров из env
-
-    Args:
-        user: Идентификатор пользователя (например, 'CUSTOMER1_TESTOOS' или 'customer1_testoos')
-        key: ключ для получения данных (например, "логин", "пароль").
-    Returns:
-        Данные юзеров в виде строки
-    Raises:
-        KeyError: Если юзер или ключ не найден в env
-    """
-    # Convert to uppercase once to handle both cases
-    user_upper = user.upper()
-    key_upper = key.upper()
-
-    # Try to get the value from environment variables
-    value = os.environ.get(f"{user_upper}_{key_upper}")
-
-    if value is None:
-        # Try alternative format (for backward compatibility)
-        value = os.environ.get(f"{user_upper}_{key_upper}")
-
-    if value is None:
-        raise KeyError(
-            f"User '{user_upper}' with key '{key_upper}' not found in environment variables. "
-            f"Make sure you have a .env file with the required credentials."
-        )
-    return value
 
 
 def get_module_strings(module, num_strings: int | None = None, all_strings: bool = False) -> list[str]:

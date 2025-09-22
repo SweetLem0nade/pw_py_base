@@ -2,7 +2,6 @@ import glamor as allure
 from playwright.sync_api import Page
 
 import settings
-from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.input import Input
@@ -41,9 +40,9 @@ class AuthEruzPage(BasePage):
             assert self.page.title() == f"{auth_eruz_page_text.TITLE_ERUZ_PAGE}"
 
     @with_logging
-    def auth_by_eruz(self, user: str) -> None:
-        login = helper.get_user_from_env(user=user, key="login")
-        password = helper.get_user_from_env(user=user, key="password")
+    def auth_by_eruz(self, user) -> None:
+        login = user.login
+        password = user.password
         with allure.step(f'Авторизация через логин/пароль "{login} / {password}"'):
             self.login_eruz_input.fill(login)
             self.password_eruz_input.fill(password)

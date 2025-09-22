@@ -1,7 +1,7 @@
 import allure
 from playwright.sync_api import Page
 
-from helpers import helper
+from data.parameters.config import DEFAULT_LOT_CUSTOMER
 from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
 from page_factory.button import Button
@@ -100,7 +100,7 @@ class LotListPage(NoticeDraftBasePage):
         )
         self.add_customer = ListItem(
             page=page,
-            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{helper.get_user_from_env(user=rq_draft_lot_list_text.LOT_CUSTOMER, key="short_name")}"]',
+            locator=f'{Locators.ACTIVE_LISTBOX}//*[.="{DEFAULT_LOT_CUSTOMER.short_name}"]',
             name=rq_draft_lot_list_text.TITLE_CHOOSE_ORG,
         )
         self.add_tru_btn = Button(

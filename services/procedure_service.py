@@ -48,9 +48,10 @@ class ProcedureService:
             self.stages_tab_page.fill_tab(etp_purchase_method=etp_purchase_method)
 
     @with_logging
-    def create_and_fill_lot(self, customer: str) -> None:
-        with allure.step(f"Создание лота с заказчиком {customer}"):
-            self.lot_list_page.LOT_CUSTOMER = customer
+    def create_and_fill_lot(self, customer) -> None:
+        customer_short_name = customer.short_name
+        with allure.step(f"Создание лота с заказчиком {customer_short_name}"):
+            self.lot_list_page.LOT_CUSTOMER = customer_short_name
             self.lot_list_page.add_lot_from_dialog(with_plan=False)
             self.lot_list_page.fill_common_tab()
             self.lot_list_page.fill_customers_tab()
@@ -68,7 +69,7 @@ class ProcedureService:
         self,
         etp_purchase_method: str,
         eis_purchase_method: str,
-        customer: str,
+        customer,
         is_sign_match_user: bool = None,
         is_m4d: bool = None,
     ) -> None:

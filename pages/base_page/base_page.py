@@ -8,9 +8,9 @@ from helpers.loguru_decorator import with_logging
 from page_factory.box import Box
 from page_factory.text import Text
 from pages.locators import Locators
+from pages.page_components.dialog.alert_dialog import AlertDialog
 from pages.page_components.dialog.sign_dialog import SignDialog
 from pages.page_components.dialog.toast_dialog import ToastDialog
-from pages.page_components.dialog.alert_dialog import AlertDialog
 from pages.page_components.navigation.header.header import Header
 from pages.page_components.navigation.sidebar.sidebar_left import SideBarLeft
 
@@ -68,6 +68,7 @@ class BasePage:
         )
 
     """Ленивая инициализация компонентов"""
+
     @property
     def sidebar_left(self):
         if self._sidebar_left is None:
