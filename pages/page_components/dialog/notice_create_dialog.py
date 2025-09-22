@@ -1,13 +1,14 @@
 import glamor as allure
 from playwright.sync_api import Page
 
+from data.parameters.models import ProcedureCorp
 from helpers.loguru_decorator import with_logging
 from page_factory.button import Button
 from page_factory.list_item import ListItem
 from page_factory.picker import Picker
 from page_factory.radio import Radio
 from page_factory.title import Title
-from pages.base_page.text import purchase_methods_text, purchase_type_text
+from pages.base_page.text import purchase_methods_text
 from pages.locators import Locators
 from pages.page_components.dialog.text import notice_create_dialog_text
 
@@ -34,38 +35,38 @@ class NoticeCreateDialog:
         self.eis_purchase_method_list_picker = Picker(
             page=page,
             locator=f'//input[@placeholder="{notice_create_dialog_text.INPUT_PLACEHOLDER_MANUAL_EIS_PURCHASE_TYPE}"]'
-            f'/../../div[contains(@id,"picker")]',
+                    f'/../../div[contains(@id,"picker")]',
             name=notice_create_dialog_text.INPUT_PLACEHOLDER_MANUAL_EIS_PURCHASE_TYPE,
         )
         self.etp_zk_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZK}"]',
-            name=purchase_type_text.CORP_ZK,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_ZK.value}"]',
+            name=ProcedureCorp.CORP_ZK.value,
         )
         self.etp_ok_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_OK}"]',
-            name=purchase_type_text.CORP_OK,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_OK.value}"]',
+            name=ProcedureCorp.CORP_OK.value,
         )
         self.etp_zp_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZP}"]',
-            name=purchase_type_text.CORP_ZP,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_ZP.value}"]',
+            name=ProcedureCorp.CORP_ZP.value,
         )
         self.etp_zpp_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_ZPP}"]',
-            name=purchase_type_text.CORP_ZPP,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_ZPP.value}"]',
+            name=ProcedureCorp.CORP_ZPP.value,
         )
         self.etp_auc_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_AUC}"]',
-            name=purchase_type_text.CORP_AUC,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_AUC.value}"]',
+            name=ProcedureCorp.CORP_AUC.value,
         )
         self.etp_po_corp_list_item = ListItem(
             page=page,
-            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{purchase_type_text.CORP_PO}"]',
-            name=purchase_type_text.CORP_PO,
+            locator=f'//*{Locators.NOT_HIDDEN_NOT_DISABLED}/*[@role="option"][text()="{ProcedureCorp.CORP_PO.value}"]',
+            name=ProcedureCorp.CORP_PO.value,
         )
         self.without_eis_list_item = ListItem(
             page=page,
@@ -105,17 +106,17 @@ class NoticeCreateDialog:
         self.manual_radio.click()
         self.etp_purchase_method_list_picker.click()
         match etp_purchase_method:
-            case purchase_type_text.CORP_ZK:
+            case ProcedureCorp.CORP_ZK.value:
                 self.etp_zk_corp_list_item.click()
-            case purchase_type_text.CORP_OK:
+            case ProcedureCorp.CORP_OK.value:
                 self.etp_ok_corp_list_item.click()
-            case purchase_type_text.CORP_AUC:
+            case ProcedureCorp.CORP_AUC.value:
                 self.etp_auc_corp_list_item.click()
-            case purchase_type_text.CORP_ZP:
+            case ProcedureCorp.CORP_ZP.value:
                 self.etp_zp_corp_list_item.click()
-            case purchase_type_text.CORP_ZPP:
+            case ProcedureCorp.CORP_ZPP.value:
                 self.etp_zpp_corp_list_item.click()
-            case purchase_type_text.CORP_PO:
+            case ProcedureCorp.CORP_PO.value:
                 self.etp_po_corp_list_item.click()
 
         self.eis_purchase_method_list_picker.click()

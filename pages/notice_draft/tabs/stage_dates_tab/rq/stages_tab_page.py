@@ -1,12 +1,12 @@
 import glamor as allure
 from playwright.sync_api import Page
 
+from data.parameters.models import ProcedureCorp
 from helpers import helper
 from helpers.loguru_decorator import with_logging
 from page_factory.checkbox import Checkbox
 from page_factory.input import Input
 from pages.base_page.base_page import BasePage
-from pages.base_page.text import purchase_type_text
 from pages.locators import Locators
 from pages.notice_draft.notice_draft_base_page.notice_draft_base_page import (
     NoticeDraftBasePage,
@@ -178,7 +178,7 @@ class StagesTabPage(NoticeDraftBasePage):
         # Case 1: Handle etp_purchase_method logic
         if etp_purchase_method is not None:
             match etp_purchase_method:
-                case purchase_type_text.CORP_ZK:
+                case ProcedureCorp.CORP_ZK.value:
                     self._fill_app_stage(date_start=today, date_end=today, time=time_plus_30_minutes)
                     self._fill_total_stage(date=today, time=time_plus_2_hours)
             return
